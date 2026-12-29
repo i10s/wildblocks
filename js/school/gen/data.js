@@ -232,12 +232,12 @@ const T = (v, den) => {
       pts = range(1, n)
         .map(() => rnd(from + ri(r, 0, (to - from) * den) / den, 5))
         .sort((x, y) => x - y);
-    return { den, from, to, pts, b: { k: 'graph', type: 'plot', from, to, ...(den > 1 ? { den } : {}), pts, x: 'worm length in inches' } };
+    return { den, from, to, pts, b: { k: 'graph', type: 'plot', from, to, ...(den > 1 ? { den } : {}), pts, x: 'worm length in cm' } };
   };
 def('plot_read', {
   c: ['2.MD.D.9', '3.MD.B.4', '4.MD.B.4'],
   about: 'Read a line plot.',
-  args: { den: '1, 2, 4 or 8 parts in an inch', ask: 'count (how many of one length), most, all or longer' },
+  args: { den: '1, 2, 4 or 8 parts in a centimeter', ask: 'count (how many of one length), most, all or longer' },
   ex: [{ ask: 'count' }, { den: 4, ask: 'count' }, { den: 2, ask: 'all' }, { ask: 'longer' }],
   run(r, a) {
     const P = until(
@@ -268,7 +268,7 @@ def('plot_read', {
     if (k === 'longer') {
       const n = P.pts.filter((q) => q > v).length;
       return {
-        ask: `How many worms are longer than ${t} inches?`,
+        ask: `How many worms are longer than ${t} cm?`,
         b: P.b,
         ans: n,
         slips: [
@@ -295,7 +295,7 @@ def('plot_read', {
       };
     }
     return {
-      ask: `How many worms are ${t} inches long?`,
+      ask: `How many worms are ${t} cm long?`,
       b: P.b,
       ans: c,
       slips: [
@@ -321,7 +321,7 @@ def('plot_make', {
       b = { ...P.b, pts: [], hands: 'set' };
     return {
       ask: `Show these: ${pts.map((v) => T(v, P.den)).join(', ')}`,
-      say: `Here are ${word(pts.length)} worms. ${pts.map((v) => T(v, P.den)).join(', ')} inches. Tap above the line to put an X for each one.`,
+      say: `Here are ${word(pts.length)} worms. ${pts.map((v) => T(v, P.den)).join(', ')} centimeters. Tap above the line to put an X for each one.`,
       mode: 'build',
       b,
       ans: { pts: pts.slice().sort((x, y) => x - y) },
@@ -383,7 +383,7 @@ def('plot_total', {
     const v = P.pts.map((q) => [q, P.pts.filter((x) => x === q).length]).sort((x, y) => y[1] - x[1])[0],
       num = Math.round(v[0] * den) * v[1];
     return {
-      ask: `Lay all the ${T(v[0], den)} inch worms in a row. How long?`,
+      ask: `Lay all the ${T(v[0], den)} cm worms in a row. How long?`,
       b: P.b,
       type: 'mixed',
       ans: T(num / den, den),

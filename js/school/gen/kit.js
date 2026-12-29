@@ -73,7 +73,7 @@ export const moneyWord = (c) => {
   const d = Math.floor(c / 100),
     q = c % 100;
   return (
-    [d ? `${word(d)} dollar${d === 1 ? '' : 's'}` : '', q ? `${word(q)} cent${q === 1 ? '' : 's'}` : ''].filter(Boolean).join(' and ') || 'zero cents'
+    [d ? `${word(d)} euro${d === 1 ? '' : 's'}` : '', q ? `${word(q)} cent${q === 1 ? '' : 's'}` : ''].filter(Boolean).join(' and ') || 'zero cents'
   );
 };
 const SYM = {
@@ -91,6 +91,7 @@ const SYM = {
 };
 const UNITS = {
   cm: 'centimeters',
+  dm: 'decimeters',
   m: 'meters',
   km: 'kilometers',
   mm: 'millimeters',
@@ -108,6 +109,7 @@ const UNITS = {
 };
 const ONEOF = {
   cm: 'centimeter',
+  dm: 'decimeter',
   m: 'meter',
   km: 'kilometer',
   mm: 'millimeter',
@@ -126,15 +128,15 @@ export function spoken(t) {
   const said = String(t)
     .replace(/10\^(\d)/g, (_, e) => `10 to the ${['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth'][e] || e} power`)
     .replace(/[()[\]{}]/g, '')
-    .replace(/\$(\d[\d,]*)\.(\d\d)/g, (_, d, c) => moneyWord(+d.replace(/,/g, '') * 100 + +c))
-    .replace(/\$(\d[\d,]*)/g, (_, d) => {
+    .replace(/[€$](\d[\d,]*)\.(\d\d)/g, (_, d, c) => moneyWord(+d.replace(/,/g, '') * 100 + +c))
+    .replace(/[€$](\d[\d,]*)/g, (_, d) => {
       const n = +d.replace(/,/g, '');
-      return `${word(n)} dollar${n === 1 ? '' : 's'}`;
+      return `${word(n)} euro${n === 1 ? '' : 's'}`;
     })
     .replace(/(\d+)¢/g, (_, c) => `${word(+c)} cent${c === '1' ? '' : 's'}`)
     .replace(/\b(\d{1,2}):(\d\d)\b/g, (_, h, m) => timeWord(+h, +m))
     .replace(
-      /(^|[^\d] |^)(\d+\/\d+) (cm|mm|km|kg|mL|ft|yd|lb|oz|in(?=\s*(?:[.,?!)+−×÷=<>]|$|(?:long|wide|tall|high|deep|and|or|by|is|longer|shorter|to|in)\b))|m|g|L)(?=[\s.,?!)]|$)/g,
+      /(^|[^\d] |^)(\d+\/\d+) (cm|dm|mm|km|kg|mL|ft|yd|lb|oz|in(?=\s*(?:[.,?!)+−×÷=<>]|$|(?:long|wide|tall|high|deep|and|or|by|is|longer|shorter|to|in)\b))|m|g|L)(?=[\s.,?!)]|$)/g,
       (_, a, f, u) => `${a}${f} of ${/^[iao]/.test(ONEOF[u]) ? 'an' : 'a'} ${ONEOF[u]}`,
     )
     .replace(/(\d+) (\d+)\/(\d+)/g, (_, w, n, d) => `${word(+w)} and ${fracWord(+n, +d)}`)
@@ -189,9 +191,9 @@ export const an = (w) => `${vowelSound(String(w)) ? 'an' : 'a'} ${w}`;
 const ONE_OF = Object.fromEntries(
   (
     'cookie apple donut banana cupcake pizza sandwich carrot sock button marble shell gem key rock star balloon crayon acorn leaf hat book egg flower worm bug spider frog chick bunny whale slime pig cat dog mouse ' +
-    'block cup inch foot yard meter centimeter kilometer millimeter liter milliliter gram kilogram pound ounce gallon quart pint ' +
+    'block cup inch foot yard meter decimeter centimeter kilometer millimeter liter milliliter gram kilogram pound ounce gallon quart pint ' +
     'monster burp group row column box bag plate boat bus tent load team ten one hundred thousand ' +
-    'minute hour second day week cent dollar penny nickel dime quarter coin bill piece part slice bird friend square cube layer degree tile side corner spot jump hop stick flat step line whole tenth hundredth ' +
+    'minute hour second day week cent euro dollar penny nickel dime quarter coin note bill piece part slice bird friend square cube layer degree tile side corner spot jump hop stick flat step line whole tenth hundredth ' +
     'thousandth half third fourth fifth sixth eighth ticket seat page prize egg shape jug bucket jar tooth player point face edge pair bar box shelf wheel kid goldfish'
   )
     .split(' ')
@@ -206,7 +208,7 @@ const does = (v) => DOES[v] || (/(ch|sh|s|x)$/.test(v) ? v + 'es' : v + 's');
 const KINDA =
   '(?:more|extra|other|big|small|tiny|loose|whole|red|blue|green|yellow|orange|pink|loud|quiet|stinky|clean|rotten|sleepy|white|equal|full|empty|long|little|new|missing|colored|unit) ';
 const reOne = new RegExp(
-  `(?<![\\d.,/:$×÷+−=-] ?|\\d[ ,] ?|and |by |hundred |thousand )\\b(1|[Oo]ne) (${KINDA})?(${Object.keys(ONE_OF).join('|')})\\b(?! by)`,
+  `(?<![\\d.,/:€$×÷+−=-] ?|\\d[ ,] ?|and |by |hundred |thousand )\\b(1|[Oo]ne) (${KINDA})?(${Object.keys(ONE_OF).join('|')})\\b(?! by)`,
   'g',
 );
 const reOneAnd = new RegExp(`(?<=[a-z,] and )(1|one) (${KINDA})?(${Object.keys(ONE_OF).join('|')})\\b`, 'g');
@@ -230,7 +232,7 @@ export const tidy = (t) =>
 const inner = (t) => t.replace(/([\w)][.!?] )([a-z])(?=[a-z]{2})/g, (_, a, w) => a + w.toUpperCase());
 export const capital = (t) => inner(t).replace(/^[a-z](?=[a-z]{2})/, (w) => w.toUpperCase());
 // 45 is 45¢, 110 is $1.10: more than 99 cents is written with dollars.
-export const cash = (c) => (c < 100 ? `${c}¢` : `$${Math.floor(c / 100)}.${String(c % 100).padStart(2, '0')}`);
+export const cash = (c) => (c < 100 ? `${c}¢` : `€${Math.floor(c / 100)}.${String(c % 100).padStart(2, '0')}`);
 
 // ---------- what went wrong, and what helps ----------
 // Every slip has a name. A week can bring its own words and picture for a name (its `why`), else these are used.
@@ -313,15 +315,15 @@ export function choices(r, ans, wrong, o = {}) {
 }
 
 // ---------- finishing a problem: no slip equals the answer, nothing silly, a name for exactly this problem ----------
-const numeric = (v) => typeof v === 'number' || /^\$?-?[\d,]+(\.\d+)?¢?$/.test(String(v)) || /^(\d+ )?\d+\/\d+$/.test(String(v));
+const numeric = (v) => typeof v === 'number' || /^[€$]?-?[\d,]+(\.\d+)?[c¢]?$/.test(String(v)) || /^(\d+ )?\d+\/\d+$/.test(String(v));
 export function toNum(v) {
   if (typeof v === 'number') return v;
   const t = String(v ?? '')
     .trim()
     .replace(/,/g, '');
   let m;
-  if ((m = /^\$(\d*\.?\d+)$/.exec(t))) return +m[1];
-  if ((m = /^(\d+)¢$/.exec(t))) return +m[1] / 100;
+  if ((m = /^[€$](\d*\.?\d+)$/.exec(t))) return +m[1];
+  if ((m = /^(\d+)[c¢]$/.exec(t))) return +m[1] / 100;
   if ((m = /^(\d+) (\d+)\/(\d+)$/.exec(t))) return +m[3] ? +m[1] + m[2] / m[3] : NaN;
   if ((m = /^(\d+)\/(\d+)$/.exec(t))) return +m[2] ? m[1] / m[2] : NaN;
   if ((m = /^(\d{1,2}):(\d\d)$/.exec(t))) return +m[2] < 60 ? (+m[1] % 12) * 60 + +m[2] : NaN;

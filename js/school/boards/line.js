@@ -271,9 +271,9 @@ kind('line', {
 // ---------- ruler ----------
 const rulU = (s) => (600 - 30) / s.len;
 kind('ruler', {
-  about: 'Something to measure on a ruler, in inches, centimetres, or with little blocks laid end to end.',
+  about: 'Something to measure on a ruler, in centimeters, millimeters, meters, or with little blocks laid end to end.',
   fields: {
-    unit: 'in, cm or block (needed)',
+    unit: 'cm, mm, m, dm or block (needed)',
     len: 'how long the ruler is, 3 to 30',
     size: 'how long the thing is (needed)',
     from: 'where the thing starts, normal is 0',
@@ -289,15 +289,15 @@ kind('ruler', {
   hands: { flag: 'drag the flag to where the thing ends', draw: 'drag to make the thing longer or shorter', lay: 'tap to lay down one more block' },
   state: '{ at (flag), size, laid }',
   parts: 'thing, thing2, ruler, block, flag',
-  ex: { k: 'ruler', unit: 'in', len: 8, size: 5, thing: 'worm' },
+  ex: { k: 'ruler', unit: 'cm', len: 8, size: 5, thing: 'worm' },
   exs: [
     { k: 'ruler', unit: 'cm', len: 15, size: 11, thing: 'pencil', size2: 7, thing2: 'crayon' },
-    { k: 'ruler', unit: 'in', len: 6, sub: 4, size: 3.25, thing: 'ribbon' },
+    { k: 'ruler', unit: 'cm', len: 6, sub: 4, size: 3.25, thing: 'ribbon' },
     { k: 'ruler', unit: 'block', len: 10, size: 6, laid: 6, thing: 'snake' },
   ],
   exh: { k: 'ruler', unit: 'cm', len: 12, size: 9, thing: 'tongue', flag: 0, hands: 'flag' },
   check(s, bad) {
-    if (!['in', 'cm', 'block'].includes(s.unit)) bad('unit must be in, cm or block');
+    if (!['cm', 'mm', 'm', 'dm', 'in', 'block'].includes(s.unit)) bad('unit must be cm, mm, m, dm or block');
     if (s.len != null && !isInt(s.len, 3, 30)) bad('len must be 3 to 30');
     const L = s.len || 12;
     if (!isNum(s.size, 0, L)) bad('size must fit on the ruler');
@@ -368,7 +368,7 @@ kind('ruler', {
             return `M${round(X(i / s.sub), 100)} 2v${w ? 34 : hf ? 24 : 14}`;
           }).join('')}" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>` +
           span(s.len + 1, (i) => txt(X(i), 54, i, { s: Math.min(30, u * 0.72) })).join('') +
-          txt(X(0) - 4, 72, s.unit === 'in' ? 'inches' : 'cm', { s: 15, a: 'start', c: '#8a5a2a' }),
+          txt(X(0) - 4, 72, { in: 'inches', m: 'meters', mm: 'mm', dm: 'dm' }[s.unit] || 'cm', { s: 15, a: 'start', c: '#8a5a2a' }),
       });
     }
     for (const [v, k] of [

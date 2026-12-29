@@ -52,6 +52,9 @@ export const SKILLS = [
   { id: 'part20', strand: 'facts', lvl: 12, grade: '1-2', name: 'Missing numbers to 20', eg: '9 + ? = 15', pre: ['add20'], fast: 7500, facts: partFacts((n, a) => n > 10 && n <= 18 && a >= 2 && n - a >= 2 && a < 10 && n - a < 10) },
   { id: 'three', strand: 'facts', lvl: 13, grade: '1', name: 'Adding three numbers', eg: '6 + 4 + 7', pre: ['add20'], fast: 9000,
     gen: (r) => { const a = ri(r, 2, 8), mk = r() < 0.6, b = mk ? 10 - a : ri(r, 2, 8), c = ri(r, 2, Math.min(9, 20 - a - b)); const t = shuffle(r, [a, b, c]); return { op: 'three', parts: t, key: null }; } },
+  { id: 'seq_big', strand: 'facts', lvl: 26, grade: '3-4', name: 'Big number jumps', eg: '75, 100, 125, ?', pre: ['three', 'part20'], fast: 9000, gen: (r) => seq(r, pick(r, [6, 7, 8, 9, 12, 15, 25, 50]), 7) },
+  { id: 'three_big', strand: 'facts', lvl: 29, grade: '4', name: 'Making 100 with three numbers', eg: '40 + 35 + 60', pre: ['seq_big', 'make100'], fast: 11000,
+    gen: (r) => { const a = ri(r, 1, 8) * 10, b = 100 - a, c = ri(r, 12, 85); return { op: 'three', parts: shuffle(r, [a, b, c]), key: null }; } },
 
   // place value and number sense
   { id: 'cmp20', strand: 'place', lvl: 2, grade: 'K-1', name: 'Which is bigger, to 20', eg: '12 or 9', pre: [], fast: 4500, gen: (r) => cmp(r, 1, 20, 3) },
@@ -63,6 +66,9 @@ export const SKILLS = [
   { id: 'place1000', strand: 'place', lvl: 16, grade: '2', name: 'Hundreds, tens and ones', eg: '352', pre: ['place100'], fast: 12000, gen: (r) => ({ op: 'place', n: ri(r, 1, 5) * 100 + ri(r, 0, 6) * 10 + ri(r, 0, 6), key: null }) },
   { id: 'cmp1000', strand: 'place', lvl: 17, grade: '2-3', name: 'Which is bigger, to 1,000', eg: '608 or 680', pre: ['place1000', 'cmp100'], fast: 6000, gen: (r) => cmp(r, 101, 999, 3, true) },
   { id: 'line1000', strand: 'place', lvl: 20, grade: '3', name: 'Number line to 1,000', eg: 'Where is 450?', pre: ['line100', 'place1000'], fast: 9000, gen: (r) => ({ op: 'line', n: ri(r, 1, 19) * 50, max: 1000, key: null }) },
+  { id: 'place10000', strand: 'place', lvl: 26, grade: '4', name: 'Thousands, hundreds, tens and ones', eg: '2,345', pre: ['place1000', 'cmp1000'], fast: 14000, gen: (r) => ({ op: 'place', n: ri(r, 1, 4) * 1000 + ri(r, 0, 5) * 100 + ri(r, 0, 5) * 10 + ri(r, 0, 5), key: null }) },
+  { id: 'cmp10000', strand: 'place', lvl: 28, grade: '4', name: 'Which is bigger, to 10,000', eg: '4,080 or 4,800', pre: ['place10000'], fast: 7000, gen: (r) => cmp(r, 1001, 9999, 3, true) },
+  { id: 'line10000', strand: 'place', lvl: 30, grade: '4', name: 'Number line to 10,000', eg: 'Where is 3,500?', pre: ['line1000', 'cmp10000'], fast: 10000, gen: (r) => ({ op: 'line', n: ri(r, 1, 19) * 500, max: 10000, key: null }) },
 
   // bigger adding and subtracting
   { id: 'tens', strand: 'big', lvl: 8, grade: '1', name: 'Adding and taking away tens', eg: '30 + 40', pre: ['place50', 'add10'], fast: 7000, gen: (r) => { if (r() < 0.5) { const a = ri(r, 1, 6), b = ri(r, 1, 9 - a); return { op: 'add', a: a * 10 + (r() < 0.4 ? ri(r, 1, 9) : 0), b: b * 10, key: null }; } const n = ri(r, 3, 9), a = ri(r, 1, n - 1); return { op: 'sub', n: n * 10, a: a * 10, key: null }; } },
@@ -76,6 +82,9 @@ export const SKILLS = [
   { id: 'sub22r', strand: 'big', lvl: 19, grade: '2-3', name: 'Two digits take away two digits, trading a ten', eg: '52 - 27', pre: ['sub22', 'sub21'], fast: 18000, gen: (r) => { const no = ri(r, 0, 7), ao = ri(r, no + 1, 9), at = ri(r, 1, 6), nt = ri(r, at + 2, 9); return { op: 'sub', n: nt * 10 + no, a: at * 10 + ao, key: null }; } },
   { id: 'add33', strand: 'big', lvl: 22, grade: '2-3', name: 'Adding to 1,000', eg: '245 + 130', pre: ['add22r', 'place1000'], fast: 20000, gen: (r) => ({ op: 'add', a: ri(r, 11, 59) * 10 + ri(r, 0, 9), b: ri(r, 10, 38) * 10 + ri(r, 0, 9), key: null }) },
   { id: 'sub33', strand: 'big', lvl: 25, grade: '2-3', name: 'Subtracting within 1,000', eg: '430 - 180', pre: ['add33', 'sub22r'], fast: 24000, gen: (r) => { const n = ri(r, 40, 99) * 10 + ri(r, 0, 9), a = ri(r, 11, 38) * 10 + ri(r, 0, 9); return { op: 'sub', n, a, key: null }; } },
+  { id: 'make1000', strand: 'big', lvl: 26, grade: '3-4', name: 'Partners that make 1,000', eg: '650 + ? = 1,000', pre: ['make100', 'place1000'], fast: 11000, facts: [100, 200, 300, 400, 500, 600, 700, 800, 900, 250, 750, 350, 650, 450, 550, 150, 850].map(a => ({ op: 'part', n: 1000, a, key: `1000=${a}+?` })) },
+  { id: 'add4', strand: 'big', lvl: 29, grade: '4', name: 'Adding past 1,000', eg: '680 + 450', pre: ['add33', 'make1000'], fast: 22000, gen: (r) => ({ op: 'add', a: ri(r, 45, 240) * 10 + (r() < 0.5 ? ri(r, 1, 9) : 0), b: ri(r, 25, 140) * 10 + (r() < 0.5 ? ri(r, 1, 9) : 0), key: null }) },
+  { id: 'sub4', strand: 'big', lvl: 31, grade: '4', name: 'Subtracting from thousands', eg: '1,420 - 380', pre: ['sub33', 'add4'], fast: 24000, gen: (r) => ({ op: 'sub', n: ri(r, 105, 320) * 10 + (r() < 0.4 ? ri(r, 1, 9) : 0), a: ri(r, 25, 95) * 10 + (r() < 0.4 ? ri(r, 1, 9) : 0), key: null }) },
 
   // groups, multiplying, sharing
   { id: 'skip10', strand: 'mult', lvl: 6, grade: '1', name: 'Skip counting by 10s and 5s', eg: '10, 20, 30, ?', pre: ['teen'], fast: 6000, gen: (r) => seq(r, pick(r, [10, 10, 5]), 8) },
@@ -86,7 +95,11 @@ export const SKILLS = [
   { id: 'share2', strand: 'mult', lvl: 19, grade: '3', name: 'Sharing into equal groups', eg: '15 shared by 3', pre: ['grp2'], fast: 9000, facts: divFacts([2, 3, 4, 5], [2, 3, 4, 5, 10]).filter(f => f.n / f.g <= 10) },
   { id: 'grp69', strand: 'mult', lvl: 23, grade: '3', name: 'Times 6, 7, 8 and 9', eg: '7 x 8', pre: ['grp34'], fast: 9000, facts: mulFacts([3, 4, 5, 6, 7, 8, 9], [6, 7, 8, 9]) },
   { id: 'share9', strand: 'mult', lvl: 24, grade: '3', name: 'Dividing', eg: '56 ÷ 7', pre: ['grp69', 'share2'], fast: 9000, facts: divFacts([3, 4, 6, 7, 8, 9], [6, 7, 8, 9]) },
+  { id: 'mul10s', strand: 'mult', lvl: 26, grade: '3-4', name: 'Multiplying tens', eg: '6 x 40', pre: ['grp69', 'place1000'], fast: 10000, gen: (r) => ({ op: 'mul', g: ri(r, 3, 9), s: ri(r, 2, 9) * 10, key: null }) },
   { id: 'mul21', strand: 'mult', lvl: 27, grade: '4', name: 'Two digits times one digit', eg: '4 x 23', pre: ['grp69', 'add22r'], fast: 20000, gen: (r) => ({ op: 'mul', g: ri(r, 3, 6), s: ri(r, 12, 34), key: null }) },
+  { id: 'div10s', strand: 'mult', lvl: 28, grade: '4', name: 'Dividing tens', eg: '240 ÷ 6', pre: ['share9', 'mul10s'], fast: 11000, gen: (r) => { const g = ri(r, 3, 9), s = ri(r, 2, 9) * 10; return { op: 'div', n: g * s, g, key: null }; } },
+  { id: 'mul21b', strand: 'mult', lvl: 30, grade: '4', name: 'Splitting bigger two-digit multiplication', eg: '7 x 48', pre: ['mul21', 'mul10s'], fast: 22000, gen: (r) => ({ op: 'mul', g: ri(r, 4, 9), s: ri(r, 24, 79), key: null }) },
+  { id: 'div21', strand: 'mult', lvl: 32, grade: '4', name: 'Splitting bigger division', eg: '84 ÷ 4', pre: ['div10s', 'mul21'], fast: 20000, gen: (r) => { const g = ri(r, 3, 8), s = ri(r, 12, 29); return { op: 'div', n: g * s, g, key: null }; } },
 ];
 export const SKILL = Object.fromEntries(SKILLS.map(s => [s.id, s]));
 
@@ -132,7 +145,7 @@ export function doneText(f) { // the whole number sentence, once it is solved
   const a = solve(f); switch (f.op) {
     case 'part': return f.form === 'flip' ? `${f.n} = ${f.a} + ${a}` : f.form === 'first' ? `${a} + ${f.a} = ${f.n}` : `${f.a} + ${a} = ${f.n}`;
     case 'cmp': return `${a} is the ${f.most ? 'biggest' : 'smallest'}!`; case 'seq': return [...f.terms, a].join(', '); case 'line': return `${a}!`;
-    case 'place': return a >= 10 && a % 10 || a >= 100 ? [Math.floor(a / 100) * 100, Math.floor(a / 10) % 10 * 10, a % 10].filter(Boolean).join(' + ') + ` = ${a}` : `${a}!`;
+    case 'place': return a >= 10 && a % 10 || a >= 100 ? [Math.floor(a / 1000) * 1000, Math.floor(a / 100) % 10 * 100, Math.floor(a / 10) % 10 * 10, a % 10].filter(Boolean).join(' + ') + ` = ${a}` : `${a}!`;
     default: return `${askText(f)} = ${a}`;
   }
 }
@@ -151,7 +164,8 @@ const storyFits = (f) => (f.op === 'add' && f.a >= 2 && f.b >= 2 && f.a + f.b <=
 export function sayText(f) { // what is read out loud
   switch (f.op) {
     case 'add': return `${f.a} plus ${f.b}`; case 'three': return f.parts.join(' plus '); case 'part': return f.form === 'flip' ? `${f.n} is ${f.a} plus what?` : f.form === 'first' ? `What plus ${f.a} makes ${f.n}?` : `${f.a} plus what makes ${f.n}?`; case 'sub': return `${f.n} take away ${f.a}`;
-    case 'place': return `Make ${f.n}, with tens and ones`; case 'mul': return `${f.g} groups of ${f.s}`; case 'div': return `${f.n}, shared by ${f.g}`;
+    case 'place': return f.n >= 1000 ? `Make ${f.n}, with thousands, hundreds, tens and ones` : f.n >= 100 ? `Make ${f.n}, with hundreds, tens and ones` : `Make ${f.n}, with tens and ones`;
+    case 'mul': return `${f.g} groups of ${f.s}`; case 'div': return `${f.n}, shared by ${f.g}`;
     case 'cmp': return f.most ? 'Which one is the biggest?' : 'Which one is the smallest?'; case 'seq': return `${f.terms.join(', ')}. What comes next?`; case 'line': return `Where does ${f.n} live?`;
   }
 }
@@ -162,15 +176,15 @@ export function sayText(f) { // what is read out loud
 const hubRank = (c, a) => { const sc = (v) => c.reduce((t, w) => t + (w === v ? 0 : Math.abs(w - v) === 10 ? 1 : 1 / Math.abs(w - v)), 0), m = sc(a); return c.filter(v => v !== a && sc(v) > m + 1e-9).length; };
 export function mistakes(f, r, n = 3) {
   const ans = solve(f), real = []; if (f.op === 'cmp') return f.nums.filter(v => v !== ans).map(v => ({ v, why: 'wrong-size' }));
-  const reach = f.op === 'mul' ? Math.max(12, f.s + f.g) : ans < 20 ? 12 : ans < 100 ? 30 : 120;
+  const reach = f.op === 'mul' ? Math.max(12, f.s + f.g, Math.round(ans * 0.45)) : ans < 20 ? 12 : ans < 100 ? 30 : ans < 1000 ? 120 : 600;
   const R = (v, why) => { if (Number.isInteger(v) && v >= 0 && v !== ans && Math.abs(v - ans) <= reach && !real.some(o => o.v === v)) real.push({ v, why }); };
   switch (f.op) { // slips that come from a real wrong idea, most telling first
     case 'add': if ((f.a % 10) + (f.b % 10) >= 10 && Math.max(f.a, f.b) > 10) R(ans - 10, 'forgot-ten'); if (Math.max(f.a, f.b) >= 10 && Math.min(f.a, f.b) < 10 && ans < 100) R(Math.max(f.a, f.b) + Math.min(f.a, f.b) * 10, 'wrong-place'); if (Math.min(f.a, f.b) >= 10) R(ans + 10, 'off-by-ten'); if (Math.min(f.a, f.b) >= 3 && f.a !== f.b && ans > 6) R(Math.abs(f.a - f.b), 'subtracted'); break;
     case 'three': R(f.parts[0] + f.parts[1], 'missed-one'); R(f.parts[1] + f.parts[2], 'missed-one'); R(f.parts[0] + f.parts[2], 'missed-one'); break;
-    case 'part': R(f.n, 'used-total'); if (f.n > 10) R(f.n + f.a, 'added'); if (f.n === 100) R(ans + 10, 'off-by-ten'); if (f.a !== ans) R(f.a, 'same-number'); break;
+    case 'part': R(f.n, 'used-total'); if (f.n > 10) R(f.n + f.a, 'added'); if (f.n === 100) R(ans + 10, 'off-by-ten'); if (f.n === 1000) { R(ans + 100, 'off-by-ten'); R(ans - 100, 'off-by-ten'); } if (f.a !== ans) R(f.a, 'same-number'); break;
     case 'sub': if (f.n % 10 < f.a % 10 && f.n > 20) { R((Math.floor(f.n / 10) - Math.floor(f.a / 10)) * 10 + (f.a % 10 - f.n % 10), 'flipped-digits'); R(ans + 10, 'forgot-ten'); } else if (f.a >= 10) { R(ans - 10, 'off-by-ten'); R(ans + 10, 'off-by-ten'); } R(f.n + f.a, 'added'); if (f.a !== ans) R(f.a, 'same-number'); break;
-    case 'mul': R(f.g + f.s, 'added'); R(ans + f.s, 'one-group-off'); R(ans - f.s, 'one-group-off'); R(ans + f.g, 'one-group-off'); break;
-    case 'div': R(f.g, 'same-number'); R(f.n - f.g, 'subtracted'); break;
+    case 'mul': R(f.g + f.s, 'added'); R(ans + f.s, 'one-group-off'); R(ans - f.s, 'one-group-off'); R(ans + f.g, 'one-group-off'); if (f.s >= 20 && f.s % 10 === 0) R(ans / 10, 'off-by-ten'); break;
+    case 'div': R(f.g, 'same-number'); R(f.n - f.g, 'subtracted'); if (ans >= 20 && ans % 10 === 0) R(ans / 10, 'off-by-ten'); break;
     case 'seq': R(f.terms[2] + 1, 'counted-by-one'); R(ans + f.step, 'skipped-one'); R(f.terms[2], 'same-number'); break;
   }
   // 43 + 5: most of the time every choice is above 43 (and below 42 for 42 - 5), so "the one on the right side" is not enough
@@ -195,9 +209,21 @@ const DAY = 864e5;
 const GAPS = [DAY * 0.8, DAY * 3, DAY * 7, DAY * 16, DAY * 35];        // review gaps for skills made of endless numbers
 const FGAPS = [DAY * 0.5, DAY * 2, DAY * 6, DAY * 14, DAY * 30];       // review gaps for one single fact, by its streak
 export const SOLID = 0.8, SLOW = 5000; // right, but still counting it out
-const freshPlace = (at = 3) => ({ on: true, i: 0, miss: 0, log: [], lv: { facts: { at, step: 2.6 }, place: { at, step: 2.6 } } });
+export const GRADE_AT = [1.5, 6, 13, 20, 26, 30]; // starting placement ladder for K, 1st, 2nd, 3rd, 4th, 5th
+const freshPlace = (at = 3) => ({
+  on: true, i: 0, miss: 0, log: [],
+  lv: {
+    facts: { at, step: 2.6 }, place: { at, step: 2.6 },
+    ...(at >= 10 ? { big: { at: Math.max(8, at - 1), step: 2.6 }, mult: { at: Math.max(6, at - 1), step: 2.6 } } : {}),
+  },
+});
 
 export class Brain {
+  static forGrade(grade, seed) {
+    const b = new Brain(null, seed);
+    if (grade != null && GRADE_AT[grade] != null) b.place = freshPlace(GRADE_AT[grade]);
+    return b;
+  }
   constructor(saved, seed) {
     this.r = rng(seed ?? (Date.now() & 0xffffffff));
     const d = saved || {};
@@ -257,7 +283,7 @@ export class Brain {
     const p = this.place, L = this.strandAt(s.strand); p.log.push([s.id, ok ? 1 : 0, s.lvl]); p.i++;
     // climb gently, and drop back further than you climbed, so the first few minutes feel good
     if (ok) { L.at = Math.max(L.at, Math.min(s.lvl, L.at + 1) + (fast ? L.step : L.step * 0.5)); L.up = (L.up || 0) + 1; if (fast && L.up >= 2) L.step = Math.min(5.5, L.step * 1.35); } else { L.at = Math.min(L.at, s.lvl) - Math.min(3, L.step) * 0.7 - 0.6; L.up = 0; L.step = clamp(L.step * 0.7, 1.4, 2.4); p.miss++; }
-    L.at = clamp(L.at, 1, 27); const top = Math.max(...Object.values(p.lv).map(q => q.at)); // strong in one strand usually means not far behind in the rest
+    L.at = clamp(L.at, 1, 32); const top = Math.max(...Object.values(p.lv).map(q => q.at)); // strong in one strand usually means not far behind in the rest
     if (ok && p.miss < 2) for (const k in p.lv) p.lv[k].at = Math.max(p.lv[k].at, Math.min(top - 4.5, p.lv[k].at + 2.5));
     if (p.i >= (p.miss > 1 ? 15 : 20) || (p.i >= 10 && p.miss >= 4)) this.finishPlacement();
   }
@@ -440,9 +466,9 @@ export class Brain {
     return Object.keys(STRANDS).reduce((t, k) => t + (by[k] || 0), 0) / 4;
   }
   gradeLabel() {
-    if (!this.frontier().length) return '4th grade and up';
+    if (!this.frontier().length) return '4th to 5th grade';
     const l = SKILLS.filter(s => this.solid(s.id)).length ? Math.max(...this.frontier().slice().sort((a, b) => a.lvl - b.lvl).slice(0, 2).map(s => s.lvl), 0) : 0;
-    return l <= 2 ? 'Kindergarten' : l <= 5 ? 'Kindergarten to early 1st grade' : l <= 9 ? '1st grade' : l <= 13 ? '1st to early 2nd grade' : l <= 17 ? '2nd grade' : l <= 21 ? 'late 2nd to early 3rd grade' : l <= 25 ? '3rd grade' : '4th grade and up';
+    return l <= 2 ? 'Kindergarten' : l <= 5 ? 'Kindergarten to early 1st grade' : l <= 9 ? '1st grade' : l <= 13 ? '1st to early 2nd grade' : l <= 17 ? '2nd grade' : l <= 21 ? 'late 2nd to early 3rd grade' : l <= 25 ? '3rd grade' : l <= 30 ? '4th grade' : '4th to 5th grade';
   }
   slips() { // wrong ideas he picks far more often than luck explains: at least 8 chances, half of them taken, and well past chance
     const day = Math.floor(this.now() / DAY); return Object.entries(this.slip).filter(([w]) => w !== 'other' && w !== 'wrong-size').map(([w, l]) => [w, ...l.filter(d => day - d[0] < 14).reduce((t, d) => t.map((x, i) => x + d[i + 1]), [0, 0, 0, 0])]).filter(([, of, n, ex, vr]) => of >= 8 && n / of >= 0.5 && n > ex + 2.6 * Math.sqrt(vr || 0.1)).sort((a, b) => b[2] - a[2]).map(([w, of, n]) => [w, n, of]);
@@ -451,11 +477,12 @@ export class Brain {
   strandProgress(id) { const a = SKILLS.filter(s => s.strand === id); return a.reduce((t, s) => t + Math.min(1, this.skills[s.id].m / SOLID), 0) / a.length; }
 }
 
-export function opOf(s) { if (s._op) return s._op; s._op = s.facts ? s.facts[0].op : ({ three: 'three', cmp20: 'cmp', cmp100: 'cmp', cmp1000: 'cmp', place50: 'place', place100: 'place', place1000: 'place', line100: 'line', line1000: 'line', skip10: 'seq', skip2: 'seq', skip34: 'seq', mul21: 'mul' })[s.id] || (s.id.startsWith('sub') ? 'sub' : 'add'); return s._op; }
-export function maxOf(s) { return ({ add5: 5, add10: 10, make10: 10, sub10: 10, dbl: 20, add20: 20, sub20: 18, part20: 18, teen: 19, three: 27 })[s.id] || 100; }
+export function opOf(s) { if (s._op) return s._op; s._op = s.facts ? s.facts[0].op : s.gen(rng(1)).op; return s._op; }
+export function maxOf(s) { return ({ add5: 5, add10: 10, make10: 10, sub10: 10, dbl: 20, add20: 20, sub20: 18, part20: 18, teen: 19, three: 27, three_big: 200, make1000: 1000, place1000: 999, place10000: 9999, cmp1000: 999, cmp10000: 9999, line1000: 1000, line10000: 10000, add33: 999, sub33: 999, add4: 4000, sub4: 4000, mul10s: 900, mul21: 300, mul21b: 800, div10s: 900, div21: 300, seq_big: 500 })[s.id] || 100; }
 
 // Extra builders used by puzzles that let him build the answer instead of picking it.
 export function pairTray(n, r) { // six blocks, three hidden partner pairs that make n
+  if (n === 1000) { const p = []; for (const a of shuffle(r, [100, 200, 300, 400, 250, 350]).slice(0, 3)) p.push(a, 1000 - a); return shuffle(r, p); }
   if (n === 100) { const p = []; for (const a of shuffle(r, [10, 20, 30, 40, 25, 35]).slice(0, 3)) p.push(a, 100 - a); return shuffle(r, p); }
   const ps = []; const all = []; for (let a = 1; a < n / 2; a++) all.push(a); if (n % 2 === 0 && all.length < 3) all.push(n / 2);
   for (const a of shuffle(r, all).slice(0, 3)) ps.push(a, n - a);

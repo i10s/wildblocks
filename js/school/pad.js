@@ -10,7 +10,7 @@ const ICON = {
 };
 // Which boxes there are for each kind of answer, and what stands around them.
 const BOXES = {
-  int: { n: 1, max: [9] }, dec: { n: 1, max: [8], dot: true }, money: { n: 1, max: [7], dot: true, pre: '$' }, cents: { n: 1, max: [4], post: '¢' },
+  int: { n: 1, max: [9] }, dec: { n: 1, max: [8], dot: true }, money: { n: 1, max: [7], dot: true, pre: '€' }, cents: { n: 1, max: [4], post: '¢' },
   time: { n: 2, max: [2, 2], mid: ':' }, frac: { n: 2, max: [3, 3] }, mixed: { n: 3, max: [3, 3, 3] },
 };
 const kindOf = (p) => (p.type === 'money' && /¢$/.test(String(p.ans)) ? 'cents' : BOXES[p.type] ? p.type : 'int');
@@ -50,7 +50,7 @@ export function answerPad(host, p, o = {}) {
     if (kind === 'frac') return v[1] ? `${+v[0]}/${+v[1]}` : +v[0];
     if (kind === 'mixed') return [v[0], v[1] && `${+v[1]}/${+v[2]}`].filter(Boolean).join(' ');
     if (kind === 'time') return `${+v[0]}:${v[1]}`;
-    if (kind === 'money') return '$' + (/^\./.test(v[0]) ? '0' : '') + v[0];
+    if (kind === 'money') return '€' + (/^\./.test(v[0]) ? '0' : '') + v[0];
     if (kind === 'cents') return +v[0] + '¢';
     return +v[0];
   };

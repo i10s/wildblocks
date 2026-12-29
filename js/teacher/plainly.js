@@ -6,9 +6,9 @@ import { evaluate, solve, num } from './reader.js';
 
 const DIGIT = 'zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen',
   TENS = 'twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety';
-// one amount: 7, 1,200, 3/4, 1 1/2, 3:15, $2.50, "twenty five", with its unit if it has one
-const NUM = String.raw`(?:\$?\d+(?:,\d{3})*(?:\.\d+)?(?::\d\d)?(?: \d+\/\d+|\/\d+)?|(?:${TENS})(?: (?:${DIGIT}))?|(?:${DIGIT})(?: hundred)?)`;
-const UNIT = String.raw`(?: (?:cents?|dollars?|dimes?|nickels?|quarters?|penn(?:y|ies)|minutes?|hours?|degrees?|inches|feet|cm|meters?))?`;
+// one amount: 7, 1,200, 3/4, 1 1/2, 3:15, €2.50, "twenty five", with its unit if it has one
+const NUM = String.raw`(?:[€$]?\d+(?:,\d{3})*(?:\.\d+)?(?::\d\d)?(?: \d+\/\d+|\/\d+)?|(?:${TENS})(?: (?:${DIGIT}))?|(?:${DIGIT})(?: hundred)?)`;
+const UNIT = String.raw`(?: (?:cents?|euros?|dollars?|dimes?|nickels?|quarters?|penn(?:y|ies)|minutes?|hours?|degrees?|inches|feet|mm|cm|dm|meters?))?`;
 const N = `(${NUM})`,
   A = `(${NUM}${UNIT})`,
   LIST = `(${NUM}(?:(?: ?, ?(?:and |or )?| and | or )${NUM})+)`,

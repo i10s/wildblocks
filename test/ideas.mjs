@@ -19,7 +19,7 @@ const trade = (s) =>
       (s.op === '-' && opens(s)) ||
       (s.op === '/' && s.b < 10 && Math.floor(s.a / 10 ** (String(s.a).length - 1)) % s.b > 0),
     tens: () => s.n >= 10 && s.loose > 0,
-    coins: () => (s.p || 0) > 9 || (s.q || 0) > 3,
+    coins: () => (s.p || 0) > 9 || (s.q || 0) > 4 || (s.h || 0) >= 2,
     fcircle: () => s.list.filter((c) => c.n === c.d).length > 1 && /=/.test(s.cap),
     table: () => /12 tenths|10 ones/.test(JSON.stringify(s.rows)),
   })[s.k]?.() || false;

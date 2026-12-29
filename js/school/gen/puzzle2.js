@@ -1775,9 +1775,9 @@ def('undo_machine', {
 });
 
 // ---------- coins, clocks, maps, jugs ----------
-const COIN = { p: 1, n: 5, d: 10, q: 25 },
-  CNAME = { p: 'penny', n: 'nickel', d: 'dime', q: 'quarter' },
-  CMANY = { p: 'pennies', n: 'nickels', d: 'dimes', q: 'quarters' };
+const COIN = { p: 1, c2: 2, n: 5, d: 10, q: 20, h: 50 },
+  CNAME = { p: '1-cent coin', c2: '2-cent coin', n: '5-cent coin', d: '10-cent coin', q: '20-cent coin', h: '50-cent coin' },
+  CMANY = { p: '1-cent coins', c2: '2-cent coins', n: '5-cent coins', d: '10-cent coins', q: '20-cent coins', h: '50-cent coins' };
 // Every way to take so many coins that are worth so much.
 export function coinWays(kinds, cents, count) {
   if (!kinds.length) return cents || count ? [] : [{}];
@@ -1857,8 +1857,8 @@ def('coin_trick', {
             {
               say:
                 cents % 5
-                  ? 'Look at the last digit of the price. How many pennies must there be?'
-                  : 'The price ends in 5 or 0. Do you need any pennies at all?',
+                  ? 'Look at the last digit of the price. How many 1-cent coins must there be?'
+                  : 'The price ends in 5 or 0. Do you need any 1-cent coins at all?',
             },
             { say: 'Lay down some coins that make the price. Too many coins? Trade small ones for a bigger one. Too few? Break a big one.' },
           ],

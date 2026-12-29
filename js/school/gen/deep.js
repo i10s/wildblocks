@@ -276,7 +276,7 @@ const THREE = [
     share: true,
   },
   {
-    t: '{A} saves ${s} a week for {g} weeks. Grandpa adds ${b}. Then {A} buys a skateboard for ${c}. How many dollars are left?',
+    t: '{A} saves €{s} a week for {g} weeks. Grandpa adds €{b}. Then {A} buys a skateboard for €{c}. How many euros are left?',
     f: (o) => [
       ['The weeks first', o.g, X, o.s],
       ['Then Grandpa', 0, '+', o.b],
@@ -372,51 +372,51 @@ def('story_steps', {
 const UNIT = {
   us: [
     {
-      t: '{A} has a scarf that is {a} feet long and cuts off {b} inches. How many inches are left?',
-      q: (r) => ({ a: ri(r, 2, 9), b: ri(r, 5, 20) }),
+      t: '{A} has a pencil that is {a} centimeters long and sharpens off {b} millimeters. How many millimeters are left?',
+      q: (r) => ({ a: ri(r, 4, 15), b: ri(r, 8, 25) }),
       f: (o) => [
-        [o.a, 12, 'feet', 'inches'],
-        [o.a * 12, M, o.b],
+        [o.a, 10, 'centimeters', 'millimeters'],
+        [o.a * 10, M, o.b],
       ],
     },
     {
-      t: 'A rope is {a} yards long. {A} cuts it into pieces that are {b} feet long. How many pieces are there?',
-      q: (r) => ({ a: ri(r, 4, 20), b: ri(r, 2, 6) }),
+      t: 'A ribbon is {a} decimeters long. {A} cuts it into pieces that are {b} centimeters long. How many pieces are there?',
+      q: (r) => ({ a: ri(r, 3, 12), b: pick(r, [2, 5, 10]) }),
       f: (o) => [
-        [o.a, 3, 'yards', 'feet'],
-        [o.a * 3, D, o.b],
+        [o.a, 10, 'decimeters', 'centimeters'],
+        [o.a * 10, D, o.b],
       ],
     },
     {
-      t: '{A} makes {a} gallons of slime and fills buckets that hold {b} quarts. How many buckets are full?',
-      q: (r) => ({ a: ri(r, 3, 15), b: ri(r, 2, 6) }),
+      t: '{A} has {a} euros and spends {b} cents on a sticker. How many cents are left?',
+      q: (r) => ({ a: ri(r, 2, 8), b: 5 * ri(r, 5, 19) }),
       f: (o) => [
-        [o.a, 4, 'gallons', 'quarts'],
-        [o.a * 4, D, o.b],
+        [o.a, 100, 'euros', 'cents'],
+        [o.a * 100, M, o.b],
       ],
     },
     {
-      t: 'A jug holds {a} quarts of juice. {A} drinks {b} pints. How many pints are left?',
-      q: (r) => ({ a: ri(r, 3, 12), b: ri(r, 1, 5) }),
+      t: 'A jug holds {a} liters of juice. {A} drinks {b} milliliters. How many milliliters are left?',
+      q: (r) => ({ a: ri(r, 2, 6), b: 100 * ri(r, 2, 9) }),
       f: (o) => [
-        [o.a, 2, 'quarts', 'pints'],
-        [o.a * 2, M, o.b],
+        [o.a, 1000, 'liters', 'milliliters'],
+        [o.a * 1000, M, o.b],
       ],
     },
     {
-      t: 'Baby dragon weighs {a} pounds and {b} ounces. How many ounces is that?',
-      q: (r) => ({ a: ri(r, 2, 9), b: ri(r, 3, 15) }),
+      t: 'Baby dragon weighs {a} kilograms and {b} grams. How many grams is that?',
+      q: (r) => ({ a: ri(r, 2, 8), b: 50 * ri(r, 2, 15) }),
       f: (o) => [
-        [o.a, 16, 'pounds', 'ounces'],
-        [o.a * 16, '+', o.b],
+        [o.a, 1000, 'kilograms', 'grams'],
+        [o.a * 1000, '+', o.b],
       ],
     },
     {
-      t: 'A pot has {a} pints of soup. Every bowl takes {b} cups. How many bowls can {A} fill?',
-      q: (r) => ({ a: ri(r, 4, 18), b: ri(r, 2, 4) }),
+      t: 'A board is {a} meters long. Every shelf takes {b} decimeters. How many shelves can {A} cut?',
+      q: (r) => ({ a: ri(r, 2, 9), b: pick(r, [2, 5]) }),
       f: (o) => [
-        [o.a, 2, 'pints', 'cups'],
-        [o.a * 2, D, o.b],
+        [o.a, 10, 'meters', 'decimeters'],
+        [o.a * 10, D, o.b],
       ],
     },
   ],

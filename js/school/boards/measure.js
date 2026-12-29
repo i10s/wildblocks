@@ -184,21 +184,36 @@ kind('clock', {
   read: (s) => ({ h: s.h, m: s.m }),
 });
 
-// ---------- coins: US money ----------
+// ---------- coins: Euro coins and banknotes ----------
 const COIN = {
-    q: [25, 47, '#c9d2e0', 'QUARTER'],
-    d: [10, 34, '#d6deea', 'DIME'],
-    n: [5, 41, '#bcc5d4', 'NICKEL'],
-    p: [1, 37, '#e0935c', 'PENNY'],
-    h: [50, 56, '#c9d2e0', 'HALF'],
+    h: [50, 48, '#f0c446', 'CENT'],
+    q: [20, 44, '#f0c446', 'CENT'],
+    d: [10, 36, '#f0c446', 'CENT'],
+    n: [5, 41, '#e08a54', 'CENT'],
+    c2: [2, 35, '#e08a54', 'CENT'],
+    p: [1, 32, '#e08a54', 'CENT'],
   },
-  BILL = { b1: 1, b5: 5, b10: 10, b20: 20, b50: 50, b100: 100 };
-export const MONEY = ['b100', 'b50', 'b20', 'b10', 'b5', 'b1', 'h', 'q', 'd', 'n', 'p'],
+  BIMETAL = {
+    b1: [1, 45, '#d4dce8', '#f0c446'],
+    b2: [2, 50, '#f0c446', '#d4dce8'],
+  },
+  BILL = { b1: 1, b2: 2, b5: 5, b10: 10, b20: 20, b50: 50, b100: 100 },
+  NOTE_COL = {
+    b5: ['#cbd4e1', '#64748b', '#e2e8f0', '#334155'],
+    b10: ['#f9b4bc', '#be3c52', '#fde0e4', '#881d30'],
+    b20: ['#a8d5fb', '#2e6fb8', '#dbf0ff', '#1a4980'],
+    b50: ['#fcd19c', '#b8621b', '#ffecd1', '#7c3d0c'],
+    b100: ['#a9dba0', '#5a9a55', '#d5f0cf', '#2c6b2a'],
+  };
+export const MONEY = ['b100', 'b50', 'b20', 'b10', 'b5', 'b2', 'b1', 'h', 'q', 'd', 'n', 'c2', 'p'],
   CENTS = Object.fromEntries(MONEY.map((k) => [k, COIN[k] ? COIN[k][0] : BILL[k] * 100]));
-const head = (r, c) =>
+const crest = (r, c) =>
+  circle(-r * 0.34, -r * 0.24, r * 0.08, shade(c, -0.26), { st: 0 }) +
+  circle(0, -r * 0.38, r * 0.08, shade(c, -0.26), { st: 0 }) +
+  circle(r * 0.34, -r * 0.24, r * 0.08, shade(c, -0.26), { st: 0 }) +
   path(
-    `M${-r * 0.12} ${-r * 0.42}q${r * 0.42} ${-r * 0.06} ${r * 0.4} ${r * 0.34}l${r * 0.12} ${r * 0.18}-${r * 0.13} ${r * 0.06}q0 ${r * 0.24}-${r * 0.24} ${r * 0.2}l${r * 0.06} ${r * 0.18}h${-r * 0.5}q${r * 0.06}-${r * 0.22}-${r * 0.06}-${r * 0.4}q${-r * 0.02}-${r * 0.5} ${r * 0.35}-${r * 0.56}z`,
-    shade(c, -0.22),
+    `M0 ${-r * 0.2}l${r * 0.09} ${r * 0.18} ${r * 0.2} ${r * 0.03}-${r * 0.15} ${r * 0.14} ${r * 0.04} ${r * 0.2}-${r * 0.18}-${r * 0.1}-${r * 0.18} ${r * 0.1} ${r * 0.04}-${r * 0.2}-${r * 0.15}-${r * 0.14} ${r * 0.2}-${r * 0.03}z`,
+    shade(c, -0.24),
     { st: 0 },
   );
 const coin = (k, val) => {
@@ -207,24 +222,34 @@ const coin = (k, val) => {
     return (
       circle(0, 0, r, shade(c, -0.18), { st: 4 }) +
       circle(0, -2, r - 5, c, { st: 2, sc: shade(c, -0.35) }) +
-      (val ? txt(0, -2, `${v}¢`, { s: r * 0.82, max: r * 1.6 }) : head(r, c) + txt(0, r * 0.66, name, { s: r * 0.27, c: shade(c, -0.6) }))
+      (val ? txt(0, -2, `${v}¢`, { s: r * 0.82, max: r * 1.6 }) : crest(r, c) + txt(0, r * 0.64, name, { s: r * 0.28, c: shade(c, -0.6) }))
     );
   }
-  const v = BILL[k];
+  if (BIMETAL[k]) {
+    const [v, r, rim, mid] = BIMETAL[k];
+    return (
+      circle(0, 0, r, shade(rim, -0.16), { st: 4 }) +
+      circle(0, -1, r - 4, rim, { st: 1.5, sc: shade(rim, -0.35) }) +
+      circle(0, -1, r * 0.66, mid, { st: 2.5, sc: shade(mid, -0.38) }) +
+      txt(0, -1, `€${v}`, { s: r * 0.68, max: r * 1.25 })
+    );
+  }
+  const v = BILL[k],
+    [bg, bd, cbg, fg] = NOTE_COL[k] || NOTE_COL.b100;
   return (
-    rect(-62, -31, 124, 62, 8, '#a9dba0', { st: 4 }) +
-    rect(-54, -23, 108, 46, 6, 'none', { st: 2, sc: '#5a9a55' }) +
-    circle(0, 0, 19, '#d5f0cf', { st: 2.5, sc: '#5a9a55' }) +
-    (v >= 1 ? txt(0, 0, `$${v}`, { s: v > 99 ? 15 : 20, c: '#2c6b2a' }) : '') +
-    txt(-42, -13, v, { s: 15, c: '#2c6b2a', max: 18 }) +
-    txt(42, 13, v, { s: 15, c: '#2c6b2a', max: 18 })
+    rect(-62, -31, 124, 62, 8, bg, { st: 4 }) +
+    rect(-54, -23, 108, 46, 6, 'none', { st: 2, sc: bd }) +
+    circle(0, 0, 19, cbg, { st: 2.5, sc: bd }) +
+    (v >= 1 ? txt(0, 0, `€${v}`, { s: v > 99 ? 15 : 20, c: fg }) : '') +
+    txt(-42, -13, v, { s: 15, c: fg, max: 18 }) +
+    txt(42, 13, v, { s: 15, c: fg, max: 18 })
   );
 };
-export const moneyText = (c) => (c < 100 ? `${c}¢` : `$${Math.floor(c / 100)}.${String(c % 100).padStart(2, '0')}`);
-// only bills on the table: $46, not $46.00
+export const moneyText = (c) => (c < 100 ? `${c}¢` : `€${Math.floor(c / 100)}.${String(c % 100).padStart(2, '0')}`);
+// only euro coins/notes on the table: €46, not €46.00
 const total = (s) => {
   const kinds = s.hands ? s.tray : MONEY.filter((k) => s[k]);
-  return kinds.length && kinds.every((k) => k[0] === 'b') ? `$${cents(s) / 100}` : moneyText(cents(s));
+  return kinds.length && kinds.every((k) => k[0] === 'b') ? `€${cents(s) / 100}` : moneyText(cents(s));
 };
 const cents = (s) => MONEY.reduce((a, k) => a + (s[k] || 0) * CENTS[k], 0);
 function moneyFlow(s) {
@@ -235,8 +260,9 @@ function moneyFlow(s) {
     rowH = 0;
   const rows = [[]];
   for (const [k, i] of items) {
-    const w = COIN[k] ? COIN[k][1] * 2 + 8 : 134,
-      h = COIN[k] ? COIN[k][1] * 2 + 8 : 72;
+    const cr = COIN[k]?.[1] || BIMETAL[k]?.[1],
+      w = cr ? cr * 2 + 8 : 134,
+      h = cr ? cr * 2 + 8 : 72;
     if (x + w > 616) {
       rows.push([]);
       y += rowH;
@@ -257,20 +283,22 @@ function moneyFlow(s) {
   return { out, h: yy + 6 };
 }
 kind('coins', {
-  about: 'US coins and bills: penny, nickel, dime, quarter, half dollar, and bills.',
+  about: 'Euro coins and notes: 1c, 2c, 5c, 10c, 20c, 50c, €1, €2, and euro notes.',
   fields: {
-    q: 'quarters',
-    d: 'dimes',
-    n: 'nickels',
-    p: 'pennies',
-    h: 'half dollars',
-    b1: 'one dollar bills',
-    b5: 'five dollar bills',
-    b10: 'ten dollar bills',
-    b20: 'twenty dollar bills',
-    b50: 'fifty dollar bills',
-    b100: 'hundred dollar bills',
-    val: 'true writes 25¢ on the coins and not their names',
+    h: '50-cent coins',
+    q: '20-cent coins',
+    d: '10-cent coins',
+    n: '5-cent coins',
+    c2: '2-cent coins',
+    p: '1-cent coins',
+    b1: '1-euro coins',
+    b2: '2-euro coins',
+    b5: '5-euro notes',
+    b10: '10-euro notes',
+    b20: '20-euro notes',
+    b50: '50-euro notes',
+    b100: '100-euro notes',
+    val: 'true writes 20¢ on the coins',
     sum: 'true writes how much it is all together',
     tray: 'for hands pay: what he can take, like ["q","d","n","p"]',
   },
@@ -333,7 +361,7 @@ kind('coins', {
           p: 'tray',
           x: 320 + (i - (s.tray.length - 1) / 2) * tw,
           y: h + 58,
-          s: COIN[k] ? 1 : Math.min(1, (tw - 8) / 128),
+          s: COIN[k] || BIMETAL[k] ? 1 : Math.min(1, (tw - 8) / 128),
           z: 2,
           on: 'tap',
           id: 't' + k,
@@ -375,10 +403,10 @@ const jugStep = (j) => (j.den ? 1 / j.den : j.step || (j.max < 10 ? 1 : j.max / 
 // 3 thirds is 1, 4 thirds is 1 1/3
 const partOf = (n, d) => (n % d === 0 ? String(n / d) : n < d ? `${n}/${d}` : `${Math.floor(n / d)} ${n % d}/${d}`);
 kind('jugs', {
-  about: 'Jugs with marks on the side and coloured drink inside. Good for reading a scale, litres and cups.',
+  about: 'Jugs with marks on the side and coloured drink inside. Good for reading a scale, liters and milliliters.',
   fields: {
     list: '1 to 4 jugs, like [{"max":10,"at":6,"step":1,"t":"slime juice"}] (needed). step: space between marks, label: a number at every how many marks, c: colour, den: 3 writes the marks as thirds (then step is 1/3)',
-    unit: 'L, mL, cups, or any short word',
+    unit: 'L, mL, or any short word',
   },
   hands: { pour: 'drag the drink up or down' },
   state: '{ at: [how full every jug is] }',
@@ -484,13 +512,13 @@ kind('jugs', {
 // ---------- scale: how heavy ----------
 const dial = (v, max) => (v / max) * 270 - 135;
 kind('scale', {
-  about: 'A kitchen scale with a needle. Good for grams, kilograms, ounces and pounds.',
+  about: 'A kitchen scale with a needle. Good for grams and kilograms.',
   fields: {
     max: 'the biggest number, 4 to 2000 (needed)',
     at: 'where the needle points (needed)',
     step: 'space between marks',
     label: 'a number at every how many marks',
-    unit: 'g, kg, oz, lb',
+    unit: 'g or kg',
     thing: `what is on it: ${thingNames.slice(0, 8).join(', ')}, ...`,
     n: 'how many of them, 1 to 5',
     hide: 'true hides the number under the needle',
@@ -499,7 +527,7 @@ kind('scale', {
   state: '{ at }',
   parts: 'needle, load',
   ex: { k: 'scale', max: 10, at: 4, unit: 'kg', thing: 'pig' },
-  exh: { k: 'scale', max: 20, at: 0, unit: 'lb', hands: 'set' },
+  exh: { k: 'scale', max: 20, at: 0, unit: 'kg', hands: 'set' },
   check(s, bad) {
     if (!isNum(s.max, 4, 2000)) return bad('max must be 4 to 2000');
     if (!isNum(s.at, 0, s.max)) bad('at must be 0 to max');
@@ -734,7 +762,7 @@ kind('graph', {
   ex: { k: 'graph', type: 'bar', cats: ['frogs', 'bugs', 'fish'], vals: [4, 7, 2] },
   exs: [
     { k: 'graph', type: 'pict', cats: ['Blip', 'Zuzu'], vals: [6, 10], scale: 2, thing: 'cookie' },
-    { k: 'graph', type: 'plot', from: 1, to: 3, den: 4, pts: [1.25, 1.5, 1.5, 2, 2.75], x: 'worm length in inches' },
+    { k: 'graph', type: 'plot', from: 1, to: 3, den: 4, pts: [1.25, 1.5, 1.5, 2, 2.75], x: 'worm length in cm' },
     { k: 'graph', type: 'tally', cats: ['red', 'blue'], vals: [7, 4] },
   ],
   exh: { k: 'graph', type: 'bar', cats: ['cats', 'dogs', 'pigs'], vals: [0, 0, 0], max: 10, hands: 'set' },

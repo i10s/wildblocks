@@ -33,10 +33,10 @@ const eqQ = (a, b) => a[0] * b[1] === b[0] * a[1],
     return v < 0n ? -1 : v > 0n ? 1 : 0;
   };
 function num(t) {
-  // "1 3/4", "0.25", "$3.50", "45¢", "12,000", 7
+  // "1 3/4", "0.25", "€3.50", "45¢", "12,000", 7
   let s = String(t).trim().replace(/,/g, '');
   const cents = /¢$/.test(s);
-  s = s.replace(/[$¢]/g, '');
+  s = s.replace(/[€$¢]/g, '');
   let m;
   if ((m = /^(\d+) (\d+)\/(\d+)$/.exec(s))) return add(Q(BigInt(m[1])), Q(BigInt(m[2]), BigInt(m[3])));
   if ((m = /^(\d+)\/(\d+)$/.exec(s))) return Q(BigInt(m[1]), BigInt(m[2]));
@@ -53,7 +53,7 @@ function calc(t) {
       .replace(/÷/g, ':')
       .replace(/×/g, '*')
       .replace(/(\d) (\d+\/\d+)/g, '$1_$2')
-      .match(/\d[\d,]*_\d+\/\d+|\d+\/\d+|\$?\d[\d,]*(?:\.\d+)?¢?|\$?\.\d+|[-+*:^()[\]{}]/g) || [];
+      .match(/\d[\d,]*_\d+\/\d+|\d+\/\d+|[€$]?\d[\d,]*(?:\.\d+)?¢?|[€$]?\.\d+|[-+*:^()[\]{}]/g) || [];
   let i = 0;
   const atom = () => {
     const k = T[i++];
@@ -96,7 +96,7 @@ const sentence = (t) => {
   const v = s.map(calc);
   return v.every((q) => eqQ(q, v[0]));
 };
-const nums = (t) => (String(t).match(/\$?\d[\d,]*(?:\.\d+)?/g) || []).map((v) => +v.replace(/[$,]/g, ''));
+const nums = (t) => (String(t).match(/[€$]?\d[\d,]*(?:\.\d+)?/g) || []).map((v) => +v.replace(/[€$,]/g, ''));
 
 // ---------- the stories: what has to be done, read from the words alone ----------
 const total = (v) => v.reduce((a, b) => a + b, 0);
@@ -178,8 +178,8 @@ function leftStory(p, v) {
   if (/whole coats|boxes are full|rides can|cars can/.test(s)) return Math.floor(n / g);
   return n % g;
 }
-const cents = (t) => (/¢/.test(t) ? +t.replace('¢', '') : Math.round(+String(t).replace(/[$,]/g, '') * 100)),
-  money = (t) => (String(t).match(/\$[\d,]+(?:\.\d\d)?|\d+¢/g) || []).map(cents),
+const cents = (t) => (/¢/.test(t) ? +t.replace('¢', '') : Math.round(+String(t).replace(/[€$,]/g, '') * 100)),
+  money = (t) => (String(t).match(/[€$][\d,]+(?:\.\d\d)?|\d+¢/g) || []).map(cents),
   tim = (t) => {
     const [h, m] = t.split(':');
     return (+h % 12) * 60 + +m;
@@ -217,6 +217,8 @@ const decWords = (s) => {
 const pts = (b) => b.pts || [];
 const PER = {
   cm_mm: 10,
+  dm_cm: 10,
+  m_dm: 10,
   m_cm: 100,
   km_m: 1000,
   kg_g: 1000,
@@ -270,7 +272,7 @@ const sideCount = {
   circle: 0,
   oval: 0,
 };
-const COIN = { p: 1, n: 5, d: 10, q: 25, h: 50, b1: 100, b5: 500, b10: 1000, b20: 2000, b50: 5000, b100: 10000 },
+const COIN = { p: 1, c2: 2, n: 5, d: 10, q: 20, h: 50, b1: 100, b2: 200, b5: 500, b10: 1000, b20: 2000, b50: 5000, b100: 10000 },
   coinSum = (b) => Object.keys(COIN).reduce((a, k) => a + (b[k] || 0) * COIN[k], 0);
 
 // The answer worked out again, for makers whose question is not a plain number sentence. undefined means: nobody could check this one.
@@ -724,7 +726,7 @@ const O = {
   coin_name: (p) => coinSum(p.b),
   money_count: (p) => (p.type === 'money' ? { cents: coinSum(p.b) } : coinSum(p.b)),
   money_make: (p) => {
-    const m = /(\d+)¢|\$(\d+)\.(\d\d)/.exec(p.ask),
+    const m = /(\d+)¢|[€$](\d+)\.(\d\d)/.exec(p.ask),
       c = m[1] ? +m[1] : m[2] * 100 + +m[3];
     return { cents: c, ...(/fewest/.test(p.ask) ? { count: least(c, p.b.tray) } : {}) };
   },
@@ -847,7 +849,7 @@ const O = {
   }),
   plot_read: (p) => {
     const v = pts(p.b),
-      m = /(\d+(?: \d+\/\d+)?|\d+\/\d+) inch/.exec(p.ask),
+      m = /(\d+(?: \d+\/\d+)?|\d+\/\d+) (?:cm|inch)/.exec(p.ask),
       k = m && n1(num(m[1])),
       c = (f) => v.filter(f).length;
     if (/were measured/.test(p.ask)) return v.length;
@@ -859,7 +861,7 @@ const O = {
   plot_total: (p) => {
     const v = pts(p.b);
     if (/longest/.test(p.ask)) return Math.max(...v) - Math.min(...v);
-    const k = n1(num(/the (\d+(?: \d+\/\d+)?|\d+\/\d+) inch/.exec(p.ask)[1]));
+    const k = n1(num(/the (\d+(?: \d+\/\d+)?|\d+\/\d+) (?:cm|inch)/.exec(p.ask)[1]));
     return v.filter((x) => Math.abs(x - k) < 1e-6).length * k;
   },
   plot_share: (p) => (p.b.k === 'jugs' ? total(p.b.list.map((j) => j.at)) / p.b.list.length : total(pts(p.b)) / pts(p.b).length),
@@ -995,7 +997,7 @@ const O = {
   story_area: (p) => {
     const [a, b, c, d] = nums(p.ask);
     if (d) return a * b + c * d;
-    return /square feet|How many tiles/.test(p.ask) ? a * b : 2 * (a + b);
+    return /square (?:meters|feet)|How many tiles/.test(p.ask) ? a * b : 2 * (a + b);
   },
   story_pairs: (p) => {
     const n = nums(p.ask)[0];
@@ -1108,7 +1110,7 @@ const O = {
     const t = noExtra(p),
       Q2 = [
         ...t.matchAll(
-          /(\d[\d,]*) (feet|foot|inch|inches|yards|gallons|quarts?|pints?|pounds|ounces?|cups?|liters|milliliters|kilograms|grams|kilometers|meters|centimeters|hours|minutes?|weeks|days?)/g,
+          /(\d[\d,]*) (feet|foot|inch|inches|yards|gallons|quarts?|pints?|pounds|ounces?|cups?|liters|milliliters|kilograms|grams|kilometers|meters|decimeters|centimeters|millimeters|euros?|cents?|hours|minutes?|weeks|days?)/g,
         ),
       ].map((m) => [+m[1].replace(/,/g, ''), m[2]]),
       SMALL = {
@@ -1124,8 +1126,10 @@ const O = {
         milliliters: 1,
         kilograms: 1000,
         grams: 1,
+        euros: 100,
+        cents: 1,
       },
-      LEN = { kilometers: 100000, meters: 100, centimeters: 1, hours: 60, minutes: 1, weeks: 7, days: 1 },
+      LEN = { kilometers: 1000000, meters: 1000, decimeters: 100, centimeters: 10, millimeters: 1, hours: 60, minutes: 1, weeks: 7, days: 1 },
       s = ([n, u]) => {
         const k = u === 'inch' ? 'inches' : /^f[eo]+t$/.test(u) ? 'feet' : /s$/.test(u) ? u : u + 's';
         return n * (k === 'inches' ? 1 : (SMALL[k] ?? LEN[k]));
@@ -1134,8 +1138,8 @@ const O = {
     const [x, y] = Q2.map(s),
       [B, S] = [Math.max(x, y), Math.min(x, y)],
       end = t.split(/[.?] /).at(-1),
-      u = /How many (inches|pints|ounces|grams|centimeters|minutes|days)/.exec(end)?.[1],
-      back = u ? { inches: 1, pints: 2, ounces: 1, grams: 1, centimeters: 1, minutes: 1, days: 1 }[u] : 0;
+      u = /How many (inches|pints|ounces|grams|milliliters|millimeters|centimeters|decimeters|cents|minutes|days)/.exec(end)?.[1],
+      back = u ? { inches: 1, pints: 2, ounces: 1, grams: 1, milliliters: 1, millimeters: 1, centimeters: 10, decimeters: 100, cents: 1, minutes: 1, days: 1 }[u] : 0;
     if (!u) return B / S;
     return (/ is that| in all/.test(end) ? x + y : B - S) / back;
   },
@@ -1567,7 +1571,7 @@ for (const name in GENS) {
         if (/all (2|two) /.test(t)) bad(name, 'all 2: ' + t, p);
         if (/  /.test(t)) bad(name, 'two spaces: ' + t, p);
         const s = spoken(t);
-        if (/[□=×÷+<>−*_{}[\]°¢$^]|\d\/\d/.test(s)) bad(name, 'reads badly: ' + s, p);
+        if (/[□=×÷+<>−*_{}[\]°¢€$^]|\d\/\d/.test(s)) bad(name, 'reads badly: ' + s, p);
         if (t.length > 260) bad(name, 'too long to listen to: ' + t.length, p);
       }
     }

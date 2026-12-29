@@ -64,9 +64,9 @@ const UNIT = {};
 const family = (u, o) => {
   for (const [k, v] of Object.entries(o)) for (const w of k.split('|')) UNIT[w] = { u, by: v };
 };
-family('money', { 'cent|penny': 1, nickel: 5, dime: 10, quarter: 25, dollar: 100, buck: 100 });
+family('money', { 'cent|penny': 1, nickel: 5, dime: 10, quarter: 25, 'dollar|euro|buck': 100 });
 family('inches', { inch: 1, foot: 12, yard: 36, mile: 63360 });
-family('mm', { 'millimeter|mm': 1, 'centimeter|cm': 10, meter: 1000, 'kilometer|km': 1e6 });
+family('mm', { 'millimeter|mm': 1, 'centimeter|cm': 10, 'decimeter|dm': 100, meter: 1000, 'kilometer|km': 1e6 });
 family('time', { 'second|sec': 1, 'minute|min': 60, 'hour|hr': 3600, day: 86400, week: 604800 });
 family('ounces', { 'ounce|oz': 1, 'pound|lb': 16, ton: 32000 });
 family('grams', { gram: 1, 'kilogram|kg|kilo': 1000 });
@@ -158,7 +158,7 @@ const either = (...list) => new RegExp(list.map((r) => r.source).join('|'), 'g')
 const TOK = either(
   /(\d{1,2}):([0-5]\d)(?!\d)(?:\s*[ap]m\b)?/, // 1, 2: a time
   /\d{1,2}:\d\d/, // a time that cannot be, like 3:65
-  /\$\s?(\d[\d,]*(?:\.\d{1,2})?|\.\d\d)/, // 3: money
+  /[€$]\s?(\d[\d,]*(?:\.\d{1,2})?|\.\d\d)/, // 3: money
   /\d+(?:st|nd|rd|th)\b/, // 1st, 2nd
   /(\d+)\s+(\d+)\/(\d+)/, // 4, 5, 6: a mixed number
   /(\d+)\/(\d+)/, // 7, 8: a fraction
@@ -795,6 +795,7 @@ fact('hour', { minute: 60 });
 fact('minute', { second: 60 });
 fact('touchdown', { point: 6 });
 fact('dollar', { dime: 10, nickel: 20, quarter: 4, penny: 100, cent: 100 });
+fact('euro', { cent: 100 });
 const root = (w) =>
   ({
     vertices: 'vertex',
@@ -937,11 +938,11 @@ const SAYS = [
   ['@ (?:is|are) left', (a) => (a.list?.length === 2 && a.list[0].calc ? sameValue(...a.list) : null)],
   ['(?:trade|swap|change|exchange)s? @ for (?:a |the )?@', (a, b) => sameValue(a, b)],
   [
-    '@ (?:is |are )?(?:round(?:s|ed)?)(?: up| down| off)? to(?: the nearest (ten|hundred|thousand|whole|one|tenth|dollar)(?: number)?(?: is| gives you| makes| ,)?)? @',
+    '@ (?:is |are )?(?:round(?:s|ed)?)(?: up| down| off)? to(?: the nearest (ten|hundred|thousand|whole|one|tenth|dollar|euro)(?: number)?(?: is| gives you| makes| ,)?)? @',
     (a, p, b) => rounds(a, b, p),
     'raw',
   ],
-  ['@ to the nearest (ten|hundred|thousand|whole|one|tenth|dollar)(?: number)? is @', (a, p, b) => rounds(a, b, p), 'raw'],
+  ['@ to the nearest (ten|hundred|thousand|whole|one|tenth|dollar|euro)(?: number)? is @', (a, p, b) => rounds(a, b, p), 'raw'],
   ['@ is (?:right |exactly )?halfway between @', (a, b) => (b.list?.length === 2 ? same(mult(a.q, Q(2)), sumOf(b)) : null)],
   [
     '@ (is|is not|comes|sits|lives|fits)(?: right| somewhere)?(?: in)? between @',
@@ -1033,7 +1034,7 @@ const SAYS = [
   ['hand [^#]*@ [^#]*\\b(?:is|means|that is|shows|it is)\\b[^#]*@', (a, b) => (b.u === 'time' && !a.u ? num(b.q) / 60 === num(a.q) * 5 : null)],
 ];
 function rounds(a, b, p) {
-  const P = p && { ten: 10, hundred: 100, thousand: 1000, whole: 1, one: 1, dollar: a.u === 'money' ? 100 : 1 }[p];
+  const P = p && { ten: 10, hundred: 100, thousand: 1000, whole: 1, one: 1, dollar: a.u === 'money' ? 100 : 1, euro: a.u === 'money' ? 100 : 1 }[p];
   const t = p === 'tenth' ? [Q(1, 10)] : p ? [Q(P)] : [Q(10), Q(100), Q(1000), ONE, Q(1, 10), Q(1, 100)];
   return t.some((x) => same(near(a.q, x), b.q));
 }

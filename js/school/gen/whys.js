@@ -453,9 +453,9 @@ export const WHYS = {
     ['With gaps the number gets too big.', 'It gets too small! You use fewer blocks than you need.'],
     ['It does not matter. I still count the blocks.', 'Then a long worm and a short worm could both be 3 blocks.'],
   ]),
-  small_unit: W(['2.MD.A.2', '4.MD.A.1'], 'My desk is 2 feet, or 24 inches. Did it grow?', 'No. Inches are smaller, so I need more of them.', [
-    ['Yes. 24 is more than 2.', '24 little ones, or 2 big ones. The desk did not move!'],
-    ['One of the two must be wrong.', 'Both are right. 12 inches fit in every foot.'],
+  small_unit: W(['2.MD.A.2', '4.MD.A.1'], 'My desk is 2 meters, or 200 centimeters. Did it grow?', 'No. Centimeters are smaller, so I need more of them.', [
+    ['Yes. 200 is more than 2.', '200 little ones, or 2 big ones. The desk did not move!'],
+    ['One of the two must be wrong.', 'Both are right. 100 centimeters fit in every meter.'],
   ]),
   clock_five: W(
     ['2.MD.C.7', '3.MD.A.1'],
@@ -469,11 +469,11 @@ export const WHYS = {
   ),
   coins: W(
     ['2.MD.C.8'],
-    'A nickel is bigger than a dime. Is it worth more?',
-    'No. A dime is 10 cents and a nickel is 5.',
+    'A 5-cent coin is bigger than a 10-cent coin. Is it worth more?',
+    'No. The gold coin is 10 cents and the copper coin is 5.',
     [
-      ['Yes. Bigger coins are worth more.', 'Not with these two! The little dime is worth two nickels.'],
-      ['They are the same. It is one coin each.', 'One coin each, but you can buy more with the dime.'],
+      ['Yes. Bigger coins are worth more.', 'Not with these two! The little gold coin is worth two 5-cent coins.'],
+      ['They are the same. It is one coin each.', 'One coin each, but you can buy more with 10 cents.'],
     ],
     { k: 'coins', d: 1, n: 1 },
   ),

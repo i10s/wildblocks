@@ -1,11 +1,11 @@
-/* paper.css: pages to print. .pp is one letter page in black ink, .pu is the screen where a grown-up picks and prints them. */
+/* paper.css: pages to print. .pp is one A4 page in black ink, .pu is the screen where a grown-up picks and prints them. */
 .pp {
   --big: 'Lilita One', 'Arial Black', sans-serif;
   --u: 13.5pt;
   position: relative;
-  width: 8.5in;
-  height: 11in;
-  padding: 0.42in 0.55in 0.36in;
+  width: 210mm;
+  height: 297mm;
+  padding: 10.5mm 12mm 9mm;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -799,7 +799,7 @@
 
 /* ---- on paper there is nothing but the pages ---- */
 @page {
-  size: letter portrait;
+  size: A4 portrait;
   margin: 0;
 }
 @media print {

@@ -480,9 +480,10 @@ export async function certificate(g) {
 // ---------- the very first visit ----------
 async function firstTime() {
   school.at = 'first';
+  const gr = cur()?.set?.grade ?? -1;
   stand('<div class="fin first"><h2>The Treehouse School</h2><div class="hungry">' + together(sceneOf({ story: true, ask: 'Blip has a donut.' })) +
     '</div><p>First a little game. It shows the Professor where you start.</p><div class="wbtn"><button class="btn go huge2" id="play">Feed Blip!</button></div><div class="gr"><p>or pick a grade</p><div>' + ['K', 1, 2,
-      3, 4, 5].map((g, i) => `<button class="btn soft sm" data-g="${i}">${g}</button>`).join('') + '</div></div></div>');
+      3, 4, 5].map((g, i) => `<button class="btn ${gr === i ? 'go' : 'soft'} sm" data-g="${i}">${g}</button>`).join('') + '</div></div></div>');
   $('#play').onclick = () => startPlacement();
   for (const b of document.querySelectorAll('[data-g]')) b.onclick = async () => { hush(); await load(+b.dataset.g); st.pickGrade(school.S, +b.dataset.g); home(true); };
   (async () => { await wait(0.9); school.room.burp(0.8); await talk(line('meet'), { mood: 'cheer' }); if (school.at === 'first') await talk(line('meet2'), { mood: 'point' });
@@ -492,7 +493,7 @@ export async function startPlacement() {
   hush();
   school.at = 'placement';
   const { placement } = await import('./placement.js');
-  const pl = player(null, { silent: true }), res = await placement(pl, school.S);
+  const pl = player(null, { silent: true }), res = await placement(pl, school.S, { grade: cur()?.set?.grade });
   if (!res) { S_first(); return; }
   await Promise.all([load(res.grade), res.grade > 0 && load(res.grade - 1)]);
   saveNow(true);

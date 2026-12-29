@@ -342,10 +342,10 @@ Examples
 - `{"k":"line","from":0,"to":100,"step":10,"label":1,"pin":0,"snap":5,"hands":"pin"}` starts as `{"at":0,"hops":[]}`
 
 ## ruler
-Something to measure on a ruler, in inches, centimetres, or with little blocks laid end to end.
+Something to measure on a ruler, in centimeters, millimeters, meters, or with little blocks laid end to end.
 
 Fields
-- `unit`: in, cm or block (needed)
+- `unit`: cm, mm, m, dm or block (needed)
 - `len`: how long the ruler is, 3 to 30
 - `size`: how long the thing is (needed)
 - `from`: where the thing starts, normal is 0
@@ -366,9 +366,9 @@ Hands-on
 State: { at (flag), size, laid }. Parts to flash: thing, thing2, ruler, block, flag.
 
 Examples
-- `{"k":"ruler","unit":"in","len":8,"size":5,"thing":"worm"}`
+- `{"k":"ruler","unit":"cm","len":8,"size":5,"thing":"worm"}`
 - `{"k":"ruler","unit":"cm","len":15,"size":11,"thing":"pencil","size2":7,"thing2":"crayon"}`
-- `{"k":"ruler","unit":"in","len":6,"sub":4,"size":3.25,"thing":"ribbon"}`
+- `{"k":"ruler","unit":"cm","len":6,"sub":4,"size":3.25,"thing":"ribbon"}`
 - `{"k":"ruler","unit":"block","len":10,"size":6,"laid":6,"thing":"snake"}`
 - `{"k":"ruler","unit":"cm","len":12,"size":9,"thing":"tongue","flag":0,"hands":"flag"}` starts as `{"at":0,"size":9,"laid":0}`
 
@@ -537,21 +537,23 @@ Examples
 - `{"k":"clock","h":12,"m":0,"snap":5,"five":true,"hands":"set"}` starts as `{"h":12,"m":0}`
 
 ## coins
-US coins and bills: penny, nickel, dime, quarter, half dollar, and bills.
+Euro coins and notes: 1c, 2c, 5c, 10c, 20c, 50c, €1, €2, and euro notes.
 
 Fields
-- `q`: quarters
-- `d`: dimes
-- `n`: nickels
-- `p`: pennies
-- `h`: half dollars
-- `b1`: one dollar bills
-- `b5`: five dollar bills
-- `b10`: ten dollar bills
-- `b20`: twenty dollar bills
-- `b50`: fifty dollar bills
-- `b100`: hundred dollar bills
-- `val`: true writes 25¢ on the coins and not their names
+- `h`: 50-cent coins
+- `q`: 20-cent coins
+- `d`: 10-cent coins
+- `n`: 5-cent coins
+- `c2`: 2-cent coins
+- `p`: 1-cent coins
+- `b1`: 1-euro coins
+- `b2`: 2-euro coins
+- `b5`: 5-euro notes
+- `b10`: 10-euro notes
+- `b20`: 20-euro notes
+- `b50`: 50-euro notes
+- `b100`: 100-euro notes
+- `val`: true writes 20¢ on the coins
 - `sum`: true writes how much it is all together
 - `tray`: for hands pay: what he can take, like ["q","d","n","p"]
 
@@ -563,14 +565,14 @@ State: { cents, count, q, d, n, p, ... }. Parts to flash: q, d, n, p, b1, b5 ...
 Examples
 - `{"k":"coins","q":2,"d":1,"n":1,"p":3}`
 - `{"k":"coins","b5":1,"b1":2,"q":3,"val":true,"sum":true}`
-- `{"k":"coins","tray":["q","d","n","p"],"hands":"pay"}` starts as `{"cents":0,"count":0,"b100":0,"b50":0,"b20":0,"b10":0,"b5":0,"b1":0,"h":0,"q":0,"d":0,"n":0,"p":0}`
+- `{"k":"coins","tray":["q","d","n","p"],"hands":"pay"}` starts as `{"cents":0,"count":0,"b100":0,"b50":0,"b20":0,"b10":0,"b5":0,"b2":0,"b1":0,"h":0,"q":0,"d":0,"n":0,"c2":0,"p":0}`
 
 ## jugs
-Jugs with marks on the side and coloured drink inside. Good for reading a scale, litres and cups.
+Jugs with marks on the side and coloured drink inside. Good for reading a scale, liters and milliliters.
 
 Fields
 - `list`: 1 to 4 jugs, like [{"max":10,"at":6,"step":1,"t":"slime juice"}] (needed). step: space between marks, label: a number at every how many marks, c: colour, den: 3 writes the marks as thirds (then step is 1/3)
-- `unit`: L, mL, cups, or any short word
+- `unit`: L, mL, or any short word
 
 Hands-on
 - `"hands":"pour"` drag the drink up or down
@@ -582,14 +584,14 @@ Examples
 - `{"k":"jugs","unit":"mL","list":[{"max":500,"at":0,"step":100}],"hands":"pour"}` starts as `{"at":[0]}`
 
 ## scale
-A kitchen scale with a needle. Good for grams, kilograms, ounces and pounds.
+A kitchen scale with a needle. Good for grams and kilograms.
 
 Fields
 - `max`: the biggest number, 4 to 2000 (needed)
 - `at`: where the needle points (needed)
 - `step`: space between marks
 - `label`: a number at every how many marks
-- `unit`: g, kg, oz, lb
+- `unit`: g or kg
 - `thing`: what is on it: cookie, apple, gem, star, fish, frog, bunny, egg, ...
 - `n`: how many of them, 1 to 5
 - `hide`: true hides the number under the needle
@@ -601,7 +603,7 @@ State: { at }. Parts to flash: needle, load.
 
 Examples
 - `{"k":"scale","max":10,"at":4,"unit":"kg","thing":"pig"}`
-- `{"k":"scale","max":20,"at":0,"unit":"lb","hands":"set"}` starts as `{"at":0}`
+- `{"k":"scale","max":20,"at":0,"unit":"kg","hands":"set"}` starts as `{"at":0}`
 
 ## balance
 A balance with two pans. It tips to the heavier side by itself. Good for the equal sign and for finding a mystery number.
@@ -649,7 +651,7 @@ State: { vals } or, for plot, { pts in order }. Parts to flash: bar, dot, cat.
 Examples
 - `{"k":"graph","type":"bar","cats":["frogs","bugs","fish"],"vals":[4,7,2]}`
 - `{"k":"graph","type":"pict","cats":["Blip","Zuzu"],"vals":[6,10],"scale":2,"thing":"cookie"}`
-- `{"k":"graph","type":"plot","from":1,"to":3,"den":4,"pts":[1.25,1.5,1.5,2,2.75],"x":"worm length in inches"}`
+- `{"k":"graph","type":"plot","from":1,"to":3,"den":4,"pts":[1.25,1.5,1.5,2,2.75],"x":"worm length in cm"}`
 - `{"k":"graph","type":"tally","cats":["red","blue"],"vals":[7,4]}`
 - `{"k":"graph","type":"bar","cats":["cats","dogs","pigs"],"vals":[0,0,0],"max":10,"hands":"set"}` starts as `{"vals":[0,0,0]}`
 

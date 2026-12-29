@@ -321,7 +321,7 @@ function joinIdle(beats) {
   }
   return out;
 }
-const UNITS = /\b(dollars|cents|ones|tens|hundreds|thousands|halves|thirds|fourths|fifths|sixths|eighths|tenths)\b/g;
+const UNITS = /\b(dollars|euros|cents|ones|tens|hundreds|thousands|halves|thirds|fourths|fifths|sixths|eighths|tenths)\b/g;
 const said = (q, say) =>
   q.mode === 'num'
     ? [say, say.replace(UNITS, ',')].some((t) => amounts(t).some((v) => v.q && num(v.q) === num(q.ans.q))) || hasWord(say, String(num(q.ans.q)))

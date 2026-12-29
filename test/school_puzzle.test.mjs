@@ -926,7 +926,7 @@ const SOLVE = {
     throw new Bad('cannot be poured');
   },
   coins(p) {
-    const V = { p: 1, n: 5, d: 10, q: 25 },
+    const V = { p: 1, c2: 2, n: 5, d: 10, q: 20, h: 50 },
       t = p.b.tray,
       cents = p.ans.cents,
       all = [],
@@ -938,7 +938,7 @@ const SOLVE = {
         for (let k = 0; k * V[t[i]] <= left; k++) go(i + 1, left - k * V[t[i]], { ...w, [t[i]]: k });
       },
       count = (w) => add(Object.values(w));
-    must(new RegExp(cents < 100 ? `${cents}¢` : `\\$1\\.${String(cents % 100).padStart(2, '0')}`).test(p.ask), 'price in the words');
+    must(new RegExp(cents < 100 ? `${cents}¢` : `[€$]1\\.${String(cents % 100).padStart(2, '0')}`).test(p.ask), 'price in the words');
     go(0, cents, {});
     const n = /as few/.test(p.ask) ? Math.min(...all.map(count)) : nums(p.ask.replace(/\S+ with/, 'with'))[0],
       good = all.filter((w) => count(w) === n);
@@ -1078,7 +1078,7 @@ const LATER = [
   ['5-18', /across and up/i],
   ['1-18', /o'clock/],
   ['1-24', /half past|hand is between/],
-  ['2-26', /quarter/],
+  ['2-26', /20-cent|50-cent|quarter/],
 ];
 function level(p, id, seen) {
   const text = [p.ask, p.say, JSON.stringify(p.b), ...p.steps.map((s) => s.say)].join(' ');
@@ -1093,7 +1093,7 @@ function words(p) {
   must(p.hints.length >= 2 && p.hints.length <= 3 && p.aha?.say && p.tale?.length <= 110, 'needs 2 or 3 hints, an aha and a short story');
   for (const t of texts(p)) {
     must(typeof t === 'string' && t.trim() && !/undefined|NaN|null|\[object|Infinity|—|–|  /.test(t), 'broken words: ' + t);
-    must(!/[□=×÷+<>−*_{}[\]°¢$^]|\d\/\d/.test(spoken(t)), 'reads badly: ' + spoken(t));
+    must(!/[□=×÷+<>−*_{}[\]°¢€$^]|\d\/\d/.test(spoken(t)), 'reads badly: ' + spoken(t));
     must(t.length <= 420, 'too long: ' + t.length);
   }
   // a hint must not say the answer

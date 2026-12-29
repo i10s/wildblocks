@@ -590,7 +590,7 @@ export const PICTURES = {
     { k: 'clock', h: 12, m: 0, snap: 5, five: true, hands: 'set' },
   ],
   coins: [
-    'coins. q quarters, d dimes, n nickels, p pennies, b1 one dollar bills',
+    'coins. h 50c, q 20c, d 10c, n 5c, p 1c, b1 €1, b2 €2, b5 €5',
     { k: 'coins', q: 1, d: 2, p: 3 },
     { k: 'coins', tray: ['q', 'd', 'n', 'p'], hands: 'pay' },
   ],

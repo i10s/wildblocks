@@ -204,14 +204,6 @@ const lines = (o) => {
 };
 
 // ---------- things with a real size ----------
-const inchRuler = (n) =>
-  `<svg width="${n + 0.3}in" height="1.1in" viewBox="-150 0 ${(n + 0.3) * 1000} 1100"><rect x="-140" y="20" width="${n * 1000 + 280}" height="1040" rx="60" fill="#fff" stroke="#111"
-    stroke-width="24"/>${span(
-      n * 8 + 1,
-      (i) => `<path d="M${i * 125} 20V${i % 8 === 0 ? 560 : i % 4 === 0 ? 420 : i % 2 === 0 ? 310 : 210}" stroke="#111"
-      stroke-width="${i % 8 === 0 ? 20 : 12}"/>`,
-    ).join('')}${span(n + 1, (i) => `<text x="${i * 1000 + (i === n ? -110 : i ? 0 : 60)}" y="830" font-size="260" ${T}>${i}</text>`).join('')}<text
-        x="${n * 500}" y="980" font-size="130" ${T}>inches</text></svg>`;
 const cmRuler = (n) =>
   `<svg width="${n * 10 + 8}mm" height="28mm" viewBox="-40 0 ${n * 100 + 80} 280"><rect x="-36" y="5" width="${n * 100 + 72}" height="264" rx="16" fill="#fff" stroke="#111"
     stroke-width="6"/>${span(
@@ -225,10 +217,10 @@ const ruler = (o) => [
     o.g,
     'A real ruler',
     'Print this page at 100%, not "fit to page". Then it is exactly right.',
-    `<div><p class="note"><b>Check it first:</b> this line must be just as long as a bank card. If it is not, print again at 100%.</p><svg width="3.37in" height="0.3in" viewBox="0 0 3370 300"><path
+    `<div><p class="note"><b>Check it first:</b> this line must be just as long as a bank card (85.6 mm). If it is not, print again at 100%.</p><svg width="3.37in" height="0.3in" viewBox="0 0 3370 300"><path
       d="M8 150H3362M8 20V280M3362 20V280" stroke="#111" stroke-width="16"/></svg></div>
-  ${inchRuler(6)}${inchRuler(6)}${cmRuler(15)}${cmRuler(15)}<p class="note">${CUT} Glue it on a strip of cardboard and it lasts all year. Start measuring at the 0, not at the edge.</p>
-  <p class="note"><b>Monster hunt.</b> Find something that is about: &nbsp; 1 inch __________ &nbsp; 6 inches __________ &nbsp; 1 centimeter __________ &nbsp; 10 centimeters __________</p>`,
+  ${cmRuler(15)}${cmRuler(15)}${cmRuler(15)}${cmRuler(15)}<p class="note">${CUT} Glue it on a strip of cardboard and it lasts all year. Start measuring at the 0, not at the edge.</p>
+  <p class="note"><b>Monster hunt.</b> Find something that is about: &nbsp; 1 millimeter __________ &nbsp; 1 centimeter __________ &nbsp; 5 centimeters __________ &nbsp; 15 centimeters __________</p>`,
     'prof',
   ),
 ];
@@ -293,41 +285,45 @@ const clock = (o) => [
   ),
 ];
 const COINS = [
-  ['1¢', 'penny', 0.75, 10],
-  ['5¢', 'nickel', 0.835, 6],
-  ['10¢', 'dime', 0.705, 10],
-  ['25¢', 'quarter', 0.955, 8],
+  ['1c', 'cent', 16.25, 10],
+  ['2c', 'cents', 18.75, 5],
+  ['5c', 'cents', 21.25, 6],
+  ['10c', 'cents', 19.75, 10],
+  ['20c', 'cents', 22.25, 6],
+  ['50c', 'cents', 24.25, 4],
+  ['€1', 'euro', 23.25, 5, true],
+  ['€2', 'euros', 25.75, 4, true],
 ];
-const coin = ([t, name, size]) =>
-  `<svg width="${size}in" height="${size}in" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="50" cy="50" r="42" fill="none" stroke="#999"
-    stroke-width="1.500"/><text x="50" y="57" font-size="30" ${T}>${t}</text><text x="50" y="76" font-size="13" ${T}>${name}</text></svg>`;
+const coin = ([t, name, mm, , two]) =>
+  `<svg width="${mm}mm" height="${mm}mm" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="50" cy="50" r="${two ? 33 : 42}" fill="none" stroke="${two ? '#111' : '#999'}"
+    stroke-width="${two ? 2 : 1.5}"/><text x="50" y="57" font-size="28" ${T}>${t}</text><text x="50" y="76" font-size="13" ${T}>${name}</text></svg>`;
 const bill = (n) =>
-  `<svg width="3.5in" height="1.5in" viewBox="0 0 350 150"><rect x="3" y="3" width="344" height="144" rx="6" fill="#fff" stroke="#111" stroke-width="3"/><rect x="12" y="12" width="326" height="126"
+  `<svg width="84mm" height="38mm" viewBox="0 0 350 150"><rect x="3" y="3" width="344" height="144" rx="6" fill="#fff" stroke="#111" stroke-width="3"/><rect x="12" y="12" width="326" height="126"
     rx="4" fill="none" stroke="#999" stroke-width="1.500"/><ellipse cx="175" cy="78" rx="48" ry="54" fill="#fff" stroke="#111" stroke-width="2"/><svg x="133" y="34" width="84"
       height="84" viewBox="0 0 120 116">${face(n % 2 ? 'prof' : 'blip').replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>${[
-        [40, 44],
-        [310, 44],
-        [40, 128],
-        [310, 128],
+        [44, 44],
+        [306, 44],
+        [44, 128],
+        [306, 128],
       ]
-        .map(([x, y]) => `<text x="${x}" y="${y}" font-size="32" ${T}>$${n}</text>`)
-        .join('')}<text x="75" y="86" font-size="13" ${T}>MONSTER</text><text x="276" y="86" font-size="13" ${T}>PLAY MONEY</text></svg>`;
+        .map(([x, y]) => `<text x="${x}" y="${y}" font-size="30" ${T}>€${n}</text>`)
+        .join('')}<text x="75" y="86" font-size="13" ${T}>EURO</text><text x="276" y="86" font-size="13" ${T}>PLAY MONEY</text></svg>`;
 const money = (o) => [
   page(
     o.g,
-    'Play money: coins',
-    'As big as real coins, when you print at 100%.',
-    COINS.map((c) => `<div style="display:flex;flex-wrap:wrap;gap:0.14in">${span(c[3], () => coin(c)).join('')}</div>`).join('') +
-      `<p class="note">Color the pennies orange-brown and all the others grey. The dime is the smallest, but it is worth more than a nickel!</p><p
+    'Play money: euro coins',
+    'As big as real euro coins, when you print at 100%.',
+    COINS.map((c) => `<div style="display:flex;flex-wrap:wrap;gap:2.6mm">${span(c[3], () => coin(c)).join('')}</div>`).join('') +
+      `<p class="note">Color 1c, 2c and 5c copper-brown, 10c, 20c and 50c gold, and €1 and €2 silver and gold! Notice how 10c is smaller than 5c, yet worth twice as much.</p><p
         class="note"><b>Open a shop.</b> Put price tags on five toys. Take turns: one buys, one gives change.</p>`,
     'blip',
     CUT,
   ),
   page(
     o.g,
-    'Play money: bills',
+    'Play money: euro notes',
     'Only for the monster shop. Real shops will just burp at it.',
-    `<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.14in">${[1, 1, 1, 1, 1, 5, 5, 10, 10, 20].map(bill).join('')}</div>`,
+    `<div style="display:grid;grid-template-columns:1fr 1fr;gap:3.2mm">${[5, 5, 5, 5, 10, 10, 10, 20, 20, 50].map(bill).join('')}</div>`,
     'prof',
     CUT,
   ),

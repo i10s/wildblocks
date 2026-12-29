@@ -38,7 +38,7 @@ export function sayable(text) {
       end = m[3],
       c = w.replace(/[.,!?]+$/, ''),
       f = /^(\d+)\/(\d+)$/.exec(c),
-      d = /^\$(\d+)(?:\.(\d\d))?$/.exec(c),
+      d = /^([€$])(\d+)(?:\.(\d\d))?$/.exec(c),
       t = /^(\d{1,2}):(\d\d)$/.exec(c);
     let s = w;
     if (SIGN[w]) s = SIGN[w];
@@ -46,7 +46,10 @@ export function sayable(text) {
       const p = PART[f[2]],
         n = +f[1];
       s = `${/^\d+$/.test(words[i - 1] || '') ? 'and ' : ''}${n === 1 && p ? 'one' : n} ${p ? p[n === 1 ? 0 : 1] : `over ${f[2]}`}${end}`;
-    } else if (d) s = `${+d[1] ? `${d[1]} dollar${d[1] === '1' ? '' : 's'}` : ''}${+d[1] && +d[2] ? ' and ' : ''}${+d[2] ? `${+d[2]} cents` : ''}${end}`;
+    } else if (d) {
+      const u = d[1] === '€' ? 'euro' : 'dollar';
+      s = `${+d[2] ? `${d[2]} ${u}${d[2] === '1' ? '' : 's'}` : ''}${+d[2] && +d[3] ? ' and ' : ''}${+d[3] ? `${+d[3]} cents` : ''}${end}`;
+    }
     else if (t) s = `${t[1]} ${t[2] === '00' ? "o'clock" : t[2][0] === '0' ? `oh ${t[2][1]}` : t[2]}${end}`;
     out += (out && i ? '' : '') + s + ' ';
   });

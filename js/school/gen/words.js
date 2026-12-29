@@ -507,25 +507,25 @@ export const FRACS = {
     '{A} eats {p} of a pizza. {B} eats another {q} of it. How much is gone?',
     '{A} paints {p} of the fence purple. {B} paints another {q} of it. How much of the fence is purple?',
     'A bucket is {p} full of slime. {A} pours in another {q} of a bucket. How full is it now?',
-    '{A} walks {p} of a mile, sits on a bee, and runs another {q} of a mile. How far did {A} get?',
+    '{A} walks {p} of a kilometer, sits on a bee, and runs another {q} of a kilometer. How far did {A} get?',
   ],
   '-': [
     'There is {p} of a mud pie left. {A} eats {q} of a pie. How much of a pie is left now?',
-    "{A}'s pencil is {p} of a foot long. The dog chews off {q} of a foot. How long is it now?",
+    "{A}'s pencil is {p} of a meter long. The dog chews off {q} of a meter. How long is it now?",
     'A bucket is {p} full of slime. {A} drinks {q} of a bucket. SLURP! How full is it now?',
-    "{A}'s snail crawls {p} of a mile. {B}'s snail crawls {q} of a mile. How much farther did {A}'s snail go?",
+    "{A}'s snail crawls {p} of a meter. {B}'s snail crawls {q} of a meter. How much farther did {A}'s snail go?",
   ],
 };
 export const COPIES = [
-  ['Every monster drinks {f} of a cup of slime juice. How many cups do {k} monsters drink?', 'cups'],
+  ['Every monster drinks {f} of a liter of slime juice. How many liters do {k} monsters drink?', 'liters'],
   ['One hop takes {A} {f} of a meter. How many meters is {k} hops?', 'meters'],
-  ['One mud pancake needs {f} of a cup of mud. How many cups of mud go into {k} pancakes?', 'cups'],
-  ['A baby dragon eats {f} of a pound of beans every day. How many pounds does it eat in {k} days?', 'pounds'],
+  ['One mud pancake needs {f} of a liter of mud. How many liters of mud go into {k} pancakes?', 'liters'],
+  ['A baby dragon eats {f} of a kilogram of beans every day. How many kilograms does it eat in {k} days?', 'kilograms'],
 ];
 export const PIECE = [
   '{p} of a pizza is left. {A} eats {q} of that. How much of a whole pizza is that?',
   '{p} of the garden is mud. Worms live in {q} of the mud. How much of the garden has worms?',
-  '{A} has {p} of a yard of ribbon and uses {q} of it for a fancy sock. How much of a yard is that?',
+  '{A} has {p} of a meter of ribbon and uses {q} of it for a fancy sock. How much of a meter is that?',
 ];
 export const SOME = [
   { x: 'food', t: '{A} has {N:x}. {f} of them are stinky. How many are stinky?' },
@@ -535,14 +535,14 @@ export const SOME = [
 ];
 // [story, one of what he has, what we count]
 export const SCOOPS = [
-  ['{A} has {k} cups of bird seed. Every bird gets {f} of a cup. How many birds can eat?', 'cup', 'birds'],
-  ['{A} has {k} feet of ribbon. One bow takes {f} of a foot. How many bows can {A} make?', 'foot', 'bows'],
+  ['{A} has {k} liters of bird seed. Every bird gets {f} of a liter. How many birds can eat?', 'liter', 'birds'],
+  ['{A} has {k} meters of ribbon. One bow takes {f} of a meter. How many bows can {A} make?', 'meter', 'bows'],
   ['There are {k} pizzas. Every monster gets {f} of a pizza. How many monsters get to eat?', 'pizza', 'monsters'],
-  ['{A} has {k} gallons of slime. A slime ball takes {f} of a gallon. How many slime balls is that?', 'gallon', 'slime balls'],
+  ['{A} has {k} liters of slime. A slime ball takes {f} of a liter. How many slime balls is that?', 'liter', 'slime balls'],
 ];
 export const SPLIT = [
   'There is {f} of a pie left. {k} monsters share it fairly. How much of a pie does each one get?',
-  '{A} has {f} of a pound of glitter and splits it into {k} equal bags. How much of a pound is in each bag?',
+  '{A} has {f} of a kilogram of glitter and splits it into {k} equal bags. How much of a kilogram is in each bag?',
   '{f} of the garden is for carrots. {k} rabbits split that part evenly. How much of the garden does each rabbit get?',
 ];
 export const DECS = {
@@ -557,25 +557,25 @@ export const DECS = {
     '{A} has {hi} liters of swamp juice. The dog laps up {lo} liters. How many liters are left?',
   ],
   x: [
-    'One rubber chicken weighs {x} pounds. How much do {k} of them weigh?',
+    'One rubber chicken weighs {x} kilograms. How much do {k} of them weigh?',
     '{A} hops {x} meters every time. How many meters is {k} hops?',
     'One bucket holds {x} liters of slime. How many liters fill {k} buckets?',
   ],
   '/': [
     '{k} monsters share {n} liters of slime juice fairly. How many liters does each one get?',
     '{A} cuts a {n} meter noodle into {k} equal pieces. How many meters long is each piece?',
-    '{k} rubber chickens weigh {n} pounds together, and they are all the same. How many pounds is one?',
+    '{k} rubber chickens weigh {n} kilograms together, and they are all the same. How many kilograms is one?',
   ],
   // a dot on both sides: an area or a price, and how many small ones fit
   xx: [
     'A slime rug is {x} meters long and {y} meters wide. How many square meters does it cover?',
-    'Goo costs {x} dollars a pound. {A} buys {y} pounds. How many dollars is that?',
+    'Goo costs {x} euros a kilogram. {A} buys {y} kilograms. How many euros is that?',
     'A snail crawls {x} meters every hour. It crawls for {y} hours. How many meters is that?',
   ],
   '//': [
     '{A} has {n} liters of slime and fills cups of {x} liters each. How many cups is that?',
     'A {n} meter noodle is cut into pieces of {x} meters each. How many pieces is that?',
-    '{A} carries {n} pounds of rubber chickens. Each one weighs {x} pounds. How many chickens is that?',
+    '{A} carries {n} kilograms of rubber chickens. Each one weighs {x} kilograms. How many chickens is that?',
   ],
 };
 // {U} grams, kilograms or liters, {W} what it is, {box} what it comes in
@@ -728,5 +728,5 @@ export const EXTRA = [
   'There are {e} clouds in the sky.',
   'It is {e} minutes before lunch.',
   'The Professor is wearing {e} bow ties.',
-  "{B}'s tail is {e} feet long.",
+  "{B}'s tail is {e} meters long.",
 ];

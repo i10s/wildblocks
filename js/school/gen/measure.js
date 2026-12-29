@@ -7,7 +7,7 @@ const def = section('Measuring, time and money'),
   M = '−',
   eq = (t) => ({ k: 'eq', t });
 const LONGS = ['worm', 'pencil', 'crayon', 'snake', 'ribbon', 'tongue'],
-  UN = { in: 'inches', cm: 'centimeters', ft: 'feet', m: 'meters', yd: 'yards' };
+  UN = { cm: 'centimeters', mm: 'millimeters', dm: 'decimeters', m: 'meters', km: 'kilometers', in: 'centimeters', ft: 'meters', yd: 'meters' };
 
 // ---------- comparing ----------
 def('longer', {
@@ -252,8 +252,8 @@ def('lay_blocks', {
   },
 });
 const RL = (r, a) => {
-    const unit = a.unit || pick(r, ['in', 'cm']),
-      len = a.len || (unit === 'in' ? 8 : 15),
+    const unit = !a.unit || a.unit === 'in' ? 'cm' : a.unit,
+      len = a.len || ((a.sub || 1) > 1 ? 8 : 15),
       sub = a.sub || 1,
       max = Math.min(a.max ?? len, len);
     return { unit, len, sub, max, t: pick(r, LONGS) };
@@ -267,8 +267,8 @@ const RL = (r, a) => {
 def('ruler_read', {
   c: ['2.MD.A.1', '3.MD.B.4', '2.MD.A.2'],
   about: 'Read the ruler. How long is it?',
-  args: { unit: 'in or cm', max: 'longest', sub: 'parts in every inch: 1, 2 or 4', offset: 'true: it does not start at zero' },
-  ex: [{ unit: 'in' }, { unit: 'cm', offset: true }, { unit: 'in', sub: 4, max: 5 }],
+  args: { unit: 'cm, mm or m', max: 'longest', sub: 'parts in every centimeter: 1, 2 or 4', offset: 'true: it does not start at zero' },
+  ex: [{ unit: 'cm' }, { unit: 'cm', offset: true }, { unit: 'cm', sub: 4, max: 5 }],
   run(r, a) {
     const L = RL(r, a),
       from = a.offset ? ri(r, 1, 3) : 0,
@@ -303,7 +303,7 @@ def('ruler_read', {
           say: from
             ? `From ${from} to ${from + size} is ${size}.`
             : L.sub > 1
-              ? `Every inch has ${L.sub} parts. It ends at ${ans}.`
+              ? `Every centimeter has ${L.sub} parts. It ends at ${ans}.`
               : `It ends at ${ans}.`,
           b: { ...b, name: String(ans) },
         },
@@ -314,8 +314,8 @@ def('ruler_read', {
 def('ruler_flag', {
   c: ['2.MD.A.1', '3.MD.B.4'],
   about: 'Drag the flag to where the thing ends.',
-  args: { unit: 'in or cm', max: 'longest', sub: '1, 2 or 4' },
-  ex: [{ unit: 'cm' }, { unit: 'in', sub: 4, max: 6 }],
+  args: { unit: 'cm, mm or m', max: 'longest', sub: '1, 2 or 4' },
+  ex: [{ unit: 'cm' }, { unit: 'cm', sub: 4, max: 6 }],
   run(r, a) {
     const L = RL(r, a),
       n = ri(r, 2 * L.sub, L.max * L.sub) / L.sub,
@@ -361,8 +361,8 @@ def('ruler_draw', {
 def('len_diff', {
   c: ['2.MD.A.4'],
   about: 'How much longer is one than the other?',
-  args: { unit: 'in or cm', max: 'longest' },
-  ex: [{ unit: 'cm' }, { unit: 'in' }],
+  args: { unit: 'cm or m', max: 'longest' },
+  ex: [{ unit: 'cm' }],
   run(r, a) {
     const L = RL(r, a),
       [t1, t2] = shuffle(r, LONGS).slice(0, 2),
@@ -400,7 +400,7 @@ def('len_diff', {
 });
 // One big unit over the little ones that fit in it, as many as there really are.
 const unitBars = (big, sm, fit) => {
-  const one = { feet: '1 foot', meters: '1 meter', yards: '1 yard', inches: '1 inch' }[big],
+  const one = { meters: '1 meter', decimeters: '1 decimeter', centimeters: '1 centimeter', kilometers: '1 kilometer' }[big],
     few = fit <= 12 && fit % 1 === 0;
   return few
     ? {
@@ -412,7 +412,7 @@ const unitBars = (big, sm, fit) => {
         ],
         cap: `${one} = ${fit} ${sm}`,
       }
-    : { k: 'word', big: one, small: fit === 100 ? '100 centimeters' : '2 and a half centimeters' };
+    : { k: 'word', big: one, small: `${fit} ${sm}` };
 };
 def('unit_size', {
   c: ['2.MD.A.2', '3.MD.A.2', '4.MD.A.1', '1.MD.A.2'],
@@ -421,10 +421,10 @@ def('unit_size', {
   ex: [{}],
   run(r) {
     const [big, sm, fit] = pick(r, [
-        ['feet', 'inches', 12],
-        ['inches', 'centimeters', 2.5],
         ['meters', 'centimeters', 100],
-        ['yards', 'feet', 3],
+        ['centimeters', 'millimeters', 10],
+        ['decimeters', 'centimeters', 10],
+        ['meters', 'decimeters', 10],
       ]),
       t = pick(r, ['door', 'table', 'whale', 'rug']),
       more = chance(r, 0.6);
@@ -438,10 +438,7 @@ def('unit_size', {
       ]),
       steps: [
         {
-          say:
-            fit % 1
-              ? `One inch is as long as 2 and a half centimeters.`
-              : `One ${{ feet: 'foot', meters: 'meter', yards: 'yard' }[big]} is as long as ${fit} ${sm}.`,
+          say: `One ${{ meters: 'meter', decimeters: 'decimeter', centimeters: 'centimeter' }[big]} is as long as ${fit} ${sm}.`,
           b: unitBars(big, sm, fit),
         },
         { say: `Little units, big number. Big units, little number.`, b: { k: 'word', big: more ? sm : big } },
@@ -450,16 +447,16 @@ def('unit_size', {
   },
 });
 const GUESS = [
-  ['a pencil', '7 inches', '7 feet', '70 inches'],
-  ['a door', '7 feet', '7 inches', '70 feet'],
-  ['a real whale', '50 feet', '5 inches', '5 feet'],
-  ['a banana', '7 inches', '7 feet', '70 inches'],
+  ['a pencil', '18 centimeters', '18 meters', '2 centimeters'],
+  ['a door', '2 meters', '2 centimeters', '20 meters'],
+  ['a real whale', '15 meters', '15 centimeters', '15 millimeters'],
+  ['a banana', '18 centimeters', '18 meters', '18 millimeters'],
   ['a school bus', '12 meters', '12 centimeters', '120 meters'],
-  ['a bug', '2 centimeters', '2 meters', '200 centimeters'],
+  ['a bug', '8 millimeters', '8 meters', '80 centimeters'],
   ['a bed', '2 meters', '2 centimeters', '20 meters'],
-  ['your shoe', '8 inches', '8 feet', '80 inches'],
+  ['your shoe', '20 centimeters', '20 meters', '2 centimeters'],
   ['a fork', '18 centimeters', '18 meters', '2 centimeters'],
-  ['a grown-up', '6 feet', '6 inches', '60 feet'],
+  ['a grown-up', '170 centimeters', '17 centimeters', '17 meters'],
 ];
 def('len_guess', {
   c: ['2.MD.A.3'],
@@ -478,8 +475,8 @@ def('len_guess', {
       ]),
       steps: [
         {
-          say: 'An inch is about as wide as a bottle cap. A foot is about as long as a grown-up shoe. A meter is about one big step.',
-          b: { k: 'word', big: 'picture it', small: 'bottle cap: 1 inch. grown-up shoe: 1 foot. big step: 1 meter' },
+          say: 'A millimeter is as thick as a coin. A centimeter is as wide as your pinky. A meter is one big step.',
+          b: { k: 'word', big: 'picture it', small: 'coin edge: 1 mm. pinky: 1 cm. big step: 1 m' },
         },
         { say: `${t[0].toUpperCase() + t.slice(1)} is about ${ans}.`, b: { k: 'word', big: ans } },
       ],
@@ -749,7 +746,17 @@ def('time_between', {
 });
 
 // ---------- money ----------
-const CN = { q: 'quarter', d: 'dime', n: 'nickel', p: 'penny', h: 'half dollar', b1: 'dollar bill', b5: 'five dollar bill' };
+const CN = {
+  h: 'big gold euro coin',
+  q: 'medium gold euro coin',
+  d: 'small gold euro coin',
+  n: 'big copper euro coin',
+  c2: 'medium copper euro coin',
+  p: 'tiny copper euro coin',
+  b1: 'silver-and-gold euro coin',
+  b2: 'gold-and-silver euro coin',
+  b5: 'grey euro note',
+};
 def('coin_name', {
   c: ['2.MD.C.8', '1.NBT.B.2'],
   about: 'How much is this coin worth?',
@@ -763,18 +770,18 @@ def('coin_name', {
       b: { k: 'coins', [k]: 1 },
       ans: v,
       unit: 'cents',
-      slips: [1, 5, 10, 25]
+      slips: [1, 5, 10, 20]
         .filter((q) => q !== v)
         .map((q) =>
           slip(
             'coin-mixup',
             q,
-            k === 'd' ? 'It is small, but it is worth more than a nickel!' : `Look at the size and the color. This is a ${CN[k]}.`,
+            k === 'd' ? 'It is smaller than the copper coin, yet it is worth more!' : `Look at the size and the color: the ${CN[k]}.`,
           ),
         ),
       steps: [
-        { say: `This is a ${CN[k]}.`, b: { k: 'coins', [k]: 1 } },
-        { say: `A ${CN[k]} is worth ${v} cent${v > 1 ? 's' : ''}.`, b: { k: 'coins', [k]: 1, val: true } },
+        { say: `Look at the color and size: the ${CN[k]}.`, b: { k: 'coins', [k]: 1 } },
+        { say: `The ${CN[k]} is worth ${v} cent${v > 1 ? 's' : ''}.`, b: { k: 'coins', [k]: 1, val: true } },
       ],
     };
   },
@@ -834,7 +841,7 @@ def('money_count', {
       ...(a.bills ? { type: 'money', ans: moneyText(c) } : { ans: c, unit: 'cents' }),
       slips: [
         slip('coin-count', a.bills ? moneyText(cnt(o)) : cnt(o)),
-        nd && slip('coin-mixup', a.bills ? moneyText(nd) : nd, 'The little dime is 10. The bigger nickel is 5.'),
+        nd && slip('coin-mixup', a.bills ? moneyText(nd) : nd, 'The little gold coin is 10. The bigger copper coin is 5.'),
         slip('missed-one', a.bills ? moneyText(c - CENTS[l.at(-1)[0]]) : c - CENTS[l.at(-1)[0]], 'One coin got left out.'),
         slip('off-by-one', a.bills ? moneyText(c + 5) : o.n || o.q ? c + 5 : c + 1),
       ],
@@ -916,10 +923,10 @@ def('pay_price', {
   c: ['2.MD.C.8', '4.MD.A.2'],
   about: 'Something silly costs money. Pay the exact price from the tray.',
   args: {
-    max: 'most cents (a price in dollars when bills is true)',
+    max: 'most cents (a price in euros when bills is true)',
     min: 'fewest',
     coins: 'coins in the tray, like ["q","d","n","p"]',
-    bills: 'true: whole dollars, with $20, $10, $5 and $1 bills',
+    bills: 'true: whole euros, with €20, €10, €5 and €1',
   },
   ex: [{ max: 99 }, { max: 50, coins: ['d', 'n', 'p'] }, { bills: true, max: 60 }],
   run(r, a) {
@@ -932,22 +939,22 @@ def('pay_price', {
         (v) => fewest(v, tray) && cnt(fewest(v, tray)) >= 2 && cnt(fewest(v, tray)) <= 12,
       ),
       best = fewest(c, tray),
-      w = a.bills ? `$${c / 100}` : cash(c),
+      w = a.bills ? `€${c / 100}` : cash(c),
       t = pick(r, SELL),
       b = { k: 'coins', tray };
     return {
       story: true,
       ask: `${t} costs ${w}. Pay for it!`,
-      say: `${t} costs ${a.bills ? `${c / 100} dollars` : `${c} cents`}. Put down just the right money.`,
+      say: `${t} costs ${a.bills ? `${c / 100} euros` : `${c} cents`}. Put down just the right money.`,
       mode: 'build',
       b: { ...b, sum: c > 2000 || (!a.bills && c <= 50), hands: 'pay' },
       ans: { cents: c },
       sit: 'money',
       find: 'pay',
       slips: [
-        ...(a.bills ? [100, 500, 1000, 2000] : [1, 5, 10, 25]).flatMap((v) => [
-          c - v > 0 && slip('missed-one', { cents: c - v }, `The shop monster shakes its head. It needs ${a.bills ? `$${v / 100}` : `${v}¢`} more.`),
-          slip('step-too-far', { cents: c + v }, `That is ${a.bills ? `$${v / 100}` : `${v}¢`} too much! Take some back.`),
+        ...(a.bills ? [100, 500, 1000, 2000] : [1, 5, 10, 20]).flatMap((v) => [
+          c - v > 0 && slip('missed-one', { cents: c - v }, `The shop monster shakes its head. It needs ${a.bills ? `€${v / 100}` : `${v}¢`} more.`),
+          slip('step-too-far', { cents: c + v }, `That is ${a.bills ? `€${v / 100}` : `${v}¢`} too much! Take some back.`),
         ]),
         slip('coin-count', { count: a.bills ? c / 100 : c }, 'You counted pieces of money. Count what they are worth.'),
       ],
@@ -972,12 +979,12 @@ def('money_change', {
       cents = f === 100,
       w = (v) => (cents ? `${v}¢` : moneyText(v));
     return {
-      ask: `The ${t} costs ${w(c)}. You pay ${f === 100 ? '$1.00' : moneyText(f)}. How much do you get back?`,
+      ask: `The ${t} costs ${w(c)}. You pay ${f === 100 ? '€1.00' : moneyText(f)}. How much do you get back?`,
       ...(cents ? { ans: d, unit: 'cents' } : { type: 'money', ans: moneyText(d) }),
       slips: [
         slip('used-total', cents ? c : moneyText(c), 'That is what it costs. What is left of your money?'),
         slip('extra-ten', cents ? d + 10 : moneyText(d + 10)),
-        slip('extra-ten', cents ? d + 100 : moneyText(d + 100), 'Check the dollars. One too many!'),
+        slip('extra-ten', cents ? d + 100 : moneyText(d + 100), 'Check the euros. One too many!'),
       ],
       steps: [
         {
@@ -1089,8 +1096,8 @@ def('scale_read', {
 def('scale_set', {
   c: ['3.MD.A.2'],
   about: 'Turn the needle to the right weight.',
-  args: { max: 'biggest number', step: 'one line', unit: 'g, kg, lb or oz' },
-  ex: [{ max: 20, unit: 'lb', step: 1 }],
+  args: { max: 'biggest number', step: 'one line', unit: 'g or kg' },
+  ex: [{ max: 20, unit: 'kg', step: 1 }],
   run(r, a) {
     const S = scaleOf(r, a, [10, 20]),
       u = a.unit || 'kg',
@@ -1163,16 +1170,17 @@ const CV = {
     ['m', 'cm', 100],
     ['km', 'm', 1000],
     ['cm', 'mm', 10],
+    ['dm', 'cm', 10],
+    ['m', 'dm', 10],
     ['kg', 'g', 1000],
     ['L', 'mL', 1000],
   ],
   us: [
-    ['ft', 'in', 12],
-    ['yd', 'ft', 3],
-    ['lb', 'oz', 16],
-    ['gallons', 'quarts', 4],
-    ['quarts', 'pints', 2],
-    ['pints', 'cups', 2],
+    ['m', 'cm', 100],
+    ['cm', 'mm', 10],
+    ['dm', 'cm', 10],
+    ['kg', 'g', 1000],
+    ['L', 'mL', 1000],
   ],
   time: [
     ['hours', 'minutes', 60],
@@ -1183,11 +1191,11 @@ const CV = {
 };
 def('convert', {
   c: ['4.MD.A.1', '5.MD.A.1', '3.MD.A.2'],
-  about: 'Change units: 3 ft is how many inches?',
-  args: { sys: 'metric, us or time', dir: 'down (big to small) or up', max: 'biggest number of the big unit', dec: 'true: decimals, like 1.5 m' },
-  ex: [{ sys: 'metric', dir: 'down' }, { sys: 'us', dir: 'down' }, { sys: 'metric', dir: 'up', dec: true }, { sys: 'time' }],
+  about: 'Change units: 3 m is how many centimeters?',
+  args: { sys: 'metric or time', dir: 'down (big to small) or up', max: 'biggest number of the big unit', dec: 'true: decimals, like 1.5 m' },
+  ex: [{ sys: 'metric', dir: 'down' }, { sys: 'metric', dir: 'up', dec: true }, { sys: 'time' }],
   run(r, a) {
-    const [B, S, k] = pick(r, CV[a.sys || pick(r, ['metric', 'us', 'time'])]),
+    const [B, S, k] = pick(r, CV[a.sys || pick(r, ['metric', 'time'])]),
       dn = (a.dir || 'down') === 'down',
       n = a.dec && k >= 10 && k !== 12 && k !== 16 && k !== 24 && k !== 60 ? rnd(ri(r, 11, 99) / 10) : ri(r, 2, a.max ?? 9),
       sm = rnd(n * k),
@@ -1244,6 +1252,7 @@ def('convert', {
 });
 const LONGU = {
     m: 'meters',
+    dm: 'decimeters',
     cm: 'centimeters',
     km: 'kilometers',
     mm: 'millimeters',
@@ -1257,14 +1266,14 @@ const LONGU = {
     lb: 'pounds',
     oz: 'ounces',
   },
-  ONE1 = { m: 'meter', cm: 'centimeter', km: 'kilometer', kg: 'kilogram', L: 'liter', ft: 'foot', yd: 'yard', lb: 'pound' };
+  ONE1 = { m: 'meter', dm: 'decimeter', cm: 'centimeter', km: 'kilometer', kg: 'kilogram', L: 'liter', ft: 'foot', yd: 'yard', lb: 'pound' };
 def('convert_table', {
   c: ['4.MD.A.1', '5.MD.A.1'],
   about: 'Fill in a table of units.',
-  args: { sys: 'metric, us or time' },
-  ex: [{ sys: 'us' }],
+  args: { sys: 'metric or time' },
+  ex: [{ sys: 'metric' }],
   run(r, a) {
-    const [B, S, k] = pick(r, CV[a.sys || 'us']),
+    const [B, S, k] = pick(r, CV[a.sys || 'metric']),
       s = ri(r, 1, 3),
       l = [s, s + 1, s + 2, s + 3];
     return {
@@ -1327,11 +1336,11 @@ def('area_count', {
 def('area_rect', {
   c: ['3.MD.C.7', '4.MD.A.3'],
   about: 'Area of a rectangle from its sides.',
-  args: { max: 'longest side', unit: 'ft, m, cm or in', bare: 'true: no squares drawn' },
+  args: { max: 'longest side', unit: 'm or cm', bare: 'true: no squares drawn' },
   ex: [{ max: 9 }, { max: 20, bare: true }],
   run(r, a) {
     const [w, h] = rectOf(r, a.max ?? 9),
-      u = a.unit || pick(r, ['ft', 'm', 'cm']),
+      u = !a.unit || a.unit === 'ft' || a.unit === 'in' ? pick(r, ['m', 'cm']) : a.unit,
       pic = (o) =>
         h <= 12 && w <= 20
           ? { k: 'array', as: 'tiles', r: h, c: w, sides: [`${w} ${u}`, `${h} ${u}`], ...o }
@@ -1443,7 +1452,7 @@ def('perimeter', {
   args: { max: 'longest side', shape: 'rect, square or any (3 to 5 sides)', sides: 'for any: exactly 3, 4 or 5 sides' },
   ex: [{ max: 10 }, { max: 9, shape: 'any' }],
   run(r, a) {
-    const u = pick(r, ['ft', 'm', 'cm']),
+    const u = pick(r, ['m', 'cm']),
       k = a.shape || 'rect';
     if (k === 'any') {
       // the longest side has to be clearly shorter than the others together, or the shape cannot close
@@ -1508,13 +1517,13 @@ def('side_missing', {
       ),
       ar = (a.of || pick(r, ['area', 'perimeter'])) === 'area',
       T = ar ? w * h : 2 * (w + h),
-      pic = { k: 'array', as: 'tiles', r: Math.min(h, 12), c: Math.min(w, 20), blankin: true, sides: [`${w} ft`, '?'] };
+      pic = { k: 'array', as: 'tiles', r: Math.min(h, 12), c: Math.min(w, 20), blankin: true, sides: [`${w} m`, '?'] };
     return {
       ask: `The ${ar ? 'area' : 'perimeter'} is ${T}. One side is ${w}. What is the other side?`,
-      say: `The ${ar ? 'area is ' + T + ' square feet' : 'perimeter is ' + T + ' feet'}. One side is ${w} feet. How long is the other side?`,
+      say: `The ${ar ? 'area is ' + T + ' square meters' : 'perimeter is ' + T + ' meters'}. One side is ${w} meters. How long is the other side?`,
       b: pic,
       ans: h,
-      unit: 'ft',
+      unit: 'm',
       slips: [
         slip('subtracted', T - w, ar ? `${w} times what makes ${T}?` : `There are two sides of ${w}. Take them both away.`),
         !ar && slip('one-step', T - 2 * w, 'That is both missing sides together. Share it by 2.'),
@@ -1524,11 +1533,11 @@ def('side_missing', {
       steps: ar
         ? [
             { say: `${w} times what is ${T}?`, b: eq(`${w} ${X} □ = ${T}`) },
-            { say: `${w} times ${h} is ${T}.`, b: { ...pic, sides: [`${w} ft`, `${h} ft`] } },
+            { say: `${w} times ${h} is ${T}.`, b: { ...pic, sides: [`${w} m`, `${h} m`] } },
           ]
         : [
             { say: `Two sides are ${w}. That is ${2 * w}. ${T} minus ${2 * w} is ${T - 2 * w}.`, b: eq(`${T} ${M} ${2 * w} = ${T - 2 * w}`) },
-            { say: `The other two sides share that. ${h} each.`, b: { ...pic, sides: [`${w} ft`, `${h} ft`] } },
+            { say: `The other two sides share that. ${h} each.`, b: { ...pic, sides: [`${w} m`, `${h} m`] } },
           ],
     };
   },
@@ -1721,11 +1730,11 @@ def('volume_count', {
 def('volume_box', {
   c: ['5.MD.C.5'],
   about: 'Volume from length, width and height.',
-  args: { max: 'longest side, up to 10', unit: 'cm, in, ft or m' },
+  args: { max: 'longest side, up to 10', unit: 'cm or m' },
   ex: [{ max: 6 }],
   run(r, a) {
     const [l, w, h] = boxOf(r, a.max ?? 6),
-      u = a.unit || pick(r, ['cm', 'in', 'ft']);
+      u = !a.unit || a.unit === 'in' || a.unit === 'ft' ? pick(r, ['cm', 'm']) : a.unit;
     return {
       ask: 'What is the volume?',
       say: `The box is ${l} ${UN[u]} long, ${w} ${UN[u]} wide and ${h} ${UN[u]} tall. What is the volume?`,

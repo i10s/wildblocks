@@ -7,7 +7,7 @@ import { problem } from './ask.js';
 import { STOP } from './player.js';
 import { line } from './lines.js';
 
-export async function placement(pl, S) {
+export async function placement(pl, S, o = {}) {
   await Promise.all([0, 1, 2, 3, 4, 5].map(load));
   const r = rng(hashSeed(Date.now()));
   try {
@@ -17,10 +17,13 @@ export async function placement(pl, S) {
     await pl.tell(line('place'), { mood: 'cheer', label: 'Let us play!' });
     pl.clear();
     pl.show(null);
-    pl.setAsk(line('grade?'));
-    pl.say(line('grade?'), { where: 'ask', mood: 'talk', after: 'listen' }).catch(() => {});
-    const guess = await pl.answer({ mode: 'pick', opts: [['K', 'Kindergarten'], ['1st', 'grade'], ['2nd', 'grade'], ['3rd', 'grade'], ['4th', 'grade'], ['5th', 'grade'], ['?', 'Not sure']].map(([t,
-      sub], i) => ({ v: i, t, sub })) });
+    let guess = o.grade != null && o.grade >= 0 && o.grade <= 5 ? o.grade : null;
+    if (guess == null) {
+      pl.setAsk(line('grade?'));
+      pl.say(line('grade?'), { where: 'ask', mood: 'talk', after: 'listen' }).catch(() => {});
+      guess = await pl.answer({ mode: 'pick', opts: [['K', 'Kindergarten'], ['1st', 'grade'], ['2nd', 'grade'], ['3rd', 'grade'], ['4th', 'grade'], ['5th', 'grade'], ['?', 'Not sure']].map(([t,
+        sub], i) => ({ v: i, t, sub })) });
+    }
     const all = guess > 5 ? 14 : 10;
     const res = await findLevels(async (w, p, n) => {
       pl.turn();

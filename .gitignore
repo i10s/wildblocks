@@ -3,5 +3,6 @@ __pycache__
 art/src
 audio
 out
+.data
 .env*
 .DS_Store

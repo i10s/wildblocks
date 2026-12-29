@@ -7,13 +7,13 @@ const N = +process.argv[2] || 200,
   only = process.argv[3];
 
 // ---------- numbers out of words ----------
-const NUM = '(?:\\d+/\\d+|\\$?\\d[\\d,]*(?:\\.\\d+)?¢?)(?![\\w/])';
+const NUM = '(?:\\d+/\\d+|[€$]?\\d[\\d,]*(?:\\.\\d+)?¢?)(?![\\w/])';
 const val = (t) => {
   let s = String(t).replace(/,/g, '').trim();
   if (/^\d+ \d+\/\d+$/.test(s)) return +s.split(' ')[0] + val(s.split(' ')[1]);
   if (/^\d+\/\d+$/.test(s)) return s.split('/')[0] / s.split('/')[1];
   if (s.endsWith('¢')) return +s.slice(0, -1) / 100;
-  return +s.replace('$', '');
+  return +s.replace(/[€$]/, '');
 };
 const near = (a, b) => Math.abs(a - b) < 1e-6;
 const MIX = `(?:\\d+ \\d+/\\d+|${NUM})`;
@@ -23,6 +23,7 @@ const PLACE = {
   thousand: 1000,
   whole: 1,
   dollar: 1,
+  euro: 1,
   dime: 0.1,
   tenth: 0.1,
   hundredth: 0.01,

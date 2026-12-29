@@ -990,26 +990,26 @@ function dollarStory(r, a) {
   const [x, y, n] = join(r, { max: 50, ...a }),
     [A, B] = names(r, 2, true),
     [p, q] = shuffle(r, TOYS),
-    $ = (v) => `$${commas(v)}`,
+    $ = (v) => `€${commas(v)}`,
     cap = (t) => t[0].toUpperCase() + t.slice(1),
     k = ri(r, 0, 3),
     [t, ans, up, nm] = [
-      [`${A} buys ${p} for ${$(x)} and ${q} for ${$(y)}. How many dollars does ${A} pay?`, n, true, ['first', 'second']],
-      [`${A} has ${$(n)}. ${cap(p)} costs ${$(x)}. How many dollars are left?`, y, false, ['spent', 'left']],
-      [`${cap(p)} costs ${$(n)}. ${A} has only ${$(x)}. How many more dollars does ${A} need?`, y, false, ['has', 'needs']],
-      [`${A} saves ${$(x)}. Then ${B} finds ${$(y)} under the couch. How many dollars do they have together?`, n, true, [A, B]],
+      [`${A} buys ${p} for ${$(x)} and ${q} for ${$(y)}. How many euros does ${A} pay?`, n, true, ['first', 'second']],
+      [`${A} has ${$(n)}. ${cap(p)} costs ${$(x)}. How many euros are left?`, y, false, ['spent', 'left']],
+      [`${cap(p)} costs ${$(n)}. ${A} has only ${$(x)}. How many more euros does ${A} need?`, y, false, ['has', 'needs']],
+      [`${A} saves ${$(x)}. Then ${B} finds ${$(y)} under the couch. How many euros do they have together?`, n, true, [A, B]],
     ][k];
   return story(r, {
     ask: t,
     ans,
-    unit: ans === 1 ? 'dollar' : 'dollars',
+    unit: ans === 1 ? 'euro' : 'euros',
     sit: 'money',
     find: up ? 'join' : 'leave',
     fit: up ? fitParts('?', x, y, nm) : fitParts(n, x, '?', nm),
     slips: up ? addSlips(x, y) : subSlips(n, x),
     steps: [
       {
-        say: up ? 'Two parts. Put the dollars together.' : `${$(n)} is the whole. ${$(x)} is one part.`,
+        say: up ? 'Two parts. Put the euros together.' : `${$(n)} is the whole. ${$(x)} is one part.`,
         b: bar2(up ? '?' : n, [x, up ? y : '?'], nm),
       },
       {
@@ -1098,7 +1098,7 @@ def('story_money', {
             find: 'join',
             slips: [slip('forgot-ten', moneyText(t - 100)), slip('subtracted', p !== q ? moneyText(Math.abs(p - q)) : null)],
             steps: [
-              { say: 'Dollars with dollars, cents with cents.', b: { k: 'eq', t: `${moneyText(p)} + ${moneyText(q)}` } },
+              { say: 'Euros with euros, cents with cents.', b: { k: 'eq', t: `${moneyText(p)} + ${moneyText(q)}` } },
               { say: `That is ${moneyText(t)}.`, b: { k: 'eq', t: `${moneyText(p)} + ${moneyText(q)} = ${moneyText(t)}` } },
             ],
           },
@@ -1184,12 +1184,12 @@ function twoFloors(r, a) {
     tiles = { k: 'array', as: 'tiles', r: h, c: w + v, cutc: w };
   return story(r, {
     ask: pick(r, [
-      `${A}'s mud pit is ${w} feet by ${h} feet. ${B} digs another one right next to it, ${v} feet by ${h} feet. How many square feet of mud is that in all?`,
-      `A room has two rugs, side by side. One is ${w} feet by ${h} feet, the other is ${v} feet by ${h} feet. How many square feet do they cover?`,
-      `${A} paints a wall that is ${w} feet wide and ${h} feet tall. ${B} paints the next one, ${v} feet wide and ${h} feet tall. How many square feet get painted?`,
+      `${A}'s mud pit is ${w} meters by ${h} meters. ${B} digs another one right next to it, ${v} meters by ${h} meters. How many square meters of mud is that in all?`,
+      `A room has two rugs, side by side. One is ${w} meters by ${h} meters, the other is ${v} meters by ${h} meters. How many square meters do they cover?`,
+      `${A} paints a wall that is ${w} meters wide and ${h} meters tall. ${B} paints the next one, ${v} meters wide and ${h} meters tall. How many square meters get painted?`,
     ]),
     ans: n,
-    unit: 'square feet',
+    unit: 'square meters',
     sit: 'two-areas',
     find: 'area',
     slips: [
@@ -1218,21 +1218,21 @@ def('story_area', {
       P = 2 * (w + h),
       T = ar
         ? pick(r, [
-            `${A}'s mud pit is ${w} feet long and ${h} feet wide. How many square feet of mud is that?`,
-            `${A} covers a floor with tiles that are one square foot. The floor is ${w} feet by ${h} feet. How many tiles?`,
-            `${A} paints a wall green. It is ${w} feet wide and ${h} feet tall. How many square feet get painted?`,
-            `A giant pancake is ${w} feet by ${h} feet. How many square feet of pancake is that?`,
+            `${A}'s mud pit is ${w} meters long and ${h} meters wide. How many square meters of mud is that?`,
+            `${A} covers a floor with tiles that are one square meter. The floor is ${w} meters by ${h} meters. How many tiles?`,
+            `${A} paints a wall green. It is ${w} meters wide and ${h} meters tall. How many square meters get painted?`,
+            `A giant pancake is ${w} meters by ${h} meters. How many square meters of pancake is that?`,
           ])
         : pick(r, [
-            `${A} puts a fence all around a mud pit. It is ${w} feet long and ${h} feet wide. How many feet of fence?`,
-            `A bug walks all the way around a rug that is ${w} feet long and ${h} feet wide. How many feet does it walk?`,
-            `${A} puts lights around the edge of a stage. It is ${w} feet by ${h} feet. How many feet of lights?`,
-            `A pig runs once around its pen. The pen is ${w} feet long and ${h} feet wide. How many feet is that?`,
+            `${A} puts a fence all around a mud pit. It is ${w} meters long and ${h} meters wide. How many meters of fence?`,
+            `A bug walks all the way around a rug that is ${w} meters long and ${h} meters wide. How many meters does it walk?`,
+            `${A} puts lights around the edge of a stage. It is ${w} meters by ${h} meters. How many meters of lights?`,
+            `A pig runs once around its pen. The pen is ${w} meters long and ${h} meters wide. How many meters is that?`,
           ]);
     return story(r, {
       ask: T,
       ans: ar ? w * h : P,
-      unit: ar ? 'square feet' : 'feet',
+      unit: ar ? 'square meters' : 'meters',
       sit: 'area',
       find: ar ? 'area' : 'perimeter',
       slips: ar
@@ -1243,7 +1243,7 @@ def('story_area', {
           say: ar ? 'Covering the inside is area.' : 'Going around the edge is perimeter.',
           b: big
             ? { k: 'array', as: 'area', rows: ar ? split(h) : [h], cols: ar ? split(w) : [w], hide: true }
-            : { k: 'array', as: 'tiles', r: h, c: w, blankin: !ar, sides: [`${w} ft`, `${h} ft`] },
+            : { k: 'array', as: 'tiles', r: h, c: w, blankin: !ar, sides: [`${w} m`, `${h} m`] },
         },
         {
           say: ar ? `${w} times ${h} is ${w * h}.` : `${w}, ${h}, ${w} and ${h} is ${P}.`,

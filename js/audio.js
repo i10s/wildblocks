@@ -74,7 +74,7 @@ function tick() {
 // ---------- voice ----------
 // Dot has recorded lines, plus every number and math word, so any problem can be read in the same voice.
 export const voiceFiles = {}; const vbuf = {}; let vox = null, voicePick = null, vq = 0;
-const numClips = (n) => n < 20 ? ['n' + n] : n < 100 ? ['n' + Math.floor(n / 10) * 10, ...(n % 10 ? ['n' + n % 10] : [])] : n < 1000 ? ['n' + Math.floor(n / 100), 'n100', ...(n % 100 ? numClips(n % 100) : [])] : [];
+const numClips = (n) => n < 20 ? ['n' + n] : n < 100 ? ['n' + Math.floor(n / 10) * 10, ...(n % 10 ? ['n' + n % 10] : [])] : n < 1000 ? ['n' + Math.floor(n / 100), 'n100', ...(n % 100 ? numClips(n % 100) : [])] : ['n1000'];
 // A line is a list of numbers and clip names, like [9, 'plus', 6, 'is', 15].
 export function factParts(f) {
   switch (f.op) {

@@ -969,8 +969,8 @@ def('story_profit', {
   c: ['5.NBT.B.7', '4.MD.A.2', '4.OA.A.3'],
   about: 'Run a snack stand: what comes in, what it costs, and what is left to keep.',
   args: {
-    max: 'biggest amount in dollars',
-    cents: 'false: whole dollars only',
+    max: 'biggest amount in euros',
+    cents: 'false: whole euros only',
     find: 'profit, cost (what it all costs), each (price of one) or any',
   },
   ex: [{ find: 'profit' }, { find: 'cost' }, { find: 'profit', cents: false }],
@@ -979,7 +979,7 @@ def('story_profit', {
       m = (a.max ?? 60) * 100,
       f = a.find && a.find !== 'any' ? a.find : pick(r, ['profit', 'cost']),
       [A] = names(r, 1, true),
-      T$ = (v) => (v % 100 ? moneyText(v) : `$${v / 100}`),
+      T$ = (v) => (v % 100 ? moneyText(v) : `€${v / 100}`),
       [k, p, x] = until(
         r,
         () => [ri(r, 4, 20), c ? 25 * ri(r, 3, 16) : 100 * ri(r, 1, 5), c ? 25 * ri(r, 6, 80) : 100 * ri(r, 2, 30)],

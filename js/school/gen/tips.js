@@ -3,7 +3,7 @@
 import { SLIPS, toNum, commas, word, parts, cash, plural } from './kit.js';
 
 // ---------- what kind of problem is this? ----------
-const NUM = '((?:\\d+ )?\\d+\\/\\d+|\\$?\\d[\\d,]*(?:\\.\\d+)?¢?)',
+const NUM = '((?:\\d+ )?\\d+\\/\\d+|[€$]?\\d[\\d,]*(?:\\.\\d+)?¢?)',
   OPS = { '+': '+', '−': '-', '-': '-', '×': 'x', x: 'x', '÷': '/', '/': '/' };
 const val = (t) => toNum(String(t).trim());
 const reFull = new RegExp(`^${NUM} ([+−×÷]) ${NUM} = \\?$`),
@@ -176,9 +176,9 @@ const UNIT = {
   '-2': 'hundredth',
   '-3': 'thousandth',
 };
-const COINS = { 0: 'dollar', '-1': 'dime' };
+const COINS = { 0: 'euro', '-1': 'tenth' };
 const one = (i, $) => ($ && COINS[i]) || UNIT[i];
-export const seat = (i, $) => ($ && i === -2 ? 'pennies' : one(i, $) + 's');
+export const seat = (i, $) => ($ && i === -2 ? 'cents' : one(i, $) + 's');
 const unit = (i, $) => (i === 0 && !$ ? 'whole' : one(i, $));
 const dots = (...l) => Math.max(...l.map((v) => (String(+(+v).toFixed(4)).split('.')[1] || '').length));
 const digit = (v, i) => Math.floor(Math.round(v * 1e4) / Math.round(10 ** (i + 4))) % 10;
@@ -823,13 +823,13 @@ const OWN = {
   },
   time_between: { 'off-by-one': (p, g) => oneHop(p, g) },
   money_count: {
-    // the wrong answer is typed in cents or in dollars: 6 or $0.06, both mean 6 coins
+    // the wrong answer is typed in cents or in euros: 6 or €0.06, both mean 6 coins
     'coin-count': (p, g) => `There are ${Math.round(p.type === 'money' ? g * 100 : g)} coins. But how much are they worth?`,
-    'off-by-one': (p) => (p.b?.p ? 'Just one cent off! Count the pennies again.' : 'Just one cent off! Start with the biggest coin and count on.'),
+    'off-by-one': (p) => (p.b?.p ? 'Just one cent off! Count the cent coins again.' : 'Just one cent off! Start with the biggest coin and count on.'),
   },
   money_change: {
     'extra-ten': (p, g) => {
-      const [cost, pay] = (p.ask.match(/\$\d+(?:\.\d\d)?|\d+¢/g) || []).map((t) => Math.round(val(t) * 100)),
+      const [cost, pay] = (p.ask.match(/[€$]\d+(?:\.\d\d)?|\d+¢/g) || []).map((t) => Math.round(val(t) * 100)),
         back = p.type === 'money' ? Math.round(g * 100) : g;
       return `Try it: ${cash(cost)} and ${cash(back)} is ${cash(cost + back)}. You paid ${cash(pay)}.`;
     },

@@ -1364,23 +1364,23 @@ Lay blocks end to end until they are as long as the thing. (build) 1.MD.A.2
 
 ### ruler_read
 Read the ruler. How long is it? (num) 2.MD.A.1 3.MD.B.4 2.MD.A.2
-- unit: in or cm
+- unit: cm, mm or m
 - max: longest
-- sub: parts in every inch: 1, 2 or 4
+- sub: parts in every centimeter: 1, 2 or 4
 - offset: true: it does not start at zero
 - examples:
-  - `{"unit":"in"}` How long is the snake? **5**
+  - `{"unit":"cm"}` How long is the snake? **9**
   - `{"unit":"cm","offset":true}` How long is the snake? **11**
-  - `{"unit":"in","sub":4,"max":5}` How long is the crayon? **2 3/4**
+  - `{"unit":"cm","sub":4,"max":5}` How long is the crayon? **2 3/4**
 
 ### ruler_flag
 Drag the flag to where the thing ends. (mark) 2.MD.A.1 3.MD.B.4
-- unit: in or cm
+- unit: cm, mm or m
 - max: longest
 - sub: 1, 2 or 4
 - examples:
   - `{"unit":"cm"}` Put the flag where the snake ends.
-  - `{"unit":"in","sub":4,"max":6}` Put the flag where the snake ends.
+  - `{"unit":"cm","sub":4,"max":6}` Put the flag where the snake ends.
 
 ### ruler_draw
 Make something exactly that long. (build) 2.MD.A.1 2.MD.A.3
@@ -1391,16 +1391,15 @@ Make something exactly that long. (build) 2.MD.A.1 2.MD.A.3
 
 ### len_diff
 How much longer is one than the other? (num) 2.MD.A.4
-- unit: in or cm
+- unit: cm or m
 - max: longest
 - examples:
   - `{"unit":"cm"}` How much longer is the worm than the pencil? **2**
-  - `{"unit":"in"}` How much longer is the crayon than the tongue? **4**
 
 ### unit_size
 Little units need more of them. (pick) 2.MD.A.2 3.MD.A.2 4.MD.A.1 1.MD.A.2
 - examples:
-  - `{}` You measure a whale in meters and in centimeters. Which number is smaller?
+  - `{}` You measure a whale in decimeters and in centimeters. Which number is smaller?
 
 ### len_guess
 About how long is it? (pick) 2.MD.A.3
@@ -1473,8 +1472,8 @@ How much money is there? (num) 2.MD.C.8
 - val: true writes the cents on the coins
 - examples:
   - `{"coins":["d","p"]}` How many cents are there? **55**
-  - `{"coins":["q","d","n","p"],"max":100}` How many cents are there? **66**
-  - `{"bills":true}` How much money is there? **$3.41**
+  - `{"coins":["q","d","n","p"],"max":100}` How many cents are there? **56**
+  - `{"bills":true}` How much money is there? **€3.36**
 
 ### money_make
 Put down exactly that much money. (build) 2.MD.C.8
@@ -1488,21 +1487,21 @@ Put down exactly that much money. (build) 2.MD.C.8
 
 ### pay_price
 Something silly costs money. Pay the exact price from the tray. (build) 2.MD.C.8 4.MD.A.2
-- max: most cents (a price in dollars when bills is true)
+- max: most cents (a price in euros when bills is true)
 - min: fewest
 - coins: coins in the tray, like ["q","d","n","p"]
-- bills: true: whole dollars, with $20, $10, $5 and $1 bills
+- bills: true: whole euros, with €20, €10, €5 and €1
 - examples:
   - `{"max":99}` A singing fish costs 63¢. Pay for it!
   - `{"max":50,"coins":["d","n","p"]}` A rubber chicken costs 36¢. Pay for it!
-  - `{"bills":true,"max":60}` A singing fish costs $34. Pay for it!
+  - `{"bills":true,"max":60}` A singing fish costs €34. Pay for it!
 
 ### money_change
 How much change do you get back? (num) 2.MD.C.8 3.NBT.A.2 4.MD.A.2
 - from: cents you pay with: 100, 500, 1000 or 2000
 - examples:
-  - `{"from":100}` The balloon costs 60¢. You pay $1.00. How much do you get back? **40**
-  - `{"from":500}` The sock costs $3.35. You pay $5.00. How much do you get back? **$1.65**
+  - `{"from":100}` The balloon costs 60¢. You pay €1.00. How much do you get back? **40**
+  - `{"from":500}` The sock costs €3.35. You pay €5.00. How much do you get back? **€1.65**
 
 ### jug_read
 How much is in the jug? (num) 3.MD.A.2 4.MD.A.2
@@ -1535,9 +1534,9 @@ How heavy is it? (num) 3.MD.A.2 4.MD.A.2
 Turn the needle to the right weight. (build) 3.MD.A.2
 - max: biggest number
 - step: one line
-- unit: g, kg, lb or oz
+- unit: g or kg
 - examples:
-  - `{"max":20,"unit":"lb","step":1}` Show 10 lb.
+  - `{"max":20,"unit":"kg","step":1}` Show 10 kg.
 
 ### best_unit
 Which unit fits best? (pick) 3.MD.A.2 2.MD.A.1 4.MD.A.1
@@ -1547,22 +1546,21 @@ Which unit fits best? (pick) 3.MD.A.2 2.MD.A.1 4.MD.A.1
   - `{"kind":"liquid"}` What is best to measure a fish tank?
 
 ### convert
-Change units: 3 ft is how many inches? (num) 4.MD.A.1 5.MD.A.1 3.MD.A.2
-- sys: metric, us or time
+Change units: 3 m is how many centimeters? (num) 4.MD.A.1 5.MD.A.1 3.MD.A.2
+- sys: metric or time
 - dir: down (big to small) or up
 - max: biggest number of the big unit
 - dec: true: decimals, like 1.5 m
 - examples:
-  - `{"sys":"metric","dir":"down"}` 6 cm = ? mm **60**
-  - `{"sys":"us","dir":"down"}` 3 gallons = ? quarts **12**
-  - `{"sys":"metric","dir":"up","dec":true}` 50 mm = ? cm **5**
-  - `{"sys":"time"}` 7 days = ? hours **168**
+  - `{"sys":"metric","dir":"down"}` 6 dm = ? cm **60**
+  - `{"sys":"metric","dir":"up","dec":true}` 23 dm = ? m **2.3**
+  - `{"sys":"time"}` 5 minutes = ? seconds **300**
 
 ### convert_table
 Fill in a table of units. (fill) 4.MD.A.1 5.MD.A.1
-- sys: metric, us or time
+- sys: metric or time
 - examples:
-  - `{"sys":"us"}` Fill in the table. Gallons and quarts.
+  - `{"sys":"metric"}` Fill in the table. dm and cm.
 
 ### area_count
 Count the squares that cover it. (num) 3.MD.C.5 3.MD.C.6 2.G.A.2
@@ -1573,7 +1571,7 @@ Count the squares that cover it. (num) 3.MD.C.5 3.MD.C.6 2.G.A.2
 ### area_rect
 Area of a rectangle from its sides. (num) 3.MD.C.7 4.MD.A.3
 - max: longest side
-- unit: ft, m, cm or in
+- unit: m or cm
 - bare: true: no squares drawn
 - examples:
   - `{"max":9}` What is the area? **24**
@@ -1638,7 +1636,7 @@ How many cubes fill the box? (num) 5.MD.C.3 5.MD.C.4
 ### volume_box
 Volume from length, width and height. (num) 5.MD.C.5
 - max: longest side, up to 10
-- unit: cm, in, ft or m
+- unit: cm or m
 - examples:
   - `{"max":6}` What is the volume? **80**
 
@@ -1899,13 +1897,13 @@ Count one kind in a mixed group. (num) K.MD.B.3 1.MD.C.4 K.CC.B.5
 
 ### plot_read
 Read a line plot. (num) 2.MD.D.9 3.MD.B.4 4.MD.B.4
-- den: 1, 2, 4 or 8 parts in an inch
+- den: 1, 2, 4 or 8 parts in a centimeter
 - ask: count (how many of one length), most, all or longer
 - examples:
-  - `{"ask":"count"}` How many worms are 8 inches long? **3**
-  - `{"den":4,"ask":"count"}` How many worms are 2 3/4 inches long? **2**
+  - `{"ask":"count"}` How many worms are 8 cm long? **3**
+  - `{"den":4,"ask":"count"}` How many worms are 2 3/4 cm long? **2**
   - `{"den":2,"ask":"all"}` How many worms were measured? **8**
-  - `{"ask":"longer"}` How many worms are longer than 5 inches? **8**
+  - `{"ask":"longer"}` How many worms are longer than 5 cm? **8**
 
 ### plot_make
 Put every measurement on the line plot. (build) 2.MD.D.9 3.MD.B.4 4.MD.B.4 5.MD.B.2
@@ -1920,7 +1918,7 @@ Add up the lengths, or find the difference, on a fraction line plot. (num) 4.MD.
 - ask: diff (longest take away shortest) or total (of one stack)
 - examples:
   - `{"den":4,"ask":"diff"}` How much longer is the longest worm than the shortest? **1 3/4**
-  - `{"den":8,"ask":"total"}` Lay all the 2 3/8 inch worms in a row. How long? **4 6/8**
+  - `{"den":8,"ask":"total"}` Lay all the 2 3/8 cm worms in a row. How long? **4 6/8**
 
 ### plot_share
 Pour it all together and share it out evenly. How much in each? (num) 5.MD.B.2 5.NF.B.3 3.OA.A.2
@@ -1980,7 +1978,7 @@ Two parts and a whole. Nothing moves. (num) K.OA.A.2 1.OA.A.1 2.OA.A.1 3.NBT.A.2
 - examples:
   - `{"max":10,"find":"whole"}` There are 4 marbles in the box and 3 in the bag. How many marbles is that? **7**
   - `{"max":100,"find":"part"}` There are 44 shells. 33 are in the box. The rest are in the bag. How many are in the bag? **11**
-  - `{"max":100,"find":"whole","extra":true}` 26 bunnies are asleep. 38 are awake and very loud. Pip's tail is 3 feet long. How many bunnies live here? **64**
+  - `{"max":100,"find":"whole","extra":true}` 26 bunnies are asleep. 38 are awake and very loud. Pip's tail is 3 meters long. How many bunnies live here? **64**
 
 ### story_compare
 How many more, how many fewer, who has the bigger one. (num) 1.OA.A.1 2.OA.A.1 3.NBT.A.2 4.OA.A.2
@@ -2093,8 +2091,8 @@ Buying silly things: how much in all, or how much is left. (num) 2.MD.C.8 4.MD.A
 - regroup: false: never a new ten or a broken ten, true: always, zero: the big number ends in 0
 - examples:
   - `{"cents":true,"max":100}` Zuzu has 50 cents. A stinky sock costs 20 cents. How many cents are left? **30**
-  - `{"dollars":true,"max":100}` A burp machine costs $76. Gloop has only $23. How many more dollars does Gloop need? **53**
-  - `{"max":2000}` Pip buys a stinky sock for $1.55 and pays with $5. How much change? **$3.45**
+  - `{"dollars":true,"max":100}` A burp machine costs €76. Gloop has only €23. How many more euros does Gloop need? **53**
+  - `{"max":2000}` Pip buys a stinky sock for €1.55 and pays with €5. How much change? **€3.45**
 
 ### story_measure
 Grams, kilograms and liters in a story, with all four operations. (num) 3.MD.A.2 4.MD.A.2
@@ -2112,9 +2110,9 @@ Fences and floors: area or perimeter in a story. (num) 4.MD.A.3 3.MD.C.7 3.MD.D.
 - max: longest side
 - min: shortest side
 - examples:
-  - `{}` Wobble paints a wall green. It is 7 feet wide and 6 feet tall. How many square feet get painted? **42**
-  - `{"of":"two","max":8}` A room has two rugs, side by side. One is 3 feet by 6 feet, the other is 7 feet by 6 feet. How many square feet do they cover? **60**
-  - `{"of":"area","min":12,"max":40}` Zuzu paints a wall green. It is 24 feet wide and 24 feet tall. How many square feet get painted? **576**
+  - `{}` Wobble paints a wall green. It is 7 meters wide and 6 meters tall. How many square meters get painted? **42**
+  - `{"of":"two","max":8}` A room has two rugs, side by side. One is 3 meters by 6 meters, the other is 7 meters by 6 meters. How many square meters do they cover? **60**
+  - `{"of":"area","min":12,"max":40}` Zuzu paints a wall green. It is 24 meters wide and 24 meters tall. How many square meters get painted? **576**
 
 ### story_volume
 Packing boxes: volume in a story. (num) 5.MD.C.5
@@ -2129,13 +2127,13 @@ Adding and taking away fractions in a story. (num) 4.NF.B.3 5.NF.A.2
 - d: bottoms to use
 - examples:
   - `{"op":"+"}` Zuzu paints 2/4 of the fence purple. Gloop paints another 2/4 of it. How much of the fence is purple? **1**
-  - `{"op":"-","unlike":true}` Noodle's snail crawls 2/3 of a mile. Tilly's snail crawls 1/2 of a mile. How much farther did Noodle's snail go? **1/6**
+  - `{"op":"-","unlike":true}` Noodle's snail crawls 2/3 of a meter. Tilly's snail crawls 1/2 of a meter. How much farther did Noodle's snail go? **1/6**
 
 ### story_frac_mul
 So many times a fraction, or a fraction of something. (num) 4.NF.B.4 5.NF.B.6
 - form: copies (5 × 2/3) or of (2/3 of 12) or piece (a fraction of a fraction)
 - examples:
-  - `{"form":"copies"}` One mud pancake needs 3/4 of a cup of mud. How many cups of mud go into 4 pancakes? **3**
+  - `{"form":"copies"}` One mud pancake needs 3/4 of a liter of mud. How many liters of mud go into 4 pancakes? **3**
   - `{"form":"of"}` 12 monsters are at the party. 1/4 of them wear a silly hat. How many silly hats is that? **3**
   - `{"form":"piece"}` 1/3 of a pizza is left. Blip eats 2/4 of that. How much of a whole pizza is that? **2/12**
 
@@ -2143,8 +2141,8 @@ So many times a fraction, or a fraction of something. (num) 4.NF.B.4 5.NF.B.6
 Dividing with one-piece fractions in a story. (num) 5.NF.B.7 5.NF.B.3
 - form: whole (how many 1/4 cups in 3 cups) or unit (share 1/3 between 4)
 - examples:
-  - `{"form":"whole"}` Wobble has 4 feet of ribbon. One bow takes 1/4 of a foot. How many bows can Wobble make? **16**
-  - `{"form":"unit"}` Gloop has 1/5 of a pound of glitter and splits it into 2 equal bags. How much of a pound is in each bag? **1/10**
+  - `{"form":"whole"}` Wobble has 4 meters of ribbon. One bow takes 1/4 of a meter. How many bows can Wobble make? **16**
+  - `{"form":"unit"}` Gloop has 1/5 of a kilogram of glitter and splits it into 2 equal bags. How much of a kilogram is in each bag? **1/10**
 
 ### story_dec
 Decimals in a story. (num) 5.NBT.B.7 4.MD.A.2
@@ -2153,8 +2151,8 @@ Decimals in a story. (num) 5.NBT.B.7 4.MD.A.2
 - examples:
   - `{"op":"+"}` Grumbo mixes 5.1 liters of slime with 8.2 more liters of mud. How many liters of goo is that? **13.3**
   - `{"op":"x"}` Tilly hops 4.9 meters every time. How many meters is 3 hops? **14.7**
-  - `{"op":"x","both":true}` Goo costs 1.8 dollars a pound. Blip buys 1.8 pounds. How many dollars is that? **3.24**
-  - `{"op":"/","both":true}` Fizz carries 1.2 pounds of rubber chickens. Each one weighs 0.4 pounds. How many chickens is that? **3**
+  - `{"op":"x","both":true}` Goo costs 1.8 euros a kilogram. Blip buys 1.8 kilograms. How many euros is that? **3.24**
+  - `{"op":"/","both":true}` Fizz carries 1.2 kilograms of rubber chickens. Each one weighs 0.4 kilograms. How many chickens is that? **3**
 
 ### story_time
 When is it over, or how long did it take? (num) 3.MD.A.1 4.MD.A.2 2.MD.C.7
@@ -2322,13 +2320,13 @@ Turn a two-step story into a number sentence. A letter stands for the number we 
 
 ### story_profit
 Run a snack stand: what comes in, what it costs, and what is left to keep. (num) 5.NBT.B.7 4.MD.A.2 4.OA.A.3
-- max: biggest amount in dollars
-- cents: false: whole dollars only
+- max: biggest amount in euros
+- cents: false: whole euros only
 - find: profit, cost (what it all costs), each (price of one) or any
 - examples:
-  - `{"find":"profit"}` Grumbo spends $9.25 on a table and a funny hat, and then sells 12 rubber chickens for $3.50 each. How much more money does Grumbo have now? **$32.75**
-  - `{"find":"cost"}` Tilly buys 11 cups for 75¢ each and a funny hat for $6.50. How much does Tilly spend? **$14.75**
-  - `{"find":"profit","cents":false}` Blip spends $8 on sugar and slime, and then sells 4 burp balloons for $3 each. How much more money does Blip have now? **$4.00**
+  - `{"find":"profit"}` Grumbo spends €9.25 on a table and a funny hat, and then sells 12 rubber chickens for €3.50 each. How much more money does Grumbo have now? **€32.75**
+  - `{"find":"cost"}` Tilly buys 11 cups for 75¢ each and a funny hat for €6.50. How much does Tilly spend? **€14.75**
+  - `{"find":"profit","cents":false}` Blip spends €8 on sugar and slime, and then sells 4 burp balloons for €3 each. How much more money does Blip have now? **€4.00**
 
 ### story_pairs
 Odd and even in a story: partners, pairs of socks, sharing between two. (num) 2.OA.C.3
@@ -2433,7 +2431,7 @@ A story with three steps, all kinds of signs. (num) 4.OA.A.3 5.OA.A.1
 A story with two different units. Change one first, then do the sum. (num) 4.MD.A.2 5.MD.A.1 3.MD.A.2
 - sys: us, metric or time. Normal: any
 - examples:
-  - `{"sys":"us"}` A jug holds 11 quarts of juice. Tilly drinks 3 pints. How many pints are left? **19**
+  - `{"sys":"us"}` A jug holds 6 liters of juice. Tilly drinks 500 milliliters. How many milliliters are left? **5500**
   - `{"sys":"metric"}` A worm crawls 2 meters. Then it crawls 34 centimeters more. How many centimeters is that in all? **234**
   - `{"sys":"time"}` Tilly naps for 3 hours and 36 minutes. How many minutes is that? **216**
 

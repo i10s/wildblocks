@@ -23,12 +23,12 @@ coat coconut cocoon code cody coin cold collect collection college color colorfu
 contest continue control convert cook cookie cool cooler copied copper copy cora corn corner correct cost costume cotton couch could count counter country couple course cousin cover cow cows coyote cozy
 crab crack cracker cranberry crane crash crate crawl crayon crazy cream creamy crease create creature creeeak creep crew cricket crisp critters croak crocodile croissant crooked cross crow crown crumb
 crunch crunchy crust cry crying crystal cub cube cubic cucumber cuddle culator cup cupcake cups curious curl curly curtain curve curvy cushion custard customer cut cute cuts cutter cutting cycle cylinder da
-dad daddy daily daisy damp dan dana dance dancer danny dark dash date day days deal dean dear december decide decimal deck decorate deep deer degree delicious deliver denominator dentist depends depth
+dad daddy daily daisy damp dan dana dance dancer danny dark dash date day days deal dean dear december decide decimal decimeter deck decorate deep deer degree delicious deliver denominator dentist depends depth
 describe desert design desk detail detective detector diamond diary dice did died diego differ difference different dig digit digs dime ding dinner dinosaur dip dir direction dirt dirty discover disguise
-dish distance div dive diver divide division divwhole dizzy do dock doctor dodge does dog dogs doing doll dollar dolphin done dong donkey donut door doorman doozy dora dot dots dotted double dough doughnut
+dish distance div dive diver divide division divwhole dizzy dm do dock doctor dodge does dog dogs doing doll dollar dolphin done dong donkey donut door doorman doozy dora dot dots dotted double dough doughnut
 dove down dozen drag dragon dragonfly drain drank draw drawbridge drawer drawn dream dress drew drift drink drip drive driven driver drool drop drove drum dry duck duckling duel dug dumped dungeon during
 dusty duty dylan each eager eagle early earn ears earth easier easiest easily east easy eat eaten eater eating eats eddie edge edith eel effort egg eggs eight eighteen eighth eighty either elapsed elbow
-electricity elegant elena elephant elevator eleven elevenths elf eli elijah elk ella elsa else emily emma empty end ends engine enjoy enormous enough enter entry envelope equal equally erase eraser eric
+electricity elegant elena elephant elevator eleven elevenths elf eli elijah elk ella elsa else emily emma empty end ends engine enjoy enormous enough enter entry envelope equal equally erase eraser eric euro euros
 erin errands escaped escaping esme estimate ethan eva evan even evenas evenly event ever every everybody everyday everyone everything everywhere evidence exact exactly example except excited exciting excuse
 expanded expect explain exploded explorer exponent expression extra eye eyelid eyes ezra face fact factor factory fainted fair fairly fairy falcon fall false family famous fan fancy fans far farmer farther
 fast faster fastest fatter favorite fay feast feather february fed feed feel feet felix fell felt fence ferret ferry fetch few fewer fewest fibbing fibs field fifteen fifteenths fifth fifty fig fight

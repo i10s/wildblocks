@@ -1,6 +1,6 @@
 # Wildblocks
 
-**[Play it now](https://a-better-life.github.io/wildblocks/)** (free, nothing to install)
+**[Play it now](https://i10s.github.io/wildblocks/)** (free, nothing to install)
 
 A 3D math adventure game for kids, about kindergarten to 5th grade. A dad made it for his 7-year-old with the help of AI.
 

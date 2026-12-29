@@ -54,9 +54,9 @@ export default [
       { say: '7/8. The bottom stays 8, because it is the size of a piece. Your brain is awake now. The cheese is, too. Run!', b: { k: 'fbar', bars: [{ n: 7, d: 8, segs: [3, 4] }] } },
     ],
     again: [
-      { say: 'A ticket costs $16. A class of 25 goes. Make a table: 20 tickets, then 5 tickets.', b: { k: 'table', head: ['tickets', 'dollars'], rows: [[1, 16], [10, 160], [20, 320], [5, '?']], title: '25 x 16' }, do: { ask: '5 x 16 = ?', num: 80 } },
-      { say: '320 and 80 is 400. So 25 x 16 is 400. The table did the same work as the boxes.', b: { k: 'table', head: ['tickets', 'dollars'], rows: [[20, 320], [5, 80], [25, 400]], title: '25 x 16' } },
-      { say: 'Now share $138 between 6 kids. 120 is easy: 20 each. What is left?', b: { k: 'bar', type: 'parts', total: 138, parts: [120, '?'], names: ['20 each', 'left'], title: '138 ÷ 6' }, do: { ask: '138 − 120 = ?', num: 18 } },
+      { say: 'A ticket costs €16. A class of 25 goes. Make a table: 20 tickets, then 5 tickets.', b: { k: 'table', head: ['tickets', 'euros'], rows: [[1, 16], [10, 160], [20, 320], [5, '?']], title: '25 x 16' }, do: { ask: '5 x 16 = ?', num: 80 } },
+      { say: '320 and 80 is 400. So 25 x 16 is 400. The table did the same work as the boxes.', b: { k: 'table', head: ['tickets', 'euros'], rows: [[20, 320], [5, 80], [25, 400]], title: '25 x 16' } },
+      { say: 'Now share €138 between 6 kids. 120 is easy: 20 each. What is left?', b: { k: 'bar', type: 'parts', total: 138, parts: [120, '?'], names: ['20 each', 'left'], title: '138 ÷ 6' }, do: { ask: '138 − 120 = ?', num: 18 } },
       { say: 'Fractions hop on a line. 2/8, and then 5/8 more. The hops are eighths, so the answer is eighths.', b: { k: 'line', from: 0, to: 1, den: 8, label: 1, hops: [[0, 0.25, '2/8'], [0.25, 0.875, '5/8']] }, do: { ask: '2/8 + 5/8 = ?', num: '7/8' } },
     ],
     together: [['mul_area', { digits: [2, 2] }], ['column_div', { digits: [3, 1] }], ['frac_add', { d: [4, 5, 6, 8], max: 2 }]],
@@ -215,9 +215,9 @@ export default [
       { say: 'Four hundredths. The seats never stop: left is always 10 times as much, right is always one tenth.', b: { k: 'place', n: 444.44, dec: 2, parts: true } },
     ],
     again: [
-      { say: 'Money has seats too. $10, $1, a dime, a penny. Each one is worth 10 of the next one.', b: { k: 'coins', b10: 1, b1: 1, d: 1, p: 1 } },
-      { say: '6 dollars. Take one tenth of it. One tenth of a dollar is a dime, so you get 6 dimes.', b: { k: 'coins', d: 6 }, do: { ask: 'Write 6 dimes with a dot.', num: 0.6 } },
-      { say: 'Go down again. One tenth of a dime is a penny. 6 pennies!', b: { k: 'table', head: ['money', 'as a number'], rows: [['6 tens', 60], ['6 dollars', 6], ['6 dimes', 0.6], ['6 pennies', 0.06]] }, do: { ask: '6 is how many times as much as 0.6?', num: 10 } },
+      { say: 'Money has seats too. €10, €1, a ten-cent coin, a cent coin. Each one is worth 10 of the next one.', b: { k: 'coins', b10: 1, b1: 1, d: 1, p: 1 } },
+      { say: '6 euros. Take one tenth of it. One tenth of a euro is a ten-cent coin, so you get 6 ten-cent coins.', b: { k: 'coins', d: 6 }, do: { ask: 'Write 6 ten-cent coins with a dot.', num: 0.6 } },
+      { say: 'Go down again. One tenth of a ten-cent coin is a cent coin. 6 cent coins!', b: { k: 'table', head: ['money', 'as a number'], rows: [['6 tens', 60], ['6 euros', 6], ['6 ten-cent coins', 0.6], ['6 cent coins', 0.06]] }, do: { ask: '6 is how many times as much as 0.6?', num: 10 } },
       { say: 'The 6 stays a 6. One seat left is times 10. One seat right is one tenth. All the way, both ways.', b: { k: 'place', n: 66.66, dec: 2, parts: true } },
     ],
     together: [['ten_times', { form: 'times' }], ['ten_times', { form: 'tenth' }], ['digit_value', { max: 99, dec: 2 }]],
@@ -378,7 +378,7 @@ export default [
       },
       { who: 'blip', say: 'Wait, wait. 0.345 has more digits than 0.4. So it has to be bigger. Right?', b: { k: 'eq', t: '0.345 > 0.4 ?' } },
       {
-        say: 'Look at 0.345 in blocks, Blip. 3 flats, 4 sticks, 5 crumbs. To reach 0.4 you need a whole 4th flat, and that takes 10 sticks.',
+        say: 'Look at 0.345 cm blocks, Blip. 3 flats, 4 sticks, 5 crumbs. To reach 0.4 you need a whole 4th flat, and that takes 10 sticks.',
         b: { k: 'blocks', dec: 3, th: 0, h: 3, t: 4, o: 5, title: '0.345' },
         do: { ask: 'Which is bigger? Type 0.4 or 0.345', num: 0.4 },
       },
@@ -441,7 +441,7 @@ export default [
       ['round', 'trade a messy number for a friendly one close by'],
       ['nearest tenth', 'the closest number with 1 digit after the dot'],
     ],
-    hook: 'The waiter brings the bill for the mud shakes: $7.86. Gloopzilla only carries whole dollars, and most of them are chewed. About how many does he need?',
+    hook: 'The waiter brings the bill for the mud shakes: €7.86. Gloopzilla only carries whole euros, and most of them are chewed. About how many does he need?',
     learn: [
       {
         say: 'Rounding is a question about neighbors. 7.86 lives between 7 and 8. The middle of the street is 7.5.',
@@ -449,7 +449,7 @@ export default [
         do: { ask: 'Which whole number is closer to 7.86?', num: 8 },
       },
       {
-        say: 'About 8 dollars. Now round 7.86 to the nearest tenth, like counting dimes. Zoom in, so each tick is one hundredth.',
+        say: 'About 8 euros. Now round 7.86 to the nearest tenth, like counting ten-cent coins. Zoom in, so each tick is one hundredth.',
         b: { k: 'line', from: 7.8, to: 7.9, step: 0.01, label: 10, hands: 'pin' },
         do: { ask: 'Drag the pin to 7.86', want: { at: 7.86 } },
       },
@@ -479,8 +479,8 @@ export default [
       },
     ],
     again: [
-      { say: '$3.68. Is that closer to 3 dollars or to 4? The 68 cents are more than half a dollar.', b: { k: 'coins', b1: 3, q: 2, d: 1, n: 1, p: 3, title: '$3 or $4?' }, do: { ask: 'Round 3.68 to the nearest whole.', num: 4 } },
-      { say: 'Now count dimes: 3.68 is 36 dimes and 8 pennies. 8 pennies is more than half a dime.', b: { k: 'table', head: ['fewer dimes', 'the price', 'more dimes'], rows: [['3.6', '3.68', '3.7']], title: '36 dimes and 8 pennies' }, do: { ask: 'Round 3.68 to the nearest tenth.', num: 3.7 } },
+      { say: '€3.68. Is that closer to 3 euros or to 4? The 68 cents are more than half a euro.', b: { k: 'coins', b1: 3, h: 1, d: 1, n: 1, p: 3, title: '€3 or €4?' }, do: { ask: 'Round 3.68 to the nearest whole.', num: 4 } },
+      { say: 'Now count tenths: 3.68 is 36 ten-cent coins and 8 cent coins. 8 cents is more than half of ten cents.', b: { k: 'table', head: ['fewer tenths', 'the price', 'more tenths'], rows: [['3.6', '3.68', '3.7']], title: '36 ten-cent and 8 one-cent' }, do: { ask: 'Round 3.68 to the nearest tenth.', num: 3.7 } },
       { say: 'We always ask the same thing: is the leftover part half or more?', b: { k: 'table', head: ['round to', 'leftover', 'half is', 'goes'], rows: [['whole', '68 cents', '50 cents', 'up'], ['tenth', '8 cents', '5 cents', 'up']] } },
       { say: '5.231 to the nearest hundredth. The leftover is 1 thousandth. Half would be 5.', b: { k: 'place', n: 5.231, dec: 3, hi: -3 }, do: { ask: 'Round to the nearest hundredth.', num: 5.23 } },
     ],
@@ -501,7 +501,7 @@ export default [
       ['story_round', { to: 0.1, max: 9 }],
       ['story_round', { to: 1, max: 60 }],
     ],
-    life: 'Take a store receipt. Round each price to the nearest dollar and add those in your head. How close did you get to the real total?',
+    life: 'Take a store receipt. Round each price to the nearest euro and add those in your head. How close did you get to the real total?',
     test: [
       ['round_num', { to: 1, max: 20 }], ['round_num', { to: 0.1, max: 9 }], ['round_num', { to: 0.01, max: 9 }], ['compare_sign', { kind: 'dec', places: 3 }],
       ['order_nums', { kind: 'dec', n: 4 }], ['num_words', { max: 9, dec: 3 }],
@@ -564,9 +564,9 @@ export default [
       { say: '2.7 grams a bean. Times a power of ten slides left and grows. Divided slides right and shrinks.', b: { k: 'place', n: 2.7, cols: 3, dec: 2 } },
     ],
     again: [
-      { say: 'One sticker is $0.24. Make a table: 10 stickers, then 100. What happens to the digits?', b: { k: 'table', head: ['stickers', 'dollars'], rows: [[1, '0.24'], [10, '2.40'], [100, '?']] }, do: { ask: '0.24 x 100 = ?', num: 24 } },
+      { say: 'One sticker is €0.24. Make a table: 10 stickers, then 100. What happens to the digits?', b: { k: 'table', head: ['stickers', 'euros'], rows: [[1, '0.24'], [10, '2.40'], [100, '?']] }, do: { ask: '0.24 x 100 = ?', num: 24 } },
       { say: 'Each time ten times as much, so each digit moves one seat to the left. 0.24, 2.4, 24, 240.', b: { k: 'table', head: ['hundreds', 'tens', 'ones', 'tenths', 'hundredths'], rows: [['', '', 0, 2, 4], ['', '', 2, 4, ''], ['', 2, 4, '', ''], [2, 4, 0, '', '']] } },
-      { say: 'Back the other way: 240 dollars shared by 1,000 kids. Three seats to the right.', b: { k: 'eq', lines: ['240 ÷ 10 = 24', '24 ÷ 10 = 2.4', '2.4 ÷ 10 = 0.24'] }, do: { ask: '240 ÷ 1,000 = ?', num: 0.24 } },
+      { say: 'Back the other way: 240 euros shared by 1,000 kids. Three seats to the right.', b: { k: 'eq', lines: ['240 ÷ 10 = 24', '24 ÷ 10 = 2.4', '2.4 ÷ 10 = 0.24'] }, do: { ask: '240 ÷ 1,000 = ?', num: 0.24 } },
       { say: 'The little number on top of the 10 tells you how many times: 10^3 means three slides.', b: { k: 'eq', lines: ['0.24 × 10^3 = 240', '240 ÷ 10^3 = 0.24'] } },
     ],
     together: [['power_ten', { op: 'x', max: 100, dec: 1 }], ['power_ten', { op: 'x', max: 1000, dec: 2 }], ['power_ten', { op: '/', max: 100 }]],
@@ -646,8 +646,8 @@ export default [
       { say: '0.15 meters longer, about one crayon and a half. Same seats together, trade when you need to, and guess to stay safe.', b: { k: 'column', op: '-', a: 1.6, b: 1.45 } },
     ],
     again: [
-      { say: '$2.70 and $0.85. Dollars with dollars, dimes with dimes, pennies with pennies.', b: { k: 'table', head: ['dollars', 'dimes', 'pennies'], rows: [[2, 7, 0], [0, 8, 5]], title: '$2.70 + $0.85' }, do: { ask: '7 dimes and 8 dimes is how many dimes?', num: 15 } },
-      { say: 'Ten of the dimes trade for 1 dollar. 5 dimes stay. So it is $3.55.', b: { k: 'coins', b1: 3, d: 5, p: 5, sum: true } },
+      { say: '€2.70 and €0.85. Euros with euros, ten-cent coins with ten-cent coins, cent coins with cent coins.', b: { k: 'table', head: ['euros', 'ten-cent coins', 'cent coins'], rows: [[2, 7, 0], [0, 8, 5]], title: '€2.70 + €0.85' }, do: { ask: '7 ten-cent coins and 8 ten-cent coins is how many ten-cent coins?', num: 15 } },
+      { say: 'Ten of the ten-cent coins trade for 1 euro. 5 ten-cent coins stay. So it is €3.55.', b: { k: 'coins', b1: 3, d: 5, p: 5, sum: true } },
       { say: 'Now 4 take away 1.35. Walk up from 1.35: 0.65 to get to 2, then 2 more.', b: { k: 'line', from: 1, to: 4.5, step: 0.05, label: 10, hops: [[1.35, 2, '0.65'], [2, 4, '2']] }, do: { ask: '4 − 1.35 = ?', num: 2.65 } },
       { say: 'On paper, write 4 as 4.00. The dots stand in one line, so the same seats meet.', b: { k: 'column', op: '-', a: 4, b: 1.35 } },
     ],
@@ -661,7 +661,7 @@ export default [
       ],
     },
     story: [['story_dec', { op: '+' }], ['story_dec', { op: '-' }], ['money_change', { from: 2000 }], ['story_money', { max: 2000 }], ['story_dec', { op: '+' }]],
-    life: 'Pick 3 things from a store flyer and add up the prices, dots lined up. Then work out the change from 20 dollars. Guess first!',
+    life: 'Pick 3 things from a store flyer and add up the prices, dots lined up. Then work out the change from 20 euros. Guess first!',
     test: [
       ['dec_add', { places: 1, max: 9 }], ['dec_add', { places: 2, max: 9 }], ['dec_sub', { places: 2, max: 9 }], ['dec_add', { places: 2, uneven: true, max: 20 }],
       ['column_sub', { digits: 3, dec: 2 }],
@@ -713,8 +713,8 @@ export default [
       { say: '1,728 seats, right near our guess of 2,000. Warn those ears, Burpo!', b: { k: 'column', op: 'x', a: 48, b: 36 }, fx: 'burp' },
     ],
     again: [
-      { say: '27 x 34 with a table. First 7 groups of 34, then 20 groups of 34.', b: { k: 'table', head: ['groups', '34 in each'], rows: [[7, 238], [20, '?']], title: '27 x 34' }, do: { ask: '20 x 34 = ?', num: 680 } },
-      { say: '20 groups is 2 groups, moved one seat to the left. 68 becomes 680. That is where the 0 comes from!', b: { k: 'table', head: ['groups', '34 in each'], rows: [[2, 68], [20, 680]] } },
+      { say: '27 x 34 with a table. First 7 groups of 34, then 20 groups of 34.', b: { k: 'table', head: ['groups', '34 cm each'], rows: [[7, 238], [20, '?']], title: '27 x 34' }, do: { ask: '20 x 34 = ?', num: 680 } },
+      { say: '20 groups is 2 groups, moved one seat to the left. 68 becomes 680. That is where the 0 comes from!', b: { k: 'table', head: ['groups', '34 cm each'], rows: [[2, 68], [20, 680]] } },
       { say: 'Now add the two rows.', b: { k: 'eq', lines: ['238 + 680 = □'] }, do: { ask: '238 + 680 = ?', num: 918 } },
       { say: '918. The paper way writes exactly those two rows: 7 x 34 on top, 20 x 34 below.', b: { k: 'column', op: 'x', a: 34, b: 27 } },
     ],
@@ -735,7 +735,7 @@ export default [
       ['story_area', { of: 'area', min: 12, max: 48 }],
       ['story_groups', { big: 'both', extra: true }],
     ],
-    life: 'How many minutes are in a day? Work out 24 x 60 in two rows. Then how many in a week? Tell somebody at dinner.',
+    life: 'How many minutes are in a day? Work out 24 x 60 cm two rows. Then how many in a week? Tell somebody at dinner.',
     test: [
       ['mul_tens', { both: true }], ['column_mul', { digits: [2, 2] }], ['mul_big', { digits: [2, 2] }], ['mul_area', { digits: [2, 2] }], ['column_mul', { digits: [3, 2] }],
       ['mul_big', { digits: [2, 2] }], ['story_groups', { big: true, find: 'total' }], ['mul_big', { digits: [3, 2] }], ['dec_add', { places: 2, uneven: true, max: 9 }],
@@ -761,7 +761,7 @@ export default [
     codes: ['5.NBT.B.5'],
     needs: ['5-09'],
     words: [['estimate', 'a quick, smart guess that tells you about how big the answer should be']],
-    hook: 'The Burp Opera was a smash hit. They sold 1,250 tickets at 24 dollars each! Big Burpo wants to be paid in pennies. We had better do the math.',
+    hook: 'The Burp Opera was a smash hit. They sold 1,250 tickets at 24 euros each! Big Burpo wants to be paid in cent coins. We had better do the math.',
     learn: [
       {
         say: 'Guess first, so no silly answer can sneak past. 1,250 is more than 1,000, and 24 is more than 20.',
@@ -778,7 +778,7 @@ export default [
         b: { k: 'column', op: 'x', a: 1250, b: 24, step: 4 },
         do: { ask: 'What is 20 x 1,250?', num: 25000 },
       },
-      { say: 'Add the rows: 30,000 dollars. Bigger than 20,000, just like our guess promised. That is 3 million pennies, Burpo!', b: { k: 'column', op: 'x', a: 1250, b: 24 }, fx: 'surprise' },
+      { say: 'Add the rows: 30,000 euros. Bigger than 20,000, just like our guess promised. That is 3 million cent coins, Burpo!', b: { k: 'column', op: 'x', a: 1250, b: 24 }, fx: 'surprise' },
       {
         say: 'Next, a number with a hole: 305. No tens at all. 24 buses with 305 burp fans each. Row one first, the 4 ones.',
         b: { k: 'array', as: 'area', rows: [4], cols: [300, 5] },
@@ -795,7 +795,7 @@ export default [
     again: [
       { say: 'A plane has 208 seats and flies 35 times. First 5 flights: 5 x 200 and 5 x 8.', b: { k: 'eq', lines: ['5 × 200 = 1,000', '5 × 8 = 40'], title: '35 x 208' }, do: { ask: '5 x 208 = ?', num: 1040 } },
       { say: 'Now 30 flights. 3 x 208 is 624, so 30 x 208 is ten times that.', b: { k: 'eq', lines: ['3 × 208 = 624', '30 × 208 = □'] }, do: { ask: '30 x 208 = ?', num: 6240 } },
-      { say: '1,040 and 6,240. Two rows, one sum. And the 0 in 208 never got lost.', b: { k: 'column', op: 'x', a: 208, b: 35 } },
+      { say: '1,040 and 6,240. Two rows, one sum. And the 0 cm 208 never got lost.', b: { k: 'column', op: 'x', a: 208, b: 35 } },
       { say: '7,280 seats. Check with a guess: 200 x 35 is 7,000. Close, so it makes sense.', b: { k: 'eq', lines: ['5 × 208 = 1,040', '30 × 208 = 6,240', '1,040 + 6,240 = 7,280'], title: 'Guess: 200 x 35 = 7,000' } },
     ],
     together: [['mul_tens', { max: 9000 }], ['column_mul', { digits: [3, 2] }], ['column_mul', { digits: [4, 2] }]],
@@ -824,7 +824,7 @@ export default [
     sprint: ['mul_big', { digits: [2, 1] }],
     why: {
       'extra-zero': { say: 'Ten times too big or too small. Make a quick guess to check. 1,250 x 24 must be a bit more than 1,000 x 20.', b: { k: 'eq', lines: ['1,000 × 20 = 20,000', '1,250 × 24 = 30,000'] }, for: ['mul_tens', 'mul_big'] },
-      'wrong-place': { say: 'Row two started in the wrong seat. It counts tens, so put a 0 in the ones seat before you start.', b: { k: 'column', op: 'x', a: 305, b: 24, step: 8 }, for: ['column_mul', 'mul_big'] },
+      'wrong-place': { say: 'Row two started in the wrong seat. It counts tens, so put a 0 cm the ones seat before you start.', b: { k: 'column', op: 'x', a: 305, b: 24, step: 8 }, for: ['column_mul', 'mul_big'] },
       'missed-one': { say: 'One part never got multiplied. Look at 305 x 24: every part on top needs a turn with each part on the side.', b: { k: 'array', as: 'area', rows: [20, 4], cols: [300, 5] }, for: ['mul_big'] },
     },
     explain: 'How does a quick guess help you catch a wrong answer when you multiply big numbers?',
@@ -1003,28 +1003,28 @@ export default [
     needs: ['5-12', '4-18'],
     words: [
       ['height', 'how tall it is, which is how many layers go up'],
-      ['cubic foot', 'the space inside a cube that is 1 foot long, 1 foot wide and 1 foot tall'],
+      ['cubic meter', 'the space inside a cube that is 1 meter long, 1 meter wide and 1 meter tall'],
     ],
-    hook: 'The baby whale toy needs a tank! It is 5 feet long, 3 feet wide and 2 feet high. How much water is that? And who is going to carry it?',
+    hook: 'The baby whale toy needs a tank! It is 5 meters long, 3 meters wide and 2 meters high. How much water is that? And who is going to carry it?',
     learn: [
       {
         say: 'Think in layers again. One layer of cubes covers the floor of the tank.',
-        b: { k: 'cubes', l: 5, w: 3, h: 2, shown: 1, open: true, lab: true, unit: 'ft' },
+        b: { k: 'cubes', l: 5, w: 3, h: 2, shown: 1, open: true, lab: true, unit: 'm' },
         do: { ask: 'How many cubes cover the floor?', num: 15 },
       },
       {
         say: 'You did not have to count. 5 x 3 does it, because the floor is 3 rows of 5. Now fill the tank to the top.',
-        b: { k: 'cubes', l: 5, w: 3, h: 2, lab: true, unit: 'ft' },
+        b: { k: 'cubes', l: 5, w: 3, h: 2, lab: true, unit: 'm' },
         do: { ask: 'How many cubes fill the tank?', num: 30 },
       },
-      { say: 'Length x width builds one layer. Times the height counts the layers. So volume is length x width x height.', b: { k: 'eq', lines: ['5 × 3 = 15 in a layer', '15 × 2 = 30 cubes'] } },
+      { say: 'Length x width builds one layer. Times the height counts the layers. So volume is length x width x height.', b: { k: 'eq', lines: ['5 × 3 = 15 cm a layer', '15 × 2 = 30 cubes'] } },
       {
-        say: 'We say 30 cubic feet. Feet measure a line, square feet cover a floor, and cubic feet fill a tank.',
-        b: { k: 'table', head: ['what', 'measured in'], rows: [['the edge', 'feet'], ['the floor', 'square feet'], ['the inside', 'cubic feet']] },
+        say: 'We say 30 cubic meters. Meters measure a line, square meters cover a floor, and cubic meters fill a tank.',
+        b: { k: 'table', head: ['what', 'measured in'], rows: [['the edge', 'meters'], ['the floor', 'square meters'], ['the inside', 'cubic meters']] },
       },
       {
         say: 'Oops, somebody tipped the tank on its end. Now it is 3 long, 2 wide and 5 tall. A layer is only 6 cubes.',
-        b: { k: 'cubes', l: 3, w: 2, h: 5, lab: true, unit: 'ft' },
+        b: { k: 'cubes', l: 3, w: 2, h: 5, lab: true, unit: 'm' },
         do: { ask: 'What is 6 x 5? What is the volume now?', num: 30 },
       },
       {
@@ -1040,13 +1040,13 @@ export default [
       { say: '60 divided by 12 is 5. Bottom layer times layers gives volume, and volume divided by the layer gives the height.', b: { k: 'cubes', l: 4, w: 3, h: 5, lab: true } },
     ],
     again: [
-      { say: 'Fill a box with rice, one cup at a time? Too slow. Look at the floor first: 6 by 4.', b: { k: 'array', as: 'tiles', r: 4, c: 6, sides: ['6 in', '4 in'] }, do: { ask: 'How many cubes fit on the floor?', num: 24 } },
+      { say: 'Fill a box with rice, one cup at a time? Too slow. Look at the floor first: 6 by 4.', b: { k: 'array', as: 'tiles', r: 4, c: 6, sides: ['6 cm', '4 cm'] }, do: { ask: 'How many cubes fit on the floor?', num: 24 } },
       { say: 'The box is 3 high, so that floor happens 3 times. Count the layers: 24, 48, and?', b: { k: 'table', head: ['layers', 'cubes'], rows: [[1, 24], [2, 48], [3, '?']] }, do: { ask: 'What is the volume?', num: 72 } },
-      { say: '6 x 4 x 3 = 72 cubic inches. You may start with any two sides: 4 x 3 is 12, and 6 x 12 is 72 too.', b: { k: 'cubes', l: 6, w: 4, h: 3, lab: true, unit: 'in', title: '12 x 6 = 72' } },
+      { say: '6 x 4 x 3 = 72 cubic centimeters. You may start with any two sides: 4 x 3 is 12, and 6 x 12 is 72 too.', b: { k: 'cubes', l: 6, w: 4, h: 3, lab: true, unit: 'cm', title: '12 x 6 = 72' } },
       { say: 'Missing side? The volume is 40, and the floor is 5 by 2. How many floors of 10 make 40?', b: { k: 'eq', lines: ['5 × 2 = 10', '10 × □ = 40'] }, do: { ask: 'How tall is it?', num: 4 } },
     ],
-    together: [['volume_box', { max: 5, unit: 'ft' }], ['volume_box', { max: 8 }], ['volume_missing', { max: 6 }]],
-    solo: [['volume_box', { max: 8, unit: 'in' }], ['volume_box', { max: 10, unit: 'cm' }], ['volume_missing', { max: 8 }], ['story_volume', { max: 8 }]],
+    together: [['volume_box', { max: 5, unit: 'm' }], ['volume_box', { max: 8 }], ['volume_missing', { max: 6 }]],
+    solo: [['volume_box', { max: 8, unit: 'cm' }], ['volume_box', { max: 10, unit: 'cm' }], ['volume_missing', { max: 8 }], ['story_volume', { max: 8 }]],
     build: {
       say: 'Tank factory! Build it to size. Find the floor first, then count the layers.',
       items: [
@@ -1055,9 +1055,9 @@ export default [
       ],
     },
     story: [['story_volume', { max: 6 }], ['story_volume', { max: 8 }], ['story_area', { of: 'area', max: 12 }], ['story_volume', { max: 10 }]],
-    life: 'Measure a cereal box in whole inches: length, width, height. About how many cubic inches of space is inside? Then find a box with more.',
+    life: 'Measure a cereal box in whole centimeters: length, width, height. About how many cubic centimeters of space is inside? Then find a box with more.',
     test: [
-      ['volume_box', { max: 5 }], ['volume_box', { max: 8, unit: 'cm' }], ['volume_build', { max: 60 }], ['volume_missing', { max: 6 }], ['volume_box', { max: 10, unit: 'ft' }],
+      ['volume_box', { max: 5 }], ['volume_box', { max: 8, unit: 'cm' }], ['volume_build', { max: 60 }], ['volume_missing', { max: 6 }], ['volume_box', { max: 10, unit: 'm' }],
       ['volume_missing', { max: 9 }], ['story_volume', { max: 8 }], ['story_volume', { max: 10 }], ['column_mul', { digits: [2, 2] }], ['div_big', { digits: [3, 2] }],
     ],
     sprint: ['mul_big', { digits: [2, 1] }],
@@ -1194,7 +1194,7 @@ export default [
       { say: '7/12! Cut to match, change both names, count the pieces. The denominator never gets added, because it is only the size.', b: { k: 'eq', lines: ['3/4 − 1/6', '9/12 − 2/12 = 7/12'] } },
     ],
     again: [
-      { say: 'You cannot add 2 dimes and 3 nickels and say 5. Five what? Turn both into cents first!', b: { k: 'coins', d: 2, n: 3 }, do: { ask: 'How many cents in all?', num: 35 } },
+      { say: 'You cannot add 2 ten-cent coins and 3 five-cent coins and say 5. Five what? Turn both into cents first!', b: { k: 'coins', d: 2, n: 3 }, do: { ask: 'How many cents in all?', num: 35 } },
       { say: 'Fractions need the same thing. 1/4 and 2/3 need one name for both. That is a common denominator.', b: { k: 'table', head: null, rows: [['by 4s', 4, 8, 12, 16], ['by 3s', 3, 6, 9, 12]], title: '1/4 and 2/3' }, do: { ask: 'Which number is on both lists?', num: 12 } },
       { say: '1/4 is 3/12. 2/3 is 8/12. Now both hops are twelfths.', b: { k: 'line', from: 0, to: 1, den: 12, label: 0, hops: [[0, 0.25, '3/12'], [0.25, 0.9166666666666666, '8/12']] }, do: { ask: '1/4 + 2/3 = ?', num: '11/12' } },
       { say: 'First the same denominator, then add only the numerators. Same idea as cents: one unit for everything.', b: { k: 'eq', lines: ['1/4 + 2/3', '3/12 + 8/12 = 11/12'] } },
@@ -1307,7 +1307,7 @@ export default [
       ['story_mixed', { op: '-', unlike: true, terms: true }], ['story_frac', { op: '+', unlike: true, terms: true }], ['story_mixed', { op: '+', unlike: true, terms: true }],
       ['story_frac', { op: '-', unlike: true, d: [2, 3, 4, 6], terms: true }],
     ],
-    life: 'Measure two shoelaces with a ruler, to the nearest quarter or eighth of an inch. Write both as mixed numbers. How much longer is the long one?',
+    life: 'Measure two shoelaces with a ruler, to the nearest quarter or eighth of an centimeter. Write both as mixed numbers. How much longer is the long one?',
     test: [
       ['mixed_add', { d: [4, 5, 8], terms: true }], ['mixed_sub', { d: [4, 5, 8], terms: true }], ['mixed_add', { d: [2, 3, 4, 6], unlike: true, terms: true }],
       ['mixed_sub', { d: [2, 4, 8], unlike: true, terms: true }], ['improper_to_mixed', { d: [5, 6, 8], terms: true }], ['mixed_sub', { d: [2, 3, 4, 5, 6], unlike: true, terms: true }],
@@ -1361,7 +1361,7 @@ export default [
       },
       { say: '9/10, a bit less than 1. Exactly what the judges said!', b: { k: 'line', from: 0, to: 1, den: 10, label: 5, hops: [[0, 0.4, '2/5'], [0.4, 0.9, '1/2']] } },
       {
-        say: 'New story. Sir Scorch-a-Lot ran 7/8 of a mile. Blip ran 1/2 of a mile and fell in a bush. How much farther did Sir run?',
+        say: 'New story. Sir Scorch-a-Lot ran 7/8 of a kilometer. Blip ran 1/2 of a kilometer and fell in a bush. How much farther did Sir run?',
         b: { k: 'fbar', bars: [{ n: 7, d: 8 }, { n: 1, d: 2 }], dash: true },
         do: { ask: 'Do we add or take away?', pick: ['add', 'take away'], ans: 'take away' },
       },
@@ -1370,7 +1370,7 @@ export default [
         b: { k: 'fbar', bars: [{ n: 7, d: 8 }, { n: 4, d: 8 }], dash: true },
         do: { ask: 'How big is the gap?', num: '3/8' },
       },
-      { say: '3/8 of a mile, a bit less than half. Sounds right! Picture it, guess it, solve it, then ask the judges.', b: { k: 'eq', t: '7/8 − 4/8 = 3/8' } },
+      { say: '3/8 of a kilometer, a bit less than half. Sounds right! Picture it, guess it, solve it, then ask the judges.', b: { k: 'eq', t: '7/8 − 4/8 = 3/8' } },
     ],
     again: [
       { say: 'Three friends help you guess: 0, 1/2 and 1. Sort these fractions to the closest friend.', b: { k: 'cards', mode: 'sort', list: ['1/12', '5/9', '11/12', '3/7'], bins: ['near 0', 'near 1/2', 'near 1'], hands: 'move' }, do: { ask: 'Where does each one belong?', want: { bins: { 'near 0': ['1/12'], 'near 1/2': ['3/7', '5/9'], 'near 1': ['11/12'] } } } },
@@ -1450,29 +1450,29 @@ export default [
       },
       {
         say: 'A dot can tell a story, too. A monster plant grows by the same amount each day. How tall will it be on day 3?',
-        b: { k: 'table', head: ['day', 'inches'], rows: [[0, 2], [1, 6], [2, 10], [3, null]], hands: 'fill' },
+        b: { k: 'table', head: ['day', 'centimeters'], rows: [[0, 2], [1, 6], [2, 10], [3, null]], hands: 'fill' },
         do: { ask: 'Fill in the empty box', want: { fill: [14] } },
       },
       {
-        say: 'Days walk across. Inches climb up. Careful: each line going up is worth 2, not 1! Put in the dot for day 1 and 6 inches.',
-        b: { k: 'grid', maxX: 6, maxY: 10, step: 2, x: 'days', y: 'inches', hands: 'move', title: 'day 1, 6 inches' },
-        do: { ask: 'Tap 1 day across and 6 inches up', want: { x: 1, y: 6 } },
+        say: 'Days walk across. Centimeters climb up. Careful: each line going up is worth 2, not 1! Put in the dot for day 1 and 6 centimeters.',
+        b: { k: 'grid', maxX: 6, maxY: 10, step: 2, x: 'days', y: 'centimeters', hands: 'move', title: 'day 1, 6 centimeters' },
+        do: { ask: 'Tap 1 day across and 6 centimeters up', want: { x: 1, y: 6 } },
       },
       {
-        say: 'Here they all are, in one straight line. Now read a dot back. Go down to find the day, and go left to find the inches.',
-        b: { k: 'grid', maxX: 6, maxY: 10, step: 2, x: 'days', y: 'inches', path: true, pts: [{ x: 0, y: 2 }, { x: 1, y: 6 }, { x: 2, y: 10, t: 'this one' }, { x: 3, y: 14 }] },
+        say: 'Here they all are, in one straight line. Now read a dot back. Go down to find the day, and go left to find the centimeters.',
+        b: { k: 'grid', maxX: 6, maxY: 10, step: 2, x: 'days', y: 'centimeters', path: true, pts: [{ x: 0, y: 2 }, { x: 1, y: 6 }, { x: 2, y: 10, t: 'this one' }, { x: 3, y: 14 }] },
         do: { ask: 'How tall was the plant on day 2?', num: 10 },
       },
       {
         say: 'One dot, two facts: across says when, up says how tall. And always walk to the ladder before you climb it.',
-        b: { k: 'grid', maxX: 6, maxY: 10, step: 2, x: 'days', y: 'inches', pts: [{ x: 2, y: 10, t: 'day 2' }], walk: true },
+        b: { k: 'grid', maxX: 6, maxY: 10, step: 2, x: 'days', y: 'centimeters', pts: [{ x: 2, y: 10, t: 'day 2' }], walk: true },
       },
     ],
     again: [
       { say: 'A movie ticket has two numbers: seat and row. Swap them, and you sit on a stranger! The order matters.', b: { k: 'array', r: 5, c: 8, thing: 'monster' } },
       { say: 'A robot gets two orders: 5 across, 2 up. It stands at 0 and starts to roll.', b: { k: 'grid', max: 8, pts: [], hands: 'move' }, do: { ask: 'Where does the robot stop?', want: { x: 5, y: 2 } } },
       { say: '5 across, 2 up is not the same as 2 across, 5 up. Look how far apart they are.', b: { k: 'grid', max: 8, pts: [{ x: 5, y: 2, t: '(5, 2)' }, { x: 2, y: 5, t: '(2, 5)' }] } },
-      { say: 'Blip saves 3 dollars every week. In week 2 he has 6. Weeks go across, dollars go up.', b: { k: 'grid', max: 9, pts: [], maxX: 6, maxY: 9, x: 'week', y: 'dollars', hands: 'move', title: 'week 2, 6 dollars' }, do: { ask: 'Tap week 2 and 6 dollars.', want: { x: 2, y: 6 } } },
+      { say: 'Blip saves 3 euros every week. In week 2 he has 6. Weeks go across, euros go up.', b: { k: 'grid', max: 9, pts: [], maxX: 6, maxY: 9, x: 'week', y: 'euros', hands: 'move', title: 'week 2, 6 euros' }, do: { ask: 'Tap week 2 and 6 euros.', want: { x: 2, y: 6 } } },
     ],
     together: [['grid_put', { max: 6 }], ['grid_read', { max: 8 }], ['grid_story', { max: 8 }]],
     solo: [['grid_put', { max: 10 }], ['grid_read', { max: 10 }], ['grid_story', { max: 10 }], ['grid_story', { max: 12 }]],
@@ -1488,7 +1488,7 @@ export default [
       ['grid_story', { max: 10 }],
       ['grid_story', { max: 12 }],
     ],
-    life: 'Draw a map of your room on squared paper, with 0 in one corner. Hide a toy, write its two numbers, and see if somebody can find it.',
+    life: 'Draw a map of your room on squared paper, with 0 cm one corner. Hide a toy, write its two numbers, and see if somebody can find it.',
     test: [
       ['grid_read', { max: 10 }], ['grid_put', { max: 10 }], ['grid_story', { max: 10 }], ['grid_story', { max: 12 }], ['grid_put', { max: 12 }],
       ['volume_box', { max: 10, unit: 'cm' }], ['column_div', { digits: [4, 2] }], ['frac_add_unlike', { dens: [2, 3, 4, 5, 6, 8], terms: true }],
@@ -1548,7 +1548,7 @@ export default [
       },
     ],
     again: [
-      { say: '2 feet of ribbon for 5 dolls. Nobody can get a whole foot. Cut each foot into 5 equal parts.', b: { k: 'fbar', bars: [{ n: 5, d: 5 }, { n: 5, d: 5 }], nolab: true }, do: { ask: 'How many parts are there in all?', num: 10 } },
+      { say: '2 meters of ribbon for 5 dolls. Nobody can get a whole foot. Cut each foot into 5 equal parts.', b: { k: 'fbar', bars: [{ n: 5, d: 5 }, { n: 5, d: 5 }], nolab: true }, do: { ask: 'How many parts are there in all?', num: 10 } },
       { say: '10 parts for 5 dolls: 2 parts for each. Each part is 1/5 of a foot. So it is 2/5 of a foot.', b: { k: 'line', from: 0, to: 2, den: 5, label: 5, hops: [[0, 0.4], [0.4, 0.8], [0.8, 1.2], [1.2, 1.6], [1.6, 2]] } },
       { say: 'So 2 ÷ 5 = 2/5. The thing you share is the numerator, the number of friends is the denominator.', b: { k: 'eq', t: '2 ÷ 5 = 2/5' } },
       { say: '7 bars for 3 kids: 7/3 each. How many whole bars does every kid get?', b: { k: 'eq', lines: ['7 ÷ 3 = 7/3', '7/3 = □ 1/3'] }, do: { ask: 'How many whole bars?', num: 2 } },
@@ -1697,7 +1697,7 @@ export default [
     ],
     again: [
       { say: 'Fold a paper in half, then fold that in thirds the other way. Open it. 6 boxes!', b: { k: 'cut', list: [{ r: 3, c: 2, n: 1 }] }, do: { ask: 'What fraction is 1/3 of 1/2?', num: '1/6' } },
-      { say: 'On a line: 1/2 of a mile is mud. You walk 1/3 of the mud. That is a short walk.', b: { k: 'line', from: 0, to: 1, den: 6, label: 1, marks: [{ v: 0.5, t: 'mud ends' }], hops: [[0, 0.16666666666666666, 'you']] } },
+      { say: 'On a line: 1/2 of a kilometer is mud. You walk 1/3 of the mud. That is a short walk.', b: { k: 'line', from: 0, to: 1, den: 6, label: 1, marks: [{ v: 0.5, t: 'mud ends' }], hops: [[0, 0.16666666666666666, 'you']] } },
       { say: 'Now 3/4 of 2/5. Numerators tell the boxes we want: 3 x 2. Denominators tell all the boxes: 4 x 5.', b: { k: 'table', head: ['', 'boxes'], rows: [['we want', '3 × 2 = 6'], ['all', '4 × 5 = 20']] }, do: { ask: '3/4 x 2/5 = ?', num: '6/20' } },
       { say: '6/20 is 3/10. It is smaller than 2/5, and that makes sense: we took only a part of it.', b: { k: 'fbar', bars: [{ n: 2, d: 5 }, { n: 3, d: 10 }] } },
     ],
@@ -1779,7 +1779,7 @@ export default [
       },
     ],
     again: [
-      { say: 'A copy machine has buttons. The picture is 12 inches wide. Press 1/2 and it shrinks. Press 2 and it grows.', b: { k: 'table', head: ['button', 'width'], rows: [['1/2', 6], ['1', 12], ['2', 24]] } },
+      { say: 'A copy machine has buttons. The picture is 12 centimeters wide. Press 1/2 and it shrinks. Press 2 and it grows.', b: { k: 'table', head: ['button', 'width'], rows: [['1/2', 6], ['1', 12], ['2', 24]] } },
       { say: 'Press 3/4. Is the copy bigger or smaller than 12?', b: { k: 'table', head: ['button', 'width'], rows: [['3/4', '?'], ['1', 12]] }, do: { ask: 'Bigger or smaller?', pick: ['bigger', 'smaller'], ans: 'smaller' } },
       { say: 'Smaller, of course. Now press 5/4. That is 4/4 and 1/4 more.', b: { k: 'eq', lines: ['12 × 4/4 = 12', '12 × 1/4 = 3'] }, do: { ask: '12 x 5/4 = ?', num: 15 } },
       { say: 'Compare the button with 1. Less than 1 shrinks, more than 1 grows, and 1 does nothing. No math needed!', b: { k: 'table', head: ['button', 'what happens'], rows: [['3/4', 'shrinks'], ['4/4', 'stays'], ['5/4', 'grows']] } },
@@ -1805,7 +1805,7 @@ export default [
       ['story_frac_mul', { form: 'of', terms: true }],
       ['story_frac_mul', { form: 'copies', terms: true }],
     ],
-    life: 'Draw a stick monster 4 inches tall. Draw it again at half size, then at one and a half size. Which times number did you use for each?',
+    life: 'Draw a stick monster 4 centimeters tall. Draw it again at half size, then at one and a half size. Which times number did you use for each?',
     test: [
       ['frac_scale', { terms: true }], ['frac_of', { d: [2, 3, 4, 5], max: 40, terms: true }], ['expr_compare'], ['frac_scale', { terms: true }], ['compare_sign', { kind: 'frac', dens: [2, 3, 4, 5, 6, 8] }],
       ['frac_times_whole', { d: [3, 4, 5, 6], terms: true }], ['frac_equiv', { d: [2, 3, 4, 5], max: 30, terms: true }], ['story_frac_mul', { form: 'of', terms: true }], ['frac_times_frac', { d: [2, 3, 4, 5], terms: true }],
@@ -2017,7 +2017,7 @@ export default [
         do: { ask: 'How many bags did he fill?', num: 8 },
       },
       { say: '8 bags, not half a bag! 2 divided by 1/4 asks: how many fourths fit in 2?', b: { k: 'eq', t: '2 ÷ 1/4 = 8' }, fx: 'surprise' },
-      { say: 'Here is why. 4 fourths fit in the first cup and 4 more fit in the second. 2 cups, 4 in each: 2 x 4.', b: { k: 'fbar', bars: [{ n: 8, d: 4, segs: [4, 4] }] } },
+      { say: 'Here is why. 4 fourths fit in the first cup and 4 more fit in the second. 2 cups, 4 cm each: 2 x 4.', b: { k: 'fbar', bars: [{ n: 8, d: 4, segs: [4, 4] }] } },
       {
         say: 'So dividing can make a bigger number, when the thing you count is tiny. Try 4 divided by 1/5.',
         b: { k: 'fbar', nolab: true, bars: [{ n: 20, d: 5, segs: [5, 5, 5, 5] }] },
@@ -2036,9 +2036,9 @@ export default [
     ],
     again: [
       { say: 'A shoelace is 1/2 meter. You have 3 meters of string. How many shoelaces fit in just 1 meter?', b: { k: 'fbar', bars: [{ n: 2, d: 2 }], title: '3 meters of string' }, do: { ask: 'How many halves are in 1?', num: 2 } },
-      { say: '2 in every meter, and there are 3 meters.', b: { k: 'table', head: ['meters', 'shoelaces'], rows: [[1, 2], [2, 4], [3, null]], hands: 'fill' }, do: { ask: '3 ÷ 1/2 = ?', want: { fill: [6] } } },
+      { say: '2 cm every meter, and there are 3 meters.', b: { k: 'table', head: ['meters', 'shoelaces'], rows: [[1, 2], [2, 4], [3, null]], hands: 'fill' }, do: { ask: '3 ÷ 1/2 = ?', want: { fill: [6] } } },
       { say: '6 laces. Dividing by a tiny piece gives a big number. That is not strange: a lot of tiny things fit!', b: { k: 'eq', lines: ['3 ÷ 1/2 = 6', '6 × 1/2 = 3'] } },
-      { say: 'Quarters say it best: how many quarters are in 5 dollars? 4 in each dollar.', b: { k: 'coins', b5: 1, title: '1 dollar = 4 quarters' }, do: { ask: '5 ÷ 1/4 = ?', num: 20 } },
+      { say: 'Twenty-cent coins say it best: each one is 1/5 of a euro. How many fit in 5 euros?', b: { k: 'coins', b5: 1, title: '1 euro = 5 fifths' }, do: { ask: '5 ÷ 1/5 = ?', num: 25 } },
     ],
     together: [['unit_div', { form: 'whole', terms: true }], ['story_frac_div', { form: 'whole', terms: true }], ['unit_div', { form: 'unit', terms: true }]],
     solo: [['unit_div', { form: 'whole', terms: true }], ['unit_div', { form: 'whole', terms: true }], ['story_frac_div', { form: 'unit', terms: true }], ['story_frac_div', { form: 'whole', terms: true }]],
@@ -2077,16 +2077,16 @@ export default [
     codes: ['5.NBT.B.7', '5.NBT.A.2'],
     needs: ['5-08', '5-10', '5-21', '4-35'],
     words: [['place the dot', 'decide where the decimal point goes so the answer is the right size']],
-    hook: 'Goo is on sale, 2.4 dollars a pound! Gloopzilla wants 3 pounds for dinner and half a pound for his hair. He would like to look sticky.',
+    hook: 'Goo is on sale, 2.4 euros a kilogram! Gloopzilla wants 3 kilograms for dinner and half a kilogram for his hair. He would like to look sticky.',
     learn: [
       {
-        say: '3 pounds at 2.4 dollars. That is 3 groups of 2 wholes and 4 tenths: 6 wholes and 12 tenths. Too many tenths for one seat!',
+        say: '3 kilograms at 2.4 euros. That is 3 groups of 2 wholes and 4 tenths: 6 wholes and 12 tenths. Too many tenths for one seat!',
         b: { k: 'blocks', dec: 2, h: 6, t: 12, o: 0, places: 3, hands: 'trade' },
         do: { ask: 'Trade 10 tenths for 1 whole', want: { h: 7, t: 2, o: 0 } },
       },
-      { say: '7.2, so dinner is 7 dollars and 20 cents. It is just 3 x 24 tenths: 72 tenths. Multiply like always, then fix the size.', b: { k: 'eq', lines: ['3 × 24 = 72', '3 × 2.4 = 7.2'] } },
+      { say: '7.2, so dinner is 7 euros and 20 cents. It is just 3 x 24 tenths: 72 tenths. Multiply like always, then fix the size.', b: { k: 'eq', lines: ['3 × 24 = 72', '3 × 2.4 = 7.2'] } },
       {
-        say: 'Cents work the same way. 4 spoons cost $0.35 each. That is 4 x 35 pennies: 140 pennies. How many dollars is that?',
+        say: 'Cents work the same way. 4 spoons cost €0.35 each. That is 4 x 35 cent coins: 140 cent coins. How many euros is that?',
         b: { k: 'eq', lines: ['4 × 35 = 140', '4 × 0.35 = □'] },
         do: { ask: 'Put the dot where it makes sense', num: 1.4 },
       },
@@ -2103,14 +2103,14 @@ export default [
       { say: '0.06, not 0.6! A tenth of a tenth is a hundredth. Small times small is really small.', b: { k: 'eq', t: '0.3 × 0.2 = 0.06' }, fx: 'surprise' },
       {
         who: 'blip',
-        say: 'My turn! Half a pound of goo at 0.7 dollars. 5 x 7 is 35, so I say 0.5 x 0.7 is 3.5!',
+        say: 'My turn! Half a kilogram of goo at 0.7 euros. 5 x 7 is 35, so I say 0.5 x 0.7 is 3.5!',
         b: { k: 'eq', lines: ['5 × 7 = 35', '0.5 × 0.7 = 3.5'] },
         do: { ask: 'Can half of 0.7 be more than 0.7?', pick: ['yes', 'no'], ans: 'no' },
       },
       { say: 'No way! It is 35 hundredths, so 0.35, and that is half of 0.7. Guess the size first, and the dot has only one place to go.', b: { k: 'eq', lines: ['0.5 × 0.7 = 0.35', '0.35 + 0.35 = 0.7'] } },
     ],
     again: [
-      { say: 'Money first: 6 stickers for 7 dimes each. That makes 42 dimes.', b: { k: 'table', head: ['stickers', 'dimes'], rows: [[1, 7], [6, 42]], title: '6 x $0.70' }, do: { ask: 'Write 42 dimes as dollars.', num: 4.2 } },
+      { say: 'Money first: 6 stickers for 7 ten-cent coins each. That makes 42 ten-cent coins.', b: { k: 'table', head: ['stickers', 'ten-cent coins'], rows: [[1, 7], [6, 42]], title: '6 x €0.70' }, do: { ask: 'Write 42 ten-cent coins as euros.', num: 4.2 } },
       { say: 'Now on a line. 3 hops, and every hop is 0.4 long. Where do we land?', b: { k: 'line', from: 0, to: 2, step: 0.1, label: 5, hops: [[0, 0.4], [0.4, 0.8], [0.8, 1.2]] }, do: { ask: '3 x 0.4 = ?', num: 1.2 } },
       { say: 'And 0.5 of one hop? That is half a hop. Half of 0.4 is not 2, it is this tiny bit.', b: { k: 'line', from: 0, to: 1, step: 0.1, label: 5, hops: [[0, 0.4, '0.4'], [0, 0.2, 'half']], title: '0.5 x 0.4 is not 2' }, do: { ask: '0.5 x 0.4 = ?', num: 0.2 } },
       { say: 'The square says the same. 5 tenths of 4 tenths is 20 hundredths, and that is 0.2.', b: { k: 'array', as: 'frac', rows: [5, 10], cols: [4, 10], title: '0.5 x 0.4 = 0.20 = 0.2' } },
@@ -2145,7 +2145,7 @@ export default [
     sprint: ['power_ten'],
     why: {
       'point-slide': { say: 'Right digits, wrong size. Guess to check. 3 x 2.4 is a bit more than 6, so 7.2 fits and 72 does not.', b: { k: 'line', from: 0, to: 10, step: 1, label: 1, marks: [{ v: 7.2, t: '7.2' }] }, for: ['dec_mul'] },
-      'added-not-times': { say: 'You added them. 3 x 2.4 means 3 whole groups of 2.4, all piled up.', b: { k: 'bar', type: 'equal', total: 7.2, g: 3, each: 2.4, gword: 'pounds of goo' }, for: ['dec_mul'] },
+      'added-not-times': { say: 'You added them. 3 x 2.4 means 3 whole groups of 2.4, all piled up.', b: { k: 'bar', type: 'equal', total: 7.2, g: 3, each: 2.4, gword: 'kilograms of goo' }, for: ['dec_mul'] },
     },
     explain: 'Why is 0.3 x 0.2 equal to 0.06 and not 0.6?',
     blip: ['blip', { of: 'dec_mul', args: { form: 'dec' } }],
@@ -2182,7 +2182,7 @@ export default [
         fx: 'cheer',
       },
       {
-        say: 'Paint costs $0.35 a cup, and he needs 1.2 cups for his toenails. Hide the dots: 35 x 12 is 420. That is 2 digits and 1 digit behind the dots.',
+        say: 'Paint costs €0.35 a cup, and he needs 1.2 cups for his toenails. Hide the dots: 35 x 12 is 420. That is 2 digits and 1 digit behind the dots.',
         b: { k: 'eq', lines: ['35 × 12 = 420', '0.35 × 1.2 = □'] },
         do: { ask: 'How many digits go behind the dot?', num: 3 },
       },
@@ -2241,20 +2241,20 @@ export default [
     codes: ['5.NBT.B.7'],
     needs: ['5-26', '5-14'],
     words: [['split the bill', 'share a price so everybody pays the same']],
-    hook: '4 monsters, 1 mountain of worm spaghetti, and a bill for $9.32. Nobody brought a calculator. One of them did bring a mop.',
+    hook: '4 monsters, 1 mountain of worm spaghetti, and a bill for €9.32. Nobody brought a calculator. One of them did bring a mop.',
     learn: [
       {
-        say: 'Here is $9.32 in blocks: 9 whole dollars, 3 dimes, 2 pennies. Share the wholes with 4 monsters first.',
+        say: 'Here is €9.32 cm blocks: 9 whole euros, 3 ten-cent coins, 2 cent coins. Share the wholes with 4 monsters first.',
         b: { k: 'blocks', dec: 2, h: 9, t: 3, o: 2, places: 3 },
-        do: { ask: 'How many whole dollars does each one pay?', num: 2 },
+        do: { ask: 'How many whole euros does each one pay?', num: 2 },
       },
       {
-        say: '2 dollars each uses up 8. One whole is left, and it cannot be shared by 4 like that. So break it into tenths!',
+        say: '2 euros each uses up 8. One whole is left, and it cannot be shared by 4 like that. So break it into tenths!',
         b: { k: 'blocks', dec: 2, h: 1, t: 3, o: 2, places: 3, hands: 'trade' },
         do: { ask: 'Tap the whole to break it', want: { h: 0, t: 13, o: 2 } },
       },
       {
-        say: 'Same dollar, now in dimes. That makes 13 tenths for 4 monsters.',
+        say: 'Same euro, now in ten-cent coins. That makes 13 tenths for 4 monsters.',
         b: { k: 'blocks', dec: 2, h: 0, t: 13, o: 2, places: 3 },
         do: { ask: 'How many tenths does each one pay?', num: 3 },
       },
@@ -2266,9 +2266,9 @@ export default [
       {
         say: 'Now 12 hundredths, 4 monsters. That comes out even. Put it all together: 2 wholes, 3 tenths, and what else?',
         b: { k: 'blocks', dec: 2, h: 0, t: 0, o: 12, places: 3 },
-        do: { ask: 'How much does each monster pay in dollars?', num: 2.33 },
+        do: { ask: 'How much does each monster pay in euros?', num: 2.33 },
       },
-      { say: '$2.33 each. Same moves as long division, and the dot just stays between the wholes and the tenths.', b: { k: 'eq', lines: ['9.32 ÷ 4 = 2.33', '4 × 2.33 = 9.32'] }, fx: 'burp' },
+      { say: '€2.33 each. Same moves as long division, and the dot just stays between the wholes and the tenths.', b: { k: 'eq', lines: ['9.32 ÷ 4 = 2.33', '4 × 2.33 = 9.32'] }, fx: 'burp' },
       {
         say: 'What if the wholes run out? 1.2 liters of worm sauce for 4 monsters. 1 whole is not enough, so break it right away.',
         b: { k: 'blocks', dec: 1, t: 0, o: 12, places: 2 },
@@ -2285,7 +2285,7 @@ export default [
     together: [['dec_div', { form: 'whole' }], ['dec_build', { max: 5 }], ['dec_div', { form: 'whole' }]],
     solo: [['dec_div', { form: 'whole' }], ['column_div', { digits: [3, 1] }], ['dec_div', { form: 'whole' }], ['dec_div', { form: 'whole' }]],
     build: {
-      say: 'Bill splitter on duty. Build it, break it, share it, and leave no penny behind.',
+      say: 'Bill splitter on duty. Build it, break it, share it, and leave no cent coin behind.',
       items: [
         ['dec_build', { max: 9 }],
         ['dec_div', { form: 'whole' }],
@@ -2307,19 +2307,19 @@ export default [
       'point-slide': { say: 'The dot got lost! Guess the size. 9.32 shared by 4 is a bit more than 2, so 2.33 fits and 23.3 does not.', b: { k: 'line', from: 0, to: 10, step: 1, label: 1, marks: [{ v: 2.33, t: '2.33' }] }, for: ['dec_div'] },
       subtracted: { say: 'You took away. Sharing 9.32 between 4 means 4 equal parts, like this.', b: { k: 'bar', type: 'equal', total: 9.32, g: 4, each: 2.33, gword: 'monsters' }, for: ['dec_div'] },
     },
-    explain: 'When you share $9.32 with 4 people, what do you do with the 1 dollar that is left over?',
+    explain: 'When you share €9.32 with 4 people, what do you do with the 1 euro that is left over?',
     blip: ['blip', { of: 'dec_div', args: { form: 'whole' } }],
-    joke: 'Why did the dollar split so nicely? It had a lot of common cents.',
+    joke: 'Why did the euro split so nicely? It had a lot of common cents.',
   },
   {
     id: '5-29',
-    title: 'How Many Dimes Fit?',
+    title: 'How Many Tenths Fit?',
     big: 'Dividing by a small decimal asks how many fit, so count both numbers in tenths or hundredths.',
     pic: { k: 'line', from: 0, to: 1.2, step: 0.1, label: 3, hops: [[0, 0.3, '0.3'], [0.3, 0.6, '0.3'], [0.6, 0.9, '0.3'], [0.9, 1.2, '0.3']], cap: '1.2 ÷ 0.3 = 4 hops' },
     codes: ['5.NBT.B.7'],
     needs: ['5-28', '5-25'],
     words: [['how many fit', 'the question that a small number behind the ÷ asks']],
-    hook: 'Meatballs cost $0.30 each, and Blip found $1.20 in his left ear. How many can he buy? He hopes a hundred. He always hopes a hundred.',
+    hook: 'Meatballs cost €0.30 each, and Blip found €1.20 cm his left ear. How many can he buy? He hopes a hundred. He always hopes a hundred.',
     learn: [
       {
         say: 'We are not sharing now. We ask how many 0.3s fit in 1.2. Hop along and see.',
@@ -2327,18 +2327,18 @@ export default [
         do: { ask: 'Hop by 0.3 until you reach 1.2', want: { at: 1.2 } },
       },
       {
-        say: 'Count the hops. Or think in dimes: 12 dimes, 3 dimes at a time.',
-        b: { k: 'line', from: 0, to: 1.2, step: 0.1, label: 3, hops: [[0, 0.3, ''], [0.3, 0.6, ''], [0.6, 0.9, ''], [0.9, 1.2, '']], title: '12 dimes, 3 at a time' },
+        say: 'Count the hops. Or think in ten-cent coins: 12 ten-cent coins, 3 ten-cent coins at a time.',
+        b: { k: 'line', from: 0, to: 1.2, step: 0.1, label: 3, hops: [[0, 0.3, ''], [0.3, 0.6, ''], [0.6, 0.9, ''], [0.9, 1.2, '']], title: '12 ten-cent coins, 3 at a time' },
         do: { ask: 'What is 1.2 ÷ 0.3?', num: 4 },
       },
       { say: '4 meatballs. The answer is bigger than 1.2, and that is fine: tiny pieces, so lots of them fit.', b: { k: 'eq', lines: ['12 ÷ 3 = 4', '1.2 ÷ 0.3 = 4'] }, fx: 'burp' },
       {
-        say: 'Sprinkles cost $0.04 each, and you have $0.36. Dimes are too big for that, so count both in pennies.',
-        b: { k: 'table', head: ['dollars', 'pennies'], rows: [['0.36', 36], ['0.04', null]], hands: 'fill' },
-        do: { ask: 'How many pennies is $0.04?', want: { fill: [4] } },
+        say: 'Sprinkles cost €0.04 each, and you have €0.36. Ten-cent coins are too big for that, so count both in cent coins.',
+        b: { k: 'table', head: ['euros', 'cent coins'], rows: [['0.36', 36], ['0.04', null]], hands: 'fill' },
+        do: { ask: 'How many cent coins is €0.04?', want: { fill: [4] } },
       },
       {
-        say: '36 pennies, 4 at a time. The dots are gone, and it is an easy one.',
+        say: '36 cent coins, 4 at a time. The dots are gone, and it is an easy one.',
         b: { k: 'eq', lines: ['36 ÷ 4 = 9', '0.36 ÷ 0.04 = □'] },
         do: { ask: 'What is 0.36 ÷ 0.04?', num: 9 },
       },
@@ -2358,13 +2358,13 @@ export default [
     again: [
       { say: 'A ribbon is 2 meters long. One bow takes 0.4 meters. Count the hops!', b: { k: 'line', from: 0, to: 2, step: 0.1, label: 5, hops: [[0, 0.4, ''], [0.4, 0.8, ''], [0.8, 1.2, ''], [1.2, 1.6, ''], [1.6, 2, '']], title: '2 ÷ 0.4' }, do: { ask: 'How many bows?', num: 5 } },
       { say: '5 bows. In tenths it is 20 tenths, 4 at a time. Same answer, and the dots are gone.', b: { k: 'eq', lines: ['2 ÷ 0.4 = 5', '20 ÷ 4 = 5'] } },
-      { say: 'Now how many quarters are in $2.25? Count both in cents: 225 cents, and 25 cents each.', b: { k: 'coins', q: 9, cap: '225 cents' }, do: { ask: '2.25 ÷ 0.25 = ?', num: 9 } },
-      { say: '225 ÷ 25 is the same as 2.25 ÷ 0.25. Make both numbers cents, and nobody needs a dot!', b: { k: 'eq', lines: ['2.25 ÷ 0.25 = 9', '225 ÷ 25 = 9'] } },
+      { say: 'Now how many twenty-cent coins are in €1.80? Count both in cents: 180 cents, and 20 cents each.', b: { k: 'coins', q: 9, cap: '180 cents' }, do: { ask: '1.80 ÷ 0.20 = ?', num: 9 } },
+      { say: '180 ÷ 20 is the same as 1.80 ÷ 0.20. Make both numbers cents, and nobody needs a dot!', b: { k: 'eq', lines: ['1.80 ÷ 0.20 = 9', '180 ÷ 20 = 9'] } },
     ],
     together: [['dec_div', { form: 'dec' }], ['dec_div', { form: 'dec' }], ['dec_div', { form: 'hund' }]],
     solo: [['dec_div', { form: 'dec' }], ['dec_div', { form: 'hund' }], ['dec_div', { form: 'dec' }], ['dec_div', { form: 'hund' }]],
     build: {
-      say: 'Meatball counter! Find it on the line, count it in dimes and pennies, and see how many fit.',
+      say: 'Meatball counter! Find it on the line, count it in coins, and see how many fit.',
       items: [
         ['line_find', { from: 0, to: 2, step: 0.1, label: 10 }],
         ['dec_div', { form: 'dec' }],
@@ -2382,7 +2382,7 @@ export default [
       ['story_dec', { op: '/', both: true }],
       ['story_dec', { op: '/' }],
     ],
-    life: 'Stack dimes to make $1.50. How many 0.10s is that? Now try it with nickels, 0.05 each. Why do you need twice as many?',
+    life: 'Stack 10-cent coins to make €1.50. How many 0.10s is that? Now try it with 5-cent coins, 0.05 each. Why do you need twice as many?',
     test: [
       ['dec_div', { form: 'dec' }], ['dec_div', { form: 'hund' }], ['story_dec', { op: '/', both: true }], ['dec_div', { form: 'dec' }],
       ['dec_div', { form: 'hund' }], ['story_dec', { op: '/', both: true }], ['dec_div', { form: 'dec' }], ['dec_div', { form: 'whole' }],
@@ -2395,7 +2395,7 @@ export default [
     },
     explain: 'Why is 1.2 ÷ 0.3 bigger than 1.2?',
     blip: ['blip', { of: 'dec_div', args: { form: 'dec' } }],
-    joke: 'Why do dimes make such good friends? They always fit in.',
+    joke: 'Why do ten-cent coins make such good friends? They always fit in.',
   },
   {
     id: '5-30',
@@ -2611,9 +2611,9 @@ export default [
         do: { ask: 'How many grams is 2.4 kilograms?', num: 2400 },
       },
       {
-        say: 'But inches and feet do not care about tens. 1 foot is 12 inches. So count by 12s.',
-        b: { k: 'table', head: ['feet', 'inches'], rows: [[1, 12], [2, 24], [5, null]], hands: 'fill' },
-        do: { ask: 'How many inches in 5 feet?', want: { fill: [60] } },
+        say: 'Centimeters and millimeters step by 10. 1 centimeter is 10 millimeters, so 5 centimeters is 50.',
+        b: { k: 'table', head: ['cm', 'mm'], rows: [[1, 10], [2, 20], [5, null]], hands: 'fill' },
+        do: { ask: 'How many millimeters in 5 centimeters?', want: { fill: [50] } },
       },
       { who: 'blip', say: 'The whale movie is 1 hour and 30 minutes. So that is 1.30 hours!', b: { k: 'fcircle', nolab: true, list: [{ n: 1, d: 1 }, { n: 1, d: 2 }] } },
       {
@@ -2623,47 +2623,47 @@ export default [
       },
       {
         say: '1.5 hours. Ask two questions each time. How many small ones fit in a big one? And will I need more, or fewer?',
-        b: { k: 'eq', lines: ['350 ÷ 100 = 3.5', '2.4 × 1,000 = 2,400', '5 × 12 = 60'] },
+        b: { k: 'eq', lines: ['350 ÷ 100 = 3.5', '2.4 × 1,000 = 2,400', '5 × 10 = 50'] },
       },
     ],
     again: [
       { say: '2.75 meters on a line of centimeters. 1 meter is 100, so 2 meters is 200.', b: { k: 'line', from: 0, to: 300, step: 25, label: 4, hops: [[0, 100, '1 m'], [100, 200, '1 m']] }, do: { ask: 'How many centimeters is 2.75 meters?', num: 275 } },
       { say: 'Now back. 4,500 grams. Every 1,000 grams is one kilogram.', b: { k: 'line', from: 0, to: 5000, step: 500, label: 2, hops: [[0, 1000], [1000, 2000], [2000, 3000], [3000, 4000]], marks: [4500] }, do: { ask: 'How many kilograms?', num: 4.5 } },
-      { say: 'Feet and inches: 100 inches. 8 feet is 96 inches. How many are left?', b: { k: 'table', head: ['feet', 'inches'], rows: [[1, 12], [8, 96]] }, do: { ask: '100 − 96 = ?', num: 4 } },
-      { say: 'Ask first: do I need more of them, or fewer? Little units, more of them. Big units, fewer of them. Then times or divide.', b: { k: 'table', head: ['from', 'to', 'do'], rows: [['meters', 'centimeters', '× 100'], ['grams', 'kilograms', '÷ 1,000'], ['inches', 'feet', '÷ 12']] } },
+      { say: 'Minutes and hours: 100 minutes. 1 hour is 60 minutes. How many minutes are left?', b: { k: 'table', head: ['hours', 'minutes'], rows: [[1, 60], [2, 120]] }, do: { ask: '100 − 60 = ?', num: 40 } },
+      { say: 'Ask first: do I need more of them, or fewer? Little units, more of them. Big units, fewer of them. Then times or divide.', b: { k: 'table', head: ['from', 'to', 'do'], rows: [['meters', 'centimeters', '× 100'], ['grams', 'kilograms', '÷ 1,000'], ['hours', 'minutes', '× 60']] } },
     ],
-    together: [['convert_table', { sys: 'metric' }], ['convert', { sys: 'metric', dir: 'down', dec: true }], ['convert', { sys: 'us', dir: 'down' }]],
+    together: [['convert_table', { sys: 'metric' }], ['convert', { sys: 'metric', dir: 'down', dec: true }], ['convert', { sys: 'metric', dir: 'down' }]],
     solo: [
-      ['convert', { sys: 'metric', dir: 'up', dec: true }], ['convert', { sys: 'us', dir: 'up' }], ['convert', { sys: 'time', dir: 'down' }],
+      ['convert', { sys: 'metric', dir: 'up', dec: true }], ['convert', { sys: 'metric', dir: 'up' }], ['convert', { sys: 'time', dir: 'down' }],
       ['convert', { sys: 'metric', dir: 'down', dec: true }],
     ],
     build: {
       say: 'Translator at work! Fill the tables, and think: more of them, or fewer?',
       items: [
-        ['convert_table', { sys: 'us' }], ['convert_table', { sys: 'metric' }], ['convert_table', { sys: 'time' }],
-        ['line_find', { from: 0, to: 1000, step: 50, label: 10 }], ['explain', { of: 'small_unit' }], ['convert_table', { sys: 'us' }],
+        ['convert_table', { sys: 'metric' }], ['convert_table', { sys: 'metric' }], ['convert_table', { sys: 'time' }],
+        ['line_find', { from: 0, to: 1000, step: 50, label: 10 }], ['explain', { of: 'small_unit' }], ['convert_table', { sys: 'metric' }],
       ],
     },
     story: [
       ['story_units', { sys: 'metric' }],
-      ['story_units', { sys: 'us' }],
+      ['story_units', { sys: 'metric' }],
       ['story_time', { max: 90, step: 5, cross: true }],
       ['story_units', { sys: 'time' }],
-      ['story_units', { sys: 'us' }],
+      ['story_units', { sys: 'metric' }],
       ['story_units', { sys: 'metric' }],
     ],
-    life: 'Measure how tall you are in inches. Write it in feet and inches too. Then measure in centimeters and slide the digits to get meters. 4 names, 1 you!',
+    life: 'Measure how tall you are in centimeters, then slide the digits to write it in meters and millimeters! 3 names, 1 you!',
     test: [
       ['convert', { sys: 'metric', dir: 'down', dec: true }], ['convert', { sys: 'metric', dir: 'up', dec: true }],
-      ['convert', { sys: 'us', dir: 'down' }], ['convert', { sys: 'us', dir: 'up' }], ['convert_table', { sys: 'us' }],
+      ['convert', { sys: 'metric', dir: 'down' }], ['convert', { sys: 'metric', dir: 'up' }], ['convert_table', { sys: 'metric' }],
       ['convert', { sys: 'time', dir: 'down' }], ['convert', { sys: 'metric', dir: 'up', dec: true }], ['story_units', { sys: 'time' }],
       ['dec_div', { form: 'hund' }], ['power_ten', { op: '/', max: 100, dec: 1 }],
     ],
     sprint: ['mul_fact', { t: [6, 7, 8, 9] }],
     why: {
       'wrong-way': { say: 'You went the other way. A bigger unit means fewer of them, so divide. A smaller unit means more, so multiply.', b: { k: 'table', head: ['meters', 'centimeters'], rows: [[1, 100], [2, 200], [3.5, 350]] }, for: ['convert'] },
-      'unit-mix': { say: 'Check how many fit in one. A foot has 12 inches, an hour has 60 minutes, and a kilogram has 1,000 grams.', b: { k: 'table', head: ['one', 'has'], rows: [['foot', '12 inches'], ['hour', '60 minutes'], ['meter', '100 cm'], ['kilogram', '1,000 grams']] }, for: ['convert'] },
-      added: { say: 'Adding does not fit here. Think what really happens. 5 feet is 5 groups of 12 inches, so that is times.', b: { k: 'bar', type: 'equal', total: 60, g: 5, each: 12, gword: 'feet' }, for: ['convert'] },
+      'unit-mix': { say: 'Check how many fit in one. A centimeter has 10 millimeters, an hour has 60 minutes, and a kilogram has 1,000 grams.', b: { k: 'table', head: ['one', 'has'], rows: [['cm', '10 mm'], ['hour', '60 minutes'], ['meter', '100 cm'], ['kilogram', '1,000 grams']] }, for: ['convert'] },
+      added: { say: 'Adding does not fit here. Think what really happens. 5 decimeters is 5 groups of 10 centimeters, so that is times.', b: { k: 'bar', type: 'equal', total: 50, g: 5, each: 10, gword: 'dm' }, for: ['convert'] },
     },
     explain: 'A desk is 2 meters or 200 centimeters long. Why is the centimeter number so much bigger?',
     blip: ['blip', { of: 'convert', args: { sys: 'metric', dir: 'up', dec: true } }],
@@ -2688,7 +2688,7 @@ export default [
         do: { ask: 'How many cups hold 6/8?', num: 2 },
       },
       {
-        say: 'Look what was behind the couch: a 6th cup, with 4/8 in it. Only a little fluffy.',
+        say: 'Look what was behind the couch: a 6th cup, with 4/8 cm it. Only a little fluffy.',
         b: { k: 'graph', type: 'plot', from: 0, to: 1, den: 8, pts: [0.25, 0.25, 0.5, 0.75, 0.75], x: 'cups of goo', hands: 'set' },
         do: { ask: 'Tap to add 1 more X at 4/8', want: { pts: [0.25, 0.25, 0.5, 0.5, 0.75, 0.75] } },
       },
@@ -2813,7 +2813,7 @@ export default [
       { say: 'No cube got lost, no cube came in. So just add.', b: { k: 'bar', type: 'parts', total: '?', parts: [30, 24], names: ['red', 'blue'] }, do: { ask: 'What is the volume of both?', num: 54 } },
       { say: 'A strange solid is only boxes that hold hands. Find each box, find its three sides, then add the volumes.', b: { k: 'table', head: ['box', 'volume'], rows: [['red', '5 × 3 × 2 = 30'], ['blue', '2 × 3 × 4 = 24'], ['both', 54]] } },
     ],
-    together: [['volume_two', { max: 3 }], ['volume_box', { max: 8, unit: 'ft' }], ['volume_two', { max: 4 }]],
+    together: [['volume_two', { max: 3 }], ['volume_box', { max: 8, unit: 'm' }], ['volume_two', { max: 4 }]],
     solo: [['volume_two', { max: 4 }], ['volume_two', { max: 5 }], ['volume_missing', { max: 8 }], ['volume_two', { max: 6 }]],
     build: {
       say: 'Castle crew! Build each box, measure the L shapes, and stack up the answer.',
@@ -2830,7 +2830,7 @@ export default [
     life: 'Build a castle from two boxes, or from blocks. Measure both parts, find each volume and add. How many sugar cubes would fill it?',
     test: [
       ['volume_box', { max: 8, unit: 'm' }], ['volume_two', { max: 4 }], ['volume_two', { max: 5 }], ['volume_missing', { max: 8 }], ['area_ell', { max: 10 }],
-      ['volume_two', { max: 6 }], ['story_volume', { max: 10 }], ['volume_build', { max: 60 }], ['convert', { sys: 'us', dir: 'down' }], ['plot_total', { den: 8, ask: 'diff' }],
+      ['volume_two', { max: 6 }], ['story_volume', { max: 10 }], ['volume_build', { max: 60 }], ['convert', { sys: 'metric', dir: 'down' }], ['plot_total', { den: 8, ask: 'diff' }],
     ],
     sprint: ['mul_fact', { t: [6, 7, 8, 9] }],
     why: {
@@ -2847,56 +2847,56 @@ export default [
     id: '5-35',
     title: 'Run a Snack Shop',
     big: 'Money math is decimal math: what comes in, take away what goes out.',
-    pic: { k: 'table', head: ['what', 'dollars'], rows: [['money in', '$90.50'], ['money out', '$34.25'], ['profit', '$56.25']] },
+    pic: { k: 'table', head: ['what', 'euros'], rows: [['money in', '€90.50'], ['money out', '€34.25'], ['profit', '€56.25']] },
     codes: ['5.NBT.B.7', '5.OA.A.1', '5.NBT.B.5'],
     needs: ['5-02', '5-28', '5-10'],
     words: [
       ['cost', 'the money you spend to make something'],
       ['profit', 'the money you get to keep after you pay the cost'],
     ],
-    hook: 'Grand opening! Blip is selling mud pies. A pie costs 85 cents to make, and he sells it for $2.25. He has already picked out a yacht. Should he buy it?',
+    hook: 'Grand opening! Blip is selling mud pies. A pie costs 85 cents to make, and he sells it for €2.25. He has already picked out a yacht. Should he buy it?',
     learn: [
       {
-        say: 'One pie brings in $2.25. But 85 cents of that was already spent on mud and a paper plate. Take it away, dots lined up.',
+        say: 'One pie brings in €2.25. But 85 cents of that was already spent on mud and a paper plate. Take it away, dots lined up.',
         b: { k: 'column', op: '-', a: 2.25, b: 0.85, hands: 'fill' },
         do: { ask: 'What does he keep from 1 pie?', want: { right: true } },
       },
-      { say: '$1.40. The part you get to keep has a name: profit. Money in, take away money out.', b: { k: 'coins', b1: 1, q: 1, d: 1, n: 1, val: true, sum: true } },
+      { say: '€1.40. The part you get to keep has a name: profit. Money in, take away money out.', b: { k: 'coins', b1: 1, q: 2, val: true, sum: true } },
       {
-        say: 'On day one he sells 40 pies! Money in first. 4 pies bring in 9 dollars, and 40 pies is 10 times that.',
+        say: 'On day one he sells 40 pies! Money in first. 4 pies bring in 9 euros, and 40 pies is 10 times that.',
         b: { k: 'eq', lines: ['4 × 2.25 = 9', '40 × 2.25 = □'] },
-        do: { ask: 'How many dollars come in?', num: 90 },
+        do: { ask: 'How many euros come in?', num: 90 },
       },
       {
         say: 'Now money out, the same way. Each of the 40 pies cost 85 cents.',
         b: { k: 'eq', lines: ['4 × 0.85 = 3.4', '40 × 0.85 = □'] },
-        do: { ask: 'How many dollars did 40 pies cost?', num: 34 },
+        do: { ask: 'How many euros did 40 pies cost?', num: 34 },
       },
       {
-        say: 'Blip sees 90 dollars and starts dancing. Not so fast! 34 of those dollars are already gone.',
+        say: 'Blip sees 90 euros and starts dancing. Not so fast! 34 of those euros are already gone.',
         b: { k: 'bar', type: 'parts', total: 90, parts: [34, '?'], names: ['cost', 'profit'], sizes: [34, 56] },
-        do: { ask: 'How many dollars does he really keep?', num: 56 },
+        do: { ask: 'How many euros does he really keep?', num: 56 },
       },
       {
-        say: '56 dollars. Not quite a yacht, but a lot of socks. And look, a shorter way: work out 1 pie first, then times 40. Same answer!',
+        say: '56 euros. Not quite a yacht, but a lot of socks. And look, a shorter way: work out 1 pie first, then times 40. Same answer!',
         b: { k: 'eq', lines: ['40 × (2.25 − 0.85)', '40 × 1.40 = 56'] },
         fx: 'burp',
       },
       {
-        say: 'His 3 helpers want a fair share too. That is 4 monsters sharing the 56 dollars.',
+        say: 'His 3 helpers want a fair share too. That is 4 monsters sharing the 56 euros.',
         b: { k: 'bar', type: 'equal', total: 56, g: 4, each: '?', gword: 'monsters' },
-        do: { ask: 'How many dollars does each one get?', num: 14 },
+        do: { ask: 'How many euros does each one get?', num: 14 },
       },
       {
-        say: '14 dollars each. You just used all four operations in one shop. Always ask two things: what came in, and what went out?',
-        b: { k: 'table', head: ['what', 'dollars'], rows: [['money in', 90], ['money out', 34], ['profit', 56], ['each share', 14]] },
+        say: '14 euros each. You just used all four operations in one shop. Always ask two things: what came in, and what went out?',
+        b: { k: 'table', head: ['what', 'euros'], rows: [['money in', 90], ['money out', 34], ['profit', 56], ['each share', 14]] },
       },
     ],
     again: [
-      { say: 'A lemonade stand. One cup sells for $0.75. Lemons and sugar cost $0.30 for one cup.', b: { k: 'table', head: ['one cup', 'dollars'], rows: [['money in', '0.75'], ['money out', '0.30']] }, do: { ask: 'What do you keep from one cup?', num: '$0.45' } },
-      { say: 'You sell 20 cups. Do 10 cups first: 10 x 0.45 is 4.50. Then double it.', b: { k: 'eq', lines: ['10 × 0.45 = 4.50', '4.50 + 4.50 = □'] }, do: { ask: 'How many dollars from 20 cups?', num: 9 } },
-      { say: 'A big sign costs $4. That is money out too! What is left?', b: { k: 'bar', type: 'parts', total: 9, parts: [4, '?'], names: ['sign', 'profit'] }, do: { ask: '9 − 4 = ?', num: 5 } },
-      { say: 'Money in, money out, what is left. Every shop on Earth works like this. Keep your dots in a line!', b: { k: 'table', head: ['what', 'dollars'], rows: [['cups', '9.00'], ['sign', '4.00'], ['profit', '5.00']] } },
+      { say: 'A lemonade stand. One cup sells for €0.75. Lemons and sugar cost €0.30 for one cup.', b: { k: 'table', head: ['one cup', 'euros'], rows: [['money in', '0.75'], ['money out', '0.30']] }, do: { ask: 'What do you keep from one cup?', num: '€0.45' } },
+      { say: 'You sell 20 cups. Do 10 cups first: 10 x 0.45 is 4.50. Then double it.', b: { k: 'eq', lines: ['10 × 0.45 = 4.50', '4.50 + 4.50 = □'] }, do: { ask: 'How many euros from 20 cups?', num: 9 } },
+      { say: 'A big sign costs €4. That is money out too! What is left?', b: { k: 'bar', type: 'parts', total: 9, parts: [4, '?'], names: ['sign', 'profit'] }, do: { ask: '9 − 4 = ?', num: 5 } },
+      { say: 'Money in, money out, what is left. Every shop on Earth works like this. Keep your dots in a line!', b: { k: 'table', head: ['what', 'euros'], rows: [['cups', '9.00'], ['sign', '4.00'], ['profit', '5.00']] } },
     ],
     together: [['story_money', { max: 2000 }], ['dec_mul', { form: 'whole', places: 2 }], ['money_change', { from: 2000 }]],
     solo: [
@@ -2925,11 +2925,11 @@ export default [
     ],
     sprint: ['mul_big', { digits: [2, 1] }],
     why: {
-      'point-slide': { say: 'Check the dot. $3.05 is 3 dollars and 5 cents. $3.50 is a lot more, and $35 is a whole different shop.', b: { k: 'place', n: 3.05, dec: 2, hi: -1 }, for: ['dec_mul', 'dec_div'] },
+      'point-slide': { say: 'Check the dot. €3.05 is 3 euros and 5 cents. €3.50 is a lot more, and €35 is a whole different shop.', b: { k: 'place', n: 3.05, dec: 2, hi: -1 }, for: ['dec_mul', 'dec_div'] },
       'used-total': { say: 'That is a number we already had. When you know the whole and one part, take away to find the other part.', b: { k: 'bar', type: 'parts', total: 90, parts: [34, 56], names: ['cost', 'profit'] }, for: ['story_money', 'money_change'] },
       added: { say: 'You added. When money goes out or comes back, take it away from the whole.', b: { k: 'column', op: '-', a: 2.25, b: 0.85 }, for: ['story_money', 'dec_sub'] },
     },
-    explain: 'Blip sold pies for 90 dollars. Why does he not get to keep all 90?',
+    explain: 'Blip sold pies for 90 euros. Why does he not get to keep all 90?',
     blip: ['blip', { of: 'story_money', args: { max: 2000 } }],
     joke: 'Why did the monster open a snack shop? He was already the best customer.',
   },
@@ -2945,7 +2945,7 @@ export default [
     learn: [
       {
         say: 'Job 1: the map. Boats need a lighthouse at 3 across and 8 up. Go up first and it lands in the ocean!',
-        b: { k: 'grid', max: 10, x: 'miles east', y: 'miles north', hands: 'move', title: 'lighthouse (3, 8)' },
+        b: { k: 'grid', max: 10, x: 'kilometers east', y: 'kilometers north', hands: 'move', title: 'lighthouse (3, 8)' },
         do: { ask: 'Tap 3 across and 8 up', want: { x: 3, y: 8 } },
       },
       {
@@ -2979,9 +2979,9 @@ export default [
         do: { ask: 'How many slices can we sell?', num: 32 },
       },
       {
-        say: 'Last job: the money. We had $1,000. The lighthouse cost $412.50 and the pool cost $385.25.',
+        say: 'Last job: the money. We had €1,000. The lighthouse cost €412.50 and the pool cost €385.25.',
         b: { k: 'bar', type: 'parts', total: 1000, parts: [412.5, 385.25, '?'], names: ['lighthouse', 'pool', 'left'], sizes: [412.5, 385.25, 202.25] },
-        do: { ask: 'How many dollars are left?', num: 202.25 },
+        do: { ask: 'How many euros are left?', num: 202.25 },
       },
       {
         say: 'Under budget! The island is open, the pool is full, and it was all your math. From today, you may call yourself Doctor Burp.',
@@ -2992,7 +2992,7 @@ export default [
     again: [
       { say: 'A second island! The dock is at 7 across and 2 up.', b: { k: 'grid', max: 10, pts: [], hands: 'move' }, do: { ask: 'Tap 7 across and 2 up.', want: { x: 7, y: 2 } } },
       { say: 'The water tank is 6 by 5 by 4 meters. One layer first, then all of them.', b: { k: 'cubes', l: 6, w: 5, h: 4, lab: true, unit: 'm' }, do: { ask: 'What is the volume?', num: 120 } },
-      { say: 'The path is 3/4 mile, and 1/3 of a mile is done. Common denominator: twelfths.', b: { k: 'eq', lines: ['3/4 = 9/12', '1/3 = 4/12', '9/12 − 4/12 = □/12'] }, do: { ask: 'How many twelfths are still to do?', num: 5 } },
+      { say: 'The path is 3/4 kilometer, and 1/3 of a kilometer is done. Common denominator: twelfths.', b: { k: 'eq', lines: ['3/4 = 9/12', '1/3 = 4/12', '9/12 − 4/12 = □/12'] }, do: { ask: 'How many twelfths are still to do?', num: 5 } },
       { say: 'Grid, volume, fractions, decimals. Read the job, pick the tool, guess first, check last. That is how Doctor Burp does it.', b: { k: 'word', big: 'Doctor Burp', small: 'read, pick, guess, check', thing: 'star' } },
     ],
     together: [['grid_put', { max: 10 }], ['volume_two', { max: 5 }], ['story_frac', { op: '-', unlike: true, terms: true }]],
@@ -3009,12 +3009,12 @@ export default [
     test: [
       ['volume_two', { max: 6 }], ['column_mul', { digits: [4, 2] }], ['div_big', { digits: [4, 2], rem: true }], ['grid_put', { max: 12 }],
       ['story_frac', { op: '-', unlike: true, terms: true }], ['mixed_mul', { d: [2, 3, 4], terms: true }], ['story_mixed_mul', { d: [2, 3, 4], whole: true, terms: true }],
-      ['convert', { sys: 'metric', dir: 'up', dec: true }], ['convert', { sys: 'us', dir: 'up' }], ['plot_share', { den: 8 }], ['plot_total', { den: 8, ask: 'diff' }],
+      ['convert', { sys: 'metric', dir: 'up', dec: true }], ['convert', { sys: 'metric', dir: 'up' }], ['plot_share', { den: 8 }], ['plot_total', { den: 8, ask: 'diff' }],
       ['story_money', { max: 5000 }], ['story_profit', { find: 'profit', max: 80 }], ['dec_mul', { form: 'big' }],
     ],
     sprint: ['mul_fact', { t: [6, 7, 8, 9] }],
     why: {
-      'across-up': { say: 'Splash! That one is in the ocean. Walk across first, then climb up.', b: { k: 'grid', max: 10, x: 'miles east', y: 'miles north', pts: [{ x: 3, y: 8 }], walk: true }, for: ['grid_put'] },
+      'across-up': { say: 'Splash! That one is in the ocean. Walk across first, then climb up.', b: { k: 'grid', max: 10, x: 'kilometers east', y: 'kilometers north', pts: [{ x: 3, y: 8 }], walk: true }, for: ['grid_put'] },
       'one-step': { say: 'You built one part. Our pool has two ends, so find the other box too, and then add.', b: { k: 'cubes', l: 3, w: 4, h: 4, add: { l: 4, w: 4, h: 2 } }, for: ['volume_two'] },
       'tops-and-bottoms': { say: 'The denominators got added. Cut the land into sixths first, then just count the sixths.', b: { k: 'fbar', bars: [{ n: 1, d: 2 }, { n: 3, d: 6 }, { n: 2, d: 6 }] }, for: ['story_frac'] },
       'extra-zero': { say: 'Ten times too big or too small. Make a quick guess first, and the silly answers will wave at you.', b: { k: 'eq', lines: ['1,000 × 12 = 12,000', '1,250 × 12 = 15,000'] }, for: ['div_big', 'convert'] },

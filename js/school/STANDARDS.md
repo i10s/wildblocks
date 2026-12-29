@@ -61,7 +61,7 @@ Six grades, 36 weeks each, one big idea a week, 5 short days a week. It covers a
 | 27 | The Tens Train | Count to 100 by tens, and see each ten as a full car. |
 | 28 | Ten and Some More | Build 11 to 15 with a full ten frame and some extra. |
 | 29 | Teen Machine | Break apart and write 11 to 19, like 17 = 10 + 7, and put numbers to 20 in order. |
-| 30 * | The Penny Shop | Count out up to 20 pennies to pay for something. |
+| 30 * | The Cent Shop | Count out up to 20 1-cent coins to pay for something. |
 | 31 | The Great Monster Vote | Sort things into groups, count each group, and put the groups in order by how many. |
 | 32 | Sides and Corners | Count sides and corners, say how two shapes are alike, and build shapes from sticks and clay. |
 | 33 | Shapes Make Shapes | Join small shapes to make a bigger one, like two triangles into a square. |
@@ -125,7 +125,7 @@ Six grades, 36 weeks each, one big idea a week, 5 short days a week. It covers a
 | 20 | The Missing Number Mystery | Solve stories up to 20 when the start, the change or the end is missing. |
 | 21 | Counting to 120 | Count, read and write numbers to 120, starting anywhere. |
 | 22 | Tens and Ones | Build and read any number to 99 with tens and ones. |
-| 23 | Dimes and Pennies | Show a number of cents with dimes and pennies in more than one way. |
+| 23 | Ten-Cent and One-Cent Coins | Show a number of cents with 10-cent and 1-cent coins in more than one way. |
 | 24 * | Half Past Burp | Tell and write time to the half hour. |
 | 25 | The Hungry Monster Mouth | Compare numbers to 99 using >, = and <. |
 | 26 | The Ten Elevator | Say 10 more or 10 less than any 2-digit number without counting. |
@@ -190,16 +190,16 @@ Six grades, 36 weeks each, one big idea a week, 5 short days a week. It covers a
 | 15 | Four at Once | Add up to four 2-digit numbers. |
 | 16 | Jump Back or Count Up | Subtract 2-digit numbers on a number line in two different ways. |
 | 17 | Monster Vote Graphs | Draw a picture graph and a bar graph with four groups, and answer how many more. |
-| 18 * | Inch by Inch | Measure things to the nearest inch with a ruler, and pick the best tool for the job. |
+| 18 * | Centimeter by Centimeter | Measure things to the nearest centimeter with a ruler, and pick the best tool for the job. |
 | 19 | Break a Ten | Subtract 2-digit numbers with blocks, breaking a ten when needed. |
 | 20 | Subtract on Paper | Subtract 2-digit numbers on paper and show the trade. |
 | 21 | Zero Has No Ones | Subtract from numbers like 50 and 80, and check any subtraction with adding. |
 | 22 | Two-Step Tales | Solve two-step stories up to 100. |
-| 23 | Tiny Centimeters | Measure in centimeters and inches, make good guesses, and explain why the numbers differ. |
+| 23 | Millimeters, cm and Meters | Measure in centimeters and millimeters, make good guesses, and explain why the numbers differ. |
 | 24 * | Morning Burps, Night Burps | Choose a.m. or p.m. and put a day's times in order. |
 | 25 | How Much Longer? | Find how much longer one thing is than another, and solve stories about length. |
-| 26 | Coin Quest | Count quarters, dimes, nickels and pennies and write the total with a cents sign. |
-| 27 | The Dollar Store | Solve stories with dollar bills and coins, using $ and ¢ the right way. |
+| 26 | Coin Quest | Count 50c, 20c, 10c, 5c, 2c and 1c coins and write the total with a cents sign. |
+| 27 | The Euro Shop | Solve stories with euro notes and coins, using € and ¢ the right way. |
 | 28 | Hundreds Join In | Add numbers up to 1,000 with blocks and by stretching them out, with one trade. |
 | 29 | Stack the Hundreds | Add 3-digit numbers on paper, even with two trades, and check with a guess. |
 | 30 * | Fair Pizza | Cut circles and rectangles into 2, 3 or 4 equal shares and name them. |
@@ -229,14 +229,14 @@ Six grades, 36 weeks each, one big idea a week, 5 short days a week. It covers a
 | 2.NBT.B.7 | Add and subtract up to 1,000 with blocks, drawings and paper, trading tens or hundreds when needed. | 28, 29, 31, 32, 36 |
 | 2.NBT.B.8 | Add or take away 10 or 100 in his head. | 10, 32 |
 | 2.NBT.B.9 | Explain why a way of adding or subtracting works. | 13, 14, 19, 20, 21, 28, 29, 31, 32 |
-| 2.MD.A.1 | Measure length with the right tool: ruler, yardstick, meter stick or tape. | 18, 23, 33 |
+| 2.MD.A.1 | Measure length with the right tool: centimeter ruler, meter stick or measuring tape. | 18, 23, 33 |
 | 2.MD.A.2 | Measure one thing with two different units, and explain why smaller units give a bigger number. | 23, 25 |
-| 2.MD.A.3 | Make a good guess at length in inches, feet, centimeters and meters. | 18, 23 |
+| 2.MD.A.3 | Make a good guess at length in millimeters, centimeters and meters. | 18, 23 |
 | 2.MD.A.4 | Measure to find how much longer one thing is than another. | 25, 36 |
 | 2.MD.B.5 | Solve add and subtract stories about lengths, up to 100. | 25, 36 |
 | 2.MD.B.6 | Show numbers, adding and subtracting as jumps on a number line. | 11, 16, 25 |
 | 2.MD.C.7 | Tell time to the nearest five minutes, with a.m. and p.m. | 12, 24 |
-| 2.MD.C.8 | Solve money stories with dollars, quarters, dimes, nickels and pennies. | 26, 27, 36 |
+| 2.MD.C.8 | Solve money stories with euros and euro cent coins (50c, 20c, 10c, 5c, 2c and 1c). | 26, 27, 36 |
 | 2.MD.D.9 | Measure several things and show the lengths on a line plot. | 33 |
 | 2.MD.D.10 | Draw picture and bar graphs with up to four groups, and answer questions from them. | 17, 36 |
 | 2.G.A.1 | Spot and draw shapes from clues, like how many angles: triangles, quadrilaterals, pentagons, hexagons, cubes. | 6 |
@@ -280,7 +280,7 @@ Six grades, 36 weeks each, one big idea a week, 5 short days a week. It covers a
 | 31 | Which Piece Is Bigger? | Compare fractions with the same bottom or the same top, using >, = and <. |
 | 32 | Tens Times Tables | Multiply a 1-digit number by any tens, like 7 x 80. |
 | 33 | Grams, Kilos and Liters | Read a scale and a jug, pick a sensible unit, and solve one-step stories with them. |
-| 34 | Quarter-Inch Critters | Measure to the nearest quarter inch and show the lengths on a line plot. |
+| 34 | Half and Quarter Centimeters | Measure to the nearest quarter cm and show the lengths on a line plot. |
 | 35 | Times Table Champion | Know all the times tables to 9 x 9 by heart, and use them to divide. |
 | 36 * | Design a Monster Zoo (project) | Use multiplying, area, perimeter, fractions, time and graphs together in one project. |
 
@@ -312,7 +312,7 @@ Six grades, 36 weeks each, one big idea a week, 5 short days a week. It covers a
 | 3.MD.A.1 | Tell time to the minute, and solve stories about how many minutes pass. | 12, 30, 36 |
 | 3.MD.A.2 | Measure and estimate grams, kilograms and liters, and solve one-step stories with them. | 33, 36 |
 | 3.MD.B.3 | Draw and read graphs where each picture or square stands for more than one. | 18, 36 |
-| 3.MD.B.4 | Measure to the half and quarter inch, and show the lengths on a line plot. | 34 |
+| 3.MD.B.4 | Measure to the half and quarter centimeter, and show the lengths on a line plot. | 34 |
 | 3.MD.C.5 | Know that area is how much flat space a shape covers. | 20, 24 |
 | 3.MD.C.5.a | Know that a 1 by 1 square is one square unit. | 20 |
 | 3.MD.C.5.b | Know that the area is the number of unit squares that cover a shape with no gaps or overlaps. | 20 |
@@ -353,7 +353,7 @@ Six grades, 36 weeks each, one big idea a week, 5 short days a week. It covers a
 | 21 | Many Names for One Amount | Make equal fractions by multiplying or dividing the top and bottom by the same number, and show why. |
 | 22 | Fraction Face-Off | Compare any two fractions, and explain how he knows. |
 | 23 | Build It from Little Pieces | Add and subtract fractions with the same bottom number, and split a fraction into parts in different ways. |
-| 24 * | Big Units, Little Units | Change feet to inches, hours to minutes, kilograms to grams and more, and make a table of them. |
+| 24 * | Big Units, Little Units | Change meters to centimeters, hours to minutes, kilograms to grams and more, and make a table of them. |
 | 25 | Whole and a Bit | Change fractions bigger than 1 into mixed numbers and back again. |
 | 26 | Mixed Number Mash | Add and subtract mixed numbers with the same bottom number, and solve stories with them. |
 | 27 | Copies of a Piece | Multiply a fraction by a whole number with pictures and hops. |
@@ -396,7 +396,7 @@ Six grades, 36 weeks each, one big idea a week, 5 short days a week. It covers a
 | 4.NF.C.5 | Rename tenths as hundredths, and add tenths and hundredths. | 29, 31 |
 | 4.NF.C.6 | Write tenths and hundredths as decimals, and place them on a number line. | 29, 31 |
 | 4.NF.C.7 | Compare two decimals to hundredths, for wholes of the same size. | 31, 36 |
-| 4.MD.A.1 | Know how measuring units compare, and change big units into small ones, like 4 feet into 48 inches. | 24, 35 |
+| 4.MD.A.1 | Know how metric and time units compare, and change big units into small ones, like 4 meters into 400 centimeters. | 24, 35 |
 | 4.MD.A.2 | Solve stories about distance, time, liquid, weight and money, with easy fractions and decimals. | 35 |
 | 4.MD.A.3 | Use the area and perimeter rules for rectangles, even to find a missing side. | 18, 36 |
 | 4.MD.B.4 | Make a line plot with halves, fourths and eighths, and solve problems from it. | 32 |

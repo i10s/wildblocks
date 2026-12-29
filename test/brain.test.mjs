@@ -1,5 +1,6 @@
 // Simulated kids play against the brain. Each one has a true ability; the brain must find it, then help it grow.
 import { Brain, SKILLS, SKILL, solve, mistakes, rng, askText, pairTray, plankSet, SOLID, opOf, STORIES, doneText } from '../js/math.js';
+import { hint } from '../js/hints.js';
 let fails = 0; const check = (c, m) => { if (!c) { fails++; console.log('FAIL', m); } };
 
 // 1. every generator is correct, in range, and has clean choices
@@ -82,4 +83,23 @@ placeRun(mixed({ facts: 9, place: 9, big: 9, mult: 9 }), 'typical 7', 0.1); plac
 { let sol = 0; for (let seed = 1; seed <= 30; seed++) { const b = new Brain(null, seed), z = rng(seed + 9); let trips = 0; for (let i = 0; i < 200; i++) { const p = b.next(), c = p.choices.length ? p.choices : [1], v = c[Math.floor(z() * c.length)], ok = v === p.ans; if (b.tap(600, ok)) trips++; b.record(p, { ok: ok || z() < 0.33, ms: 700, tries: ok ? 1 : 2, picked: ok ? null : v, rush: !ok }); } sol += SKILLS.filter(s => b.solid(s.id) && !b.skills[s.id].guess).length; check(trips > 5, 'rush brake never trips'); check(!b.slips().length || b.slips().length < 3, 'random tapper gets a slips report'); } console.log(`random tapper: ${(sol / 30).toFixed(2)} skills solid after 200 taps`); check(sol / 30 < 0.6, 'random tapper promoted'); }
 // 7. stories and flipped equations read right
 { const b = new Brain(null, 8); b.place.on = false; let st = 0, fl = 0; for (const s of SKILLS) b.skills[s.id].m = 0.7; for (let i = 0; i < 3000; i++) { const p = b.next({ skill: SKILLS[i % SKILLS.length].id }); if (p.story) { st++; const w = STORIES[p.story]; check(w.op === p.fact.op, 'story op'); check(w.t(p.fact).split(' ').length <= 20, 'story too long: ' + w.t(p.fact)); check(w.v(p.fact).every(x => x !== undefined), 'story voice'); } if (p.fact.form) { fl++; check(/^\d+ = \d+ \+ \?$|^\? \+ \d+ = \d+$/.test(p.ask), 'form ' + p.ask); check(!/\?/.test(doneText(p.fact)), doneText(p.fact)); } } console.log(`stories ${st}, flipped ${fl} of 3000`); check(st > 80 && fl > 40, 'too few stories or flips'); }
+// 8. starting at 1st grade (Ander) or 4th grade (Ion), and every skill produces a valid visual hint
+{
+  const g1 = Brain.forGrade(1, 101), k1 = kid(7, 1, 0.04, 0.04, 101);
+  for (let i = 0; i < 40; i++) { const p = g1.next(), a = k1.answer(p); g1.record(p, { ok: a.ok || k1.q() < 0.6, ms: a.ms, tries: a.ok ? 1 : 2, picked: null }); }
+  check(/1st/.test(g1.gradeLabel()), `1st grade start landed at ${g1.gradeLabel()}`);
+  const g4 = Brain.forGrade(4, 202), k4 = kid(28, 1, 0.04, 0.04, 202);
+  const firstLvl = SKILL[g4.next().skill].lvl;
+  check(firstLvl >= 22, `4th grade hero first question lvl=${firstLvl}`);
+  for (let i = 0; i < 120; i++) { const p = g4.next(), a = k4.answer(p); g4.record(p, { ok: a.ok || k4.q() < 0.6, ms: a.ms, tries: a.ok ? 1 : 2, picked: null }); }
+  check(/4th/.test(g4.gradeLabel()), `4th grade start landed at ${g4.gradeLabel()}`);
+  for (const s of SKILLS) {
+    const b = new Brain(null, 9); b.place.on = false;
+    for (let i = 0; i < 5; i++) {
+      const p = b.next({ skill: s.id, story: false });
+      const h0 = hint(p.fact, p.ans, false), h1 = hint(p.fact, p.ans, true);
+      check(h0.html && h0.tip && h1.html, `missing hint on ${s.id}`);
+    }
+  }
+}
 console.log(fails ? `${fails} FAILED` : 'ALL PASS'); process.exit(fails ? 1 : 0);

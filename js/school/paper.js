@@ -31,7 +31,7 @@ const DAYS = [
   ['d5', 'Pencil Power'],
   ['key', 'Answers'],
 ];
-const TIP = 'Print at 100%, on letter paper. To save it: Print, then "Save as PDF" (on an iPad: Print, then Share).';
+const TIP = 'Print at 100%, on A4 paper. To save it: Print, then "Save as PDF" (on an iPad: Print, then Share).';
 const BLOCKED = 'Printing is blocked here. Tap "Get the file", open it, and print it from there.';
 
 // The facts he slipped on lately, the most stubborn ones first.
@@ -172,10 +172,10 @@ async function makeSheet(st, g) {
   fitPictures(host);
   return l.map((el) => ({ id: st.show, el }));
 }
-// A letter page is 816 px wide: on a small screen it is shown smaller, on paper never.
+// An A4 page is 794 px wide: on a small screen it is shown smaller, on paper never.
 function zoom(st) {
   const v = st.el.querySelector('.sheets');
-  v.style.setProperty('--z', Math.min(1.15, Math.max(0.3, (v.clientWidth - 28) / 816)).toFixed(3));
+  v.style.setProperty('--z', Math.min(1.15, Math.max(0.3, (v.clientWidth - 28) / 794)).toFixed(3));
 }
 
 // ---------- printing ----------

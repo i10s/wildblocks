@@ -4,7 +4,7 @@
 //   amounts(spec)   -> { ten: [5], one: [13], row: [4], ... } how many of each thing the picture shows
 import { normal } from '../js/school/boards.js';
 
-const COIN = { p: 1, n: 5, d: 10, q: 25, h: 50, b1: 100, b5: 500, b10: 1000, b20: 2000, b50: 5000, b100: 10000 };
+const COIN = { p: 1, c2: 2, n: 5, d: 10, q: 20, h: 50, b1: 100, b2: 200, b5: 500, b10: 1000, b20: 2000, b50: 5000, b100: 10000 };
 const sum = (l) => l.reduce((a, b) => a + (+b || 0), 0);
 export const value = (t) => {
   const s = String(t).replace(/,/g, ''),

@@ -40,7 +40,7 @@ export function check(p, given) {
   }
   if (p.mode === 'num' || p.mode === 'blip') {
     let v = given;
-    if (p.type === 'money' && typeof v === 'string' && !/[$¢]/.test(v)) v = '$' + v;
+    if (p.type === 'money' && typeof v === 'string' && !/[€$¢]/.test(v)) v = '€' + v;
     if (p.type === 'time') {
       const ok = /^\d{1,2}:\d\d$/.test(String(v)) && toNum(v) === toNum(p.ans);
       return { ok, slip: ok ? null : p.slips.find((s) => String(s.v) === String(v)) || null };
